@@ -1,0 +1,242 @@
+{
+  "measuredAt": "2026-11-26T16:23:40.602Z",
+  "environment": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "osRelease": "25.6.0",
+    "cpu": "Apple M4"
+  },
+  "method": {
+    "sizeUnit": "bytes; compressed totals sum independent per-file streams (no archive overhead)",
+    "compression": "gzip level 9; Brotli quality 5",
+    "initialization": "5 fresh Node processes; timed package import and init separately, excluding process startup; OS/filesystem caches may be warm",
+    "caveat": "terminal measurements, not browser cold-start, browser FPS or mobile timings",
+    "temporaryArtifacts": "/var/folders/40/rztyymxs2ljfwt2yy53vnjwh0000gn/T/freedice-baseline-dgXbcj"
+  },
+  "production": {
+    "scope": "current public marker JS plus declarations; NOT the full runtime library",
+    "files": [
+      {
+        "path": "camera/createCamera.d.ts",
+        "raw": 300,
+        "gzip9": 154,
+        "brotli5": 125
+      },
+      {
+        "path": "camera/resultTransition.d.ts",
+        "raw": 370,
+        "gzip9": 258,
+        "brotli5": 220
+      },
+      {
+        "path": "freedice.js",
+        "raw": 61,
+        "gzip9": 80,
+        "brotli5": 62
+      },
+      {
+        "path": "index.d.ts",
+        "raw": 45,
+        "gzip9": 65,
+        "brotli5": 47
+      },
+      {
+        "path": "input/bindPointerSwipe.d.ts",
+        "raw": 386,
+        "gzip9": 268,
+        "brotli5": 232
+      },
+      {
+        "path": "input/swipeGesture.d.ts",
+        "raw": 1149,
+        "gzip9": 496,
+        "brotli5": 451
+      },
+      {
+        "path": "input/throwImpulses.d.ts",
+        "raw": 691,
+        "gzip9": 348,
+        "brotli5": 319
+      },
+      {
+        "path": "physics/createPhysics.d.ts",
+        "raw": 2060,
+        "gzip9": 624,
+        "brotli5": 592
+      },
+      {
+        "path": "rendering/createView.d.ts",
+        "raw": 729,
+        "gzip9": 397,
+        "brotli5": 358
+      },
+      {
+        "path": "rendering/d6.d.ts",
+        "raw": 351,
+        "gzip9": 256,
+        "brotli5": 219
+      },
+      {
+        "path": "rendering/dragPose.d.ts",
+        "raw": 601,
+        "gzip9": 328,
+        "brotli5": 283
+      },
+      {
+        "path": "rendering/pointerPlane.d.ts",
+        "raw": 376,
+        "gzip9": 239,
+        "brotli5": 205
+      },
+      {
+        "path": "rendering/syncDice.d.ts",
+        "raw": 293,
+        "gzip9": 213,
+        "brotli5": 178
+      },
+      {
+        "path": "results/rollSession.d.ts",
+        "raw": 846,
+        "gzip9": 442,
+        "brotli5": 393
+      },
+      {
+        "path": "results/settling.d.ts",
+        "raw": 972,
+        "gzip9": 404,
+        "brotli5": 374
+      },
+      {
+        "path": "results/upwardFace.d.ts",
+        "raw": 354,
+        "gzip9": 237,
+        "brotli5": 201
+      },
+      {
+        "path": "types/d6Faces.d.ts",
+        "raw": 1232,
+        "gzip9": 257,
+        "brotli5": 219
+      },
+      {
+        "path": "types/diceDimensions.d.ts",
+        "raw": 173,
+        "gzip9": 135,
+        "brotli5": 106
+      }
+    ],
+    "js": {
+      "raw": 61,
+      "gzip9": 80,
+      "brotli5": 62
+    },
+    "allFiles": {
+      "raw": 10989,
+      "gzip9": 5201,
+      "brotli5": 4584
+    }
+  },
+  "demo": {
+    "scope": "full static demo including Three.js and embedded Rapier WASM",
+    "files": [
+      {
+        "path": "assets/index-PP_WmTls.js",
+        "raw": 4888745,
+        "gzip9": 1789540,
+        "brotli5": 1543352
+      },
+      {
+        "path": "index.html",
+        "raw": 2112,
+        "gzip9": 1021,
+        "brotli5": 848
+      }
+    ],
+    "allFiles": {
+      "raw": 4890857,
+      "gzip9": 1790561,
+      "brotli5": 1544200
+    },
+    "warning": "demo JS exceeds default 500 kB chunk warning threshold"
+  },
+  "rapierPackageEntry": {
+    "path": "node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs",
+    "raw": 4340292,
+    "gzip9": 1652862,
+    "brotli5": 1414919
+  },
+  "rapierImportMs": {
+    "samples": [
+      23.347792,
+      23.127458999999998,
+      19.856167,
+      23.783499999999997,
+      22.976665999999998
+    ],
+    "minimum": 19.856167,
+    "median": 23.127458999999998,
+    "maximum": 23.783499999999997
+  },
+  "rapierInitMs": {
+    "samples": [
+      51.088583,
+      48.548165999999995,
+      51.223834,
+      52.610791000000006,
+      51.076125
+    ],
+    "minimum": 48.548165999999995,
+    "median": 51.088583,
+    "maximum": 52.610791000000006
+  },
+  "physics": {
+    "scenario": "two rounded dice, floor/four walls, first simulated second of each repeated fixed-impulse throw; may include sleeping",
+    "warmupSteps": 120,
+    "batches": 10,
+    "stepsPerBatch": 120,
+    "totalMeasuredSteps": 1200,
+    "batchMs": {
+      "samples": [
+        3.06254100000001,
+        2.5663339999999835,
+        2.5973339999999325,
+        2.6355409999999893,
+        2.565458000000035,
+        3.814375000000041,
+        5.865750000000048,
+        3.258375000000001,
+        1.6337919999999713,
+        1.5887910000000147
+      ],
+      "minimum": 1.5887910000000147,
+      "median": 2.6355409999999893,
+      "maximum": 5.865750000000048
+    },
+    "totalMs": 29.588291000000027,
+    "meanMsPerStep": 0.02465690916666669,
+    "scope": "advance() plus loop overhead; excludes launch/reset, rendering, snapshots, gesture, settling/results and browser overhead"
+  },
+  "versions": {
+    "runtime": {
+      "three": "0.187.0",
+      "@dimforge/rapier3d-compat": "0.21.0"
+    },
+    "development": {
+      "typescript": "6.0.3",
+      "vite": "8.4.0",
+      "@types/three": "0.187.0",
+      "@types/node": "24.19.4",
+      "vitest": "4.1.12",
+      "eslint": "10.15.0",
+      "@eslint/js": "10.0.1",
+      "typescript-eslint": "8.74.0"
+    }
+  },
+  "rapierEmbeddedWasm": {
+    "scope": "decoded embedded binary, not an additional network asset",
+    "raw": 3082103,
+    "gzip9": 1168707,
+    "brotli5": 1016718
+  }
+}

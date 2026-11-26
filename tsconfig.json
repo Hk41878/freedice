@@ -16,13 +16,15 @@
     "skipLibCheck": false,
     "noEmit": true,
     "types": [
-      "node"
+      "node",
+      "vite/client"
     ]
   },
   "include": [
     "src",
     "vite.config.ts",
     "tests/**/*.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "demo/**/*.ts"
   ]
 }
