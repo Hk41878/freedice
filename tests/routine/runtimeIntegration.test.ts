@@ -2,15 +2,20 @@ import { setMaxListeners } from 'node:events';
 import { afterEach, expect, test, vi } from 'vitest';
 import { FreeDice } from '../../src/index';
 import { upwardFace } from '../../src/results/upwardFace';
-import { internalRuntime } from '../../src/core/controller';
+import { internalRuntime, internalEvents } from '../../src/core/controller';
 
-const faults = vi.hoisted(() => ({ view: false, physics: false, physicsCalls: 0, gate: undefined as Promise<void> | undefined }));
+const faults = vi.hoisted(() => ({ view: false, physics: false, physicsCalls: 0, invalidSnapshots: false, gate: undefined as Promise<void> | undefined }));
 vi.mock('../../src/physics/createPhysics', async importOriginal => {
   const actual = await importOriginal<typeof import('../../src/physics/createPhysics')>();
   return { ...actual, createPhysics: async (...args: Parameters<typeof actual.createPhysics>) => {
     faults.physicsCalls++; await faults.gate;
     if (faults.physics) return { ok: false as const, error: new Error('WASM initialization failed') };
-    return actual.createPhysics(...args);
+    const created=await actual.createPhysics(...args);
+    if(created.ok){const snapshot=created.physics.snapshot.bind(created.physics),recover=created.physics.recover.bind(created.physics);
+      vi.spyOn(created.physics,'snapshot').mockImplementation(()=>faults.invalidSnapshots?snapshot().map(state=>({...state,position:{x:0,y:.008,z:0},rotation:{x:Math.sin(Math.PI/8),y:0,z:0,w:Math.cos(Math.PI/8)},linearVelocity:{x:0,y:0,z:0},angularVelocity:{x:0,y:0,z:0},sleeping:true})):snapshot());
+      vi.spyOn(created.physics,'recover').mockImplementation((...values)=>{faults.invalidSnapshots=false;return recover(...values);});
+    }
+    return created;
   } };
 });
 const renderers = vi.hoisted(() => [] as { loop: ((time: number) => void) | null; disposed: boolean; node: HTMLElement }[]);
@@ -236,7 +241,7 @@ test('public custom visuals/dimensions and synchronous physics replacement prese
     runtime.debug.roll();expect(dice.updateConfig({diceColor:'#ffffff'})).toBe(false);
     for(let frame=0;frame<1800&&dice.state!=='result'&&dice.state!=='error';frame++)renderers[0]!.loop?.(frame*1000/120);
     expect(dice.state).toBe('result');expect(dice.lastResult!.values).toHaveLength(2);
-  }finally{dice.destroy();}
+  }finally{faults.invalidSnapshots=false;dice.destroy();}
 });
 
 for (const mode of ['standalone','controller'] as const) for(const [width,height] of [[400,800],[294.5,341.5]] as const) test(`slingshot pointer release completes in ${mode} mode at ${width}x${height}`,async()=>{
@@ -257,7 +262,7 @@ for (const mode of ['standalone','controller'] as const) for(const [width,height
     expect(rolls).toHaveBeenCalledTimes(1);expect(dice.state).toBe('rolling');
     for(let i=13;i<1813&&dice.state!=='result'&&dice.state!=='error';i++)renderers[0]!.loop?.(i*1000/120);
     expect(dice.state).toBe('result');expect(errors).not.toHaveBeenCalled();
-  }finally{dice.destroy();}
+  }finally{faults.invalidSnapshots=false;dice.destroy();}
 });
 
 
@@ -279,7 +284,7 @@ for(const mode of ['standalone','controller'] as const)test(`slingshot repeated 
       for(let frame=0;frame<7200&&dice.state!=='result'&&dice.state!=='error';frame++)tick();
       expect(dice.state).toBe('result');expect(errors).not.toHaveBeenCalled();dice.close();await dice.open();tick();
     }
-  }finally{dice.destroy();}
+  }finally{faults.invalidSnapshots=false;dice.destroy();}
 });
 
 for(const mode of ['standalone','controller'] as const)test(`rejected slingshot pose recovers through the harness action without reload in ${mode}`,async()=>{
@@ -301,7 +306,7 @@ for(const mode of ['standalone','controller'] as const)test(`rejected slingshot 
     for(let i=0;i<7200&&dice.state!=='result'&&dice.state!=='error';i++)tick();
     expect(dice.state).toBe('result');expect(results).toHaveBeenCalledTimes(1);expect(errors).toHaveBeenCalledTimes(1);
     dice.close();await dice.open();expect(dice.state).toBe('ready');
-  }finally{dice.destroy();}
+  }finally{faults.invalidSnapshots=false;dice.destroy();}
 });
 
 test('short-cell slingshot charges, releases once and synchronizes to five read-only spectators',async()=>{
@@ -367,7 +372,7 @@ test('fallback random failure emits error without result and reset permits secur
     internalRuntime.get(dice)!.debug.roll();expect(dice.state).toBe('error');expect(results).not.toHaveBeenCalled();expect(errors).toHaveBeenCalledTimes(1);
     random.mockRestore();expect(dice.reset()).toBe(true);internalRuntime.get(dice)!.debug.roll();
     for(let i=0;i<160;i++)doc.tick(i*16);expect(results).toHaveBeenCalledTimes(1);
-  }finally{dice.destroy();}
+  }finally{faults.invalidSnapshots=false;dice.destroy();}
 });
 
 for(const stage of ['rolling','settling'] as const)test(`WebGL loss during ${stage} cancels without result and restored Reset permits a fresh roll`,async()=>{
@@ -384,7 +389,7 @@ for(const stage of ['rolling','settling'] as const)test(`WebGL loss during ${sta
     internalRuntime.get(dice)!.debug.roll();for(let i=0;i<7200&&dice.state!=='result';i++)tick();
     expect(results).toHaveBeenCalledTimes(1);expect(doc.body.children).toHaveLength(1);
     dice.destroy();canvas.dispatchEvent(new Event('webglcontextrestored'));expect(renderers[0]!.loop).toBeNull();expect(doc.body.children).toHaveLength(0);
-  }finally{dice.destroy();}
+  }finally{faults.invalidSnapshots=false;dice.destroy();}
 });
 
 test('controller context loss sends valid cancellation to spectator without a result',async()=>{
@@ -403,19 +408,20 @@ test('controller context loss sends valid cancellation to spectator without a re
   }finally{source.destroy();peer.destroy();}
 });
 
-test('twelve touch slingshot rolls with interrupted gestures remain usable across Continue/reopen',async()=>{
+test.each([1,7,42,2026])('twelve touch slingshot rolls survive recovery and reopen (seed %i)',async(seed)=>{
+ let randomState=seed;vi.spyOn(Math,'random').mockImplementation(()=>{randomState=(Math.imul(randomState,1664525)+1013904223)>>>0;return randomState/4294967296;});
  const {doc}=environment(),dice=new FreeDice({sound:false}),errors=vi.fn(),results=vi.fn();dice.on('error',errors);dice.on('result',results);
  let time=0;const tick=()=>{time+=1000/120;renderers[0]!.loop?.(time);};
  const pointer=(zone:Element,type:string,y:number)=>{const event=Object.assign(new Event(type,{cancelable:true}),{isPrimary:true,button:0,buttons:type==='pointerup'?0:1,pointerType:'touch',pointerId:1,clientX:200,clientY:y});Object.defineProperty(event,'timeStamp',{value:time});zone.dispatchEvent(event);};
  try{
-  await dice.open();
+  await dice.open();let recoveries=0;const off=internalEvents.get(dice)!(event=>{if(event.type==='recovery')recoveries++;});
   for(let roll=0;roll<12;roll++){
    tick();const zone=doc.body.children[0]!.root!.querySelector('#gesture-zone')!;
    pointer(zone,'pointerdown',656);pointer(zone,'pointercancel',656);for(let i=0;i<40;i++)tick();
    pointer(zone,'pointerdown',656);for(let i=0;i<14;i++){pointer(zone,'pointermove',656+i*3);tick();}pointer(zone,'pointerup',695);
-   expect(dice.state).toBe('rolling');for(let i=0;i<7200&&(dice.state==='rolling'||dice.state==='settling');i++){tick();if(i>=7200)throw new Error('roll timeout');}
+   expect(dice.state).toBe('rolling');if(roll===0)faults.invalidSnapshots=true;for(let i=0;i<7200&&(['rolling','recovery','settling'] as string[]).includes(dice.state);i++)tick();
    expect(dice.state).toBe('result');expect(results).toHaveBeenCalledTimes(roll+1);expect(dice.close()).toBe(true);await dice.open();
   }
-  expect(errors).not.toHaveBeenCalled();
- }finally{dice.destroy();}
+  expect(recoveries, `seed ${seed} must exercise recovery`).toBeGreaterThan(0);off();expect(errors).not.toHaveBeenCalled();
+ }finally{faults.invalidSnapshots=false;dice.destroy();}
 });

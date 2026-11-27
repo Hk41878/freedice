@@ -11,7 +11,7 @@ Only ✅ Verified work counts toward completion. Status definitions follow MASTE
 | M03 | Core experience | ✅ Verified / closed with accepted exceptions |
 | M04 | Library architecture | ✅ Verified / closed within Helper-approved scope; deferred requirements and release blockers retained |
 | M05 | Optimization | ✅ Verified / closed within verified scope; M07 release gates retained |
-| M06 | Playground | ⬜ Pending |
+| M06 | Playground | ✅ Verified / closed within Master Plan scope; M07/M08 gates retained |
 | M07 | Verification | ⬜ Pending |
 | M08 | Release | ⬜ Pending |
 
@@ -298,3 +298,15 @@ M05 is VERIFIED and CLOSED within its implemented and evidenced scope. Adaptive 
 The following remain explicit M07 verification and v1.0 release acceptance gates, not M05 passes: named browser/OS compatibility matrix; full Phase 14 basic-accessibility review; real GPU/WebGL context-loss and restoration test; repeated lifecycle resource/heap/GPU measurement; and 20-sample cold-start and initialization P95 measurements against the approved desktop/mobile network profiles and budgets. M07 must record actual environments/results, and these gates must pass or receive an explicit user-approved exception before release. Also preserve Node 24, broader CDN/offline, real-network, fairness, supported-device vibration, README/LICENSE/third-party notices, WASM chunk warning and experimental-duration limitations. The in-app accepted iOS vibration limitation remains documented.
 
 The complete current M05 criteria/evidence and deferred M07 release gates are mapped in `docs/M05-closure-review.md`. No source changes, tests, commits, pushes, publication or M06 work were made for this closure.
+
+## M06-B01 — interactive playground
+
+M05 checkpoint9ec6eac confirmed on main with clean starting tree. M06-B01 IMPLEMENTED pending Helper/manual review: standalone responsive public-API playground at demo/playground, grouped supported customization, draft validation/default restoration, full-overlay preview and lifecycle-safe host Close/Recover controls. Local CSS background replaces external demo-image reliance in this entry. Legacy demo/diagnostics/multiplayer remain unchanged. Export/code generation are reserved for B02; reusable draft metadata is ready.
+
+Final npm run verify PASS175 tests/33 files, lint/strict types/build/declarations/smoke; npm run build:demo PASS including playground; git diff --check PASS. First suite run had one existing randomized twelve-roll runtime test end in recovery instead of result; full retry passed without physics/source changes between runs. Keep this intermittent automated observation visible for M07 reliability review. Manual device/visual checks pending in docs/M06-B01-playground.md. M06 is in progress; no B02/M07 work, commit or publication. All release gates and experimental restrictions retained.
+
+## M06-B02 — configuration export and integration
+
+B01 VERIFIED within tested scope: user confirms all13 manual checks PASS in aggregate. Earlier B01 pending status is historical. B02 IMPLEMENTED pending Helper/manual review: canonical applied JSON export, strict bounded paste/file import, clipboard/manual-selection fallback, local JSON download, and generated JS/TS standalone and host-transport multiplayer examples. Lifecycle guards protect current configuration. No experimental duration options, unpublished registry URLs or external services.
+
+Repeated-roll investigation confirmed a test wait predicate omitted the legitimate recovery state and exited prematurely. Corrected bounded wait is exercised by four seeded twelve-roll cases with explicit test-only cocked-pose recovery and subsequent real Rapier completion. Production physics/RNG are unchanged; this does not certify every possible recovery scenario. Final verify193 tests/34 files PASS, demo build PASS, existing WASM warning retained. Full report/manual checklist: docs/M06-B02-integration.md. B02 is implemented pending Helper review; M06 closure and staging-review instructions are in docs/M06-closure-review.md. M07 has not started; no commit, push or publication.
