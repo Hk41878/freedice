@@ -65,7 +65,9 @@ class Root {
 class Doc extends EventTarget {
   constructor(readonly width=400,readonly height=800){super();}
   body = new Element(this); documentElement = new Element(this); activeElement: Element | undefined; hidden = false;
-  defaultView = Object.assign(new EventTarget(), { performance: globalThis.performance, devicePixelRatio: 1, scrollX: 0, scrollY: 50, scrollTo: vi.fn() });
+  frames = new Map<number, FrameRequestCallback>(); serial = 0;
+  tick(time:number) { const pending=[...this.frames.values()];this.frames.clear();pending.forEach(callback=>callback(time)); }
+  defaultView = Object.assign(new EventTarget(), { requestAnimationFrame:(callback:FrameRequestCallback)=>{this.frames.set(++this.serial,callback);return this.serial;}, cancelAnimationFrame:(id:number)=>{this.frames.delete(id);}, performance: globalThis.performance, devicePixelRatio: 1, scrollX: 0, scrollY: 50, scrollTo: vi.fn() });
   createElement() { return new Element(this); }
 }
 function environment(width=400,height=800) {
@@ -130,26 +132,30 @@ test('destroy from dragStart removes input capture/listeners without launching',
 });
 
 
-test('real runtime initialization failure unwinds DOM, renderer and input observers and can retry', async () => {
-  const { doc, observers } = environment();
-  const dice = new FreeDice({ sound: false });
+for (const failure of ['view','physics'] as const)test(`capability ${failure} failure unwinds physical resources and selects labelled fallback`, async()=>{
+  const {doc,observers}=environment();const dice=new FreeDice({sound:false}),modes=vi.fn(),results=vi.fn();
+  dice.on('runtimeMode',modes);dice.on('result',results);faults[failure]=true;
   try {
-    faults.view = true;
-    await expect(dice.open()).rejects.toThrow('WebGL unavailable'); expect(doc.body.children).toHaveLength(0);
-    faults.view = false; faults.physics = true;
-    await expect(dice.open()).rejects.toThrow('WASM initialization failed');
-    expect(doc.body.children).toHaveLength(0); expect(observers.every(observer => observer.disconnected)).toBe(true);
-    expect(renderers.every(renderer => renderer.disposed)).toBe(true);
-    faults.physics = false; await dice.open(); expect(dice.state).toBe('ready');
-  } finally { dice.destroy(); }
+    await dice.open();expect(dice.state).toBe('ready');expect(doc.body.children).toHaveLength(1);
+    expect(modes).toHaveBeenCalledWith(expect.objectContaining({mode:'fallback'}));
+    internalRuntime.get(dice)!.debug.roll();internalRuntime.get(dice)!.debug.roll();
+    for(let i=0;i<160;i++)doc.tick(i*16);
+    expect(dice.state).toBe('result');expect(results).toHaveBeenCalledTimes(1);
+    expect(results.mock.calls[0]![0].id).toMatch(/^fallback-/);
+    dice.close();await dice.open();expect(dice.state).toBe('ready');
+  }finally{dice.destroy();}
+  expect(doc.frames.size).toBe(0);expect(doc.body.children).toHaveLength(0);
+  expect(observers.every(observer=>observer.disconnected)).toBe(true);
+  expect(renderers.every(renderer=>renderer.disposed)).toBe(true);
 });
 
 test('destroy while real runtime awaits WASM removes partial resources immediately and frees the late world', async () => {
   const { doc, observers } = environment(); let finish!: () => void;
   faults.gate = new Promise<void>(resolve => { finish = resolve; });
   const dice = new FreeDice({ sound: false }), ready = vi.fn(); dice.on('ready', ready);
-  const opening = dice.open(); await Promise.resolve();
-  expect(doc.body.children).toHaveLength(1); dice.destroy();
+  const opening = dice.open();
+  await vi.waitFor(() => expect(doc.body.children).toHaveLength(1));
+  dice.destroy();
   expect(doc.body.children).toHaveLength(0); expect(observers.every(observer => observer.disconnected)).toBe(true);
   finish(); expect(await opening).toBe(false); expect(ready).not.toHaveBeenCalled();
   expect(renderers.every(renderer => renderer.disposed && renderer.loop === null)).toBe(true);
@@ -325,4 +331,91 @@ test('short-cell slingshot charges, releases once and synchronizes to five read-
     await source.open();for(let i=0;i<20;i++)tick();expect(spectators.every(peer=>peer.state==='ready')).toBe(true);
   }finally{source.destroy();spectators.forEach(peer=>peer.destroy());}
   expect(renderers.every(renderer=>renderer.disposed&&renderer.loop===null)).toBe(true);
+});
+
+test('fallback controller uses unchanged packets and read-only 2D spectator never samples or emits a local result',async()=>{
+  const {doc}=environment();faults.view=true;let now=0;vi.spyOn(performance,'now').mockImplementation(()=>now);
+  const source=new FreeDice({mode:'controller',sound:false}),peer=new FreeDice({mode:'spectator',sound:false});
+  const result=vi.fn(),local=vi.fn(),errors=vi.fn(),auth={sessionId:'fallback-network',controllerId:'one',epoch:1};
+  peer.on('spectatorResult',result);peer.on('result',local);source.on('error',errors);peer.on('error',errors);
+  source.on('replication',packet=>expect(['accepted','duplicate']).toContain(peer.receive(packet)));
+  try{
+    await source.setAuthority(auth);await peer.setAuthority(auth);await source.open();await peer.open();
+    internalRuntime.get(peer)!.debug.roll();expect(peer.state).toBe('ready');
+    internalRuntime.get(source)!.debug.roll();
+    for(let i=0;i<250;i++){now=i*16;doc.tick(now);}
+    expect(errors).not.toHaveBeenCalled();expect(result).toHaveBeenCalledTimes(1);expect(local).not.toHaveBeenCalled();
+    expect(result.mock.calls[0]![0].result).toEqual(source.lastResult);expect(source.lastResult!.id).toMatch(/^fallback-/);
+    const old=source.getPlaybackSnapshot()!;
+    await peer.setAuthority({...auth,controllerId:'two',epoch:2});expect(peer.receive(old)).toBe('stale');
+  }finally{source.destroy();peer.destroy();}
+  expect(doc.frames.size).toBe(0);expect(doc.body.children).toHaveLength(0);
+});
+
+test('fallback interrupted roll is destroyed without result or saved-result overwrite',async()=>{
+  const {doc}=environment();faults.view=true;
+  const storage={getItem:()=>null,setItem:vi.fn()},dice=new FreeDice({persistence:{key:'fallback-cancel',storage}}),result=vi.fn();dice.on('result',result);
+  await dice.open();internalRuntime.get(dice)!.debug.roll();dice.destroy();
+  for(let i=0;i<200;i++)doc.tick(i*16);
+  expect(result).not.toHaveBeenCalled();expect(storage.setItem).not.toHaveBeenCalled();expect(doc.frames.size).toBe(0);
+});
+
+test('fallback random failure emits error without result and reset permits secure retry',async()=>{
+  const {doc}=environment();faults.view=true;const dice=new FreeDice(),errors=vi.fn(),results=vi.fn();dice.on('error',errors);dice.on('result',results);
+  try{
+    await dice.open();const random=vi.spyOn(globalThis.crypto,'getRandomValues').mockImplementation(()=>{throw new Error('random unavailable');});
+    internalRuntime.get(dice)!.debug.roll();expect(dice.state).toBe('error');expect(results).not.toHaveBeenCalled();expect(errors).toHaveBeenCalledTimes(1);
+    random.mockRestore();expect(dice.reset()).toBe(true);internalRuntime.get(dice)!.debug.roll();
+    for(let i=0;i<160;i++)doc.tick(i*16);expect(results).toHaveBeenCalledTimes(1);
+  }finally{dice.destroy();}
+});
+
+for(const stage of ['rolling','settling'] as const)test(`WebGL loss during ${stage} cancels without result and restored Reset permits a fresh roll`,async()=>{
+  const {doc}=environment();const dice=new FreeDice({sound:false}),results=vi.fn(),errors=vi.fn();dice.on('result',results);dice.on('error',errors);
+  let time=0;const tick=()=>{time+=1000/120;renderers[0]!.loop?.(time);};
+  try{
+    await dice.open();internalRuntime.get(dice)!.debug.roll();
+    if(stage==='settling')for(let i=0;i<7200&&dice.state==='rolling';i++)tick();
+    expect(dice.state).toBe(stage);const canvas=renderers[0]!.node;
+    const lost=new Event('webglcontextlost',{cancelable:true});canvas.dispatchEvent(lost);canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}));
+    expect(lost.defaultPrevented).toBe(true);expect(dice.state).toBe('error');expect(errors).toHaveBeenCalledTimes(1);expect(renderers[0]!.loop).toBeNull();
+    expect(dice.reset()).toBe(false);for(let i=0;i<500;i++)tick();expect(results).not.toHaveBeenCalled();
+    canvas.dispatchEvent(new Event('webglcontextrestored'));expect(dice.reset()).toBe(true);expect(dice.state).toBe('ready');
+    internalRuntime.get(dice)!.debug.roll();for(let i=0;i<7200&&dice.state!=='result';i++)tick();
+    expect(results).toHaveBeenCalledTimes(1);expect(doc.body.children).toHaveLength(1);
+    dice.destroy();canvas.dispatchEvent(new Event('webglcontextrestored'));expect(renderers[0]!.loop).toBeNull();expect(doc.body.children).toHaveLength(0);
+  }finally{dice.destroy();}
+});
+
+test('controller context loss sends valid cancellation to spectator without a result',async()=>{
+  environment();let now=0;vi.spyOn(performance,'now').mockImplementation(()=>now);
+  const source=new FreeDice({mode:'controller',sound:false}),peer=new FreeDice({mode:'spectator',sound:false});
+  const results=vi.fn(),auth={sessionId:'context-loss',controllerId:'one',epoch:1},phases:string[]=[];
+  peer.on('spectatorResult',results);
+  source.on('replication',packet=>{phases.push(packet.frame.phase);expect(['accepted','duplicate']).toContain(peer.receive(packet));});
+  try{
+    await source.setAuthority(auth);await peer.setAuthority(auth);await source.open();await peer.open();
+    internalRuntime.get(source)!.debug.roll();now=16;renderers.forEach(renderer=>renderer.loop?.(now));
+    renderers[0]!.node.dispatchEvent(new Event('webglcontextlost',{cancelable:true}));
+    expect(phases.at(-1)).toBe('error');
+    for(let i=1;i<100;i++){now+=16;renderers.forEach(renderer=>renderer.loop?.(now));}
+    expect(results).not.toHaveBeenCalled();
+  }finally{source.destroy();peer.destroy();}
+});
+
+test('twelve touch slingshot rolls with interrupted gestures remain usable across Continue/reopen',async()=>{
+ const {doc}=environment(),dice=new FreeDice({sound:false}),errors=vi.fn(),results=vi.fn();dice.on('error',errors);dice.on('result',results);
+ let time=0;const tick=()=>{time+=1000/120;renderers[0]!.loop?.(time);};
+ const pointer=(zone:Element,type:string,y:number)=>{const event=Object.assign(new Event(type,{cancelable:true}),{isPrimary:true,button:0,buttons:type==='pointerup'?0:1,pointerType:'touch',pointerId:1,clientX:200,clientY:y});Object.defineProperty(event,'timeStamp',{value:time});zone.dispatchEvent(event);};
+ try{
+  await dice.open();
+  for(let roll=0;roll<12;roll++){
+   tick();const zone=doc.body.children[0]!.root!.querySelector('#gesture-zone')!;
+   pointer(zone,'pointerdown',656);pointer(zone,'pointercancel',656);for(let i=0;i<40;i++)tick();
+   pointer(zone,'pointerdown',656);for(let i=0;i<14;i++){pointer(zone,'pointermove',656+i*3);tick();}pointer(zone,'pointerup',695);
+   expect(dice.state).toBe('rolling');for(let i=0;i<7200&&(dice.state==='rolling'||dice.state==='settling');i++){tick();if(i>=7200)throw new Error('roll timeout');}
+   expect(dice.state).toBe('result');expect(results).toHaveBeenCalledTimes(roll+1);expect(dice.close()).toBe(true);await dice.open();
+  }
+  expect(errors).not.toHaveBeenCalled();
+ }finally{dice.destroy();}
 });

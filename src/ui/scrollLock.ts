@@ -12,6 +12,7 @@ export function lockPageScroll(overlay: HTMLElement, scrollable?: HTMLElement | 
     const saved = nodes.map(node => node.getAttribute('style'));
     const owners = new Set<Lock>();
     const prevent = (event: Event) => {
+      if (('touches' in event && (event as TouchEvent).touches.length > 1) || ('ctrlKey' in event && (event as WheelEvent).ctrlKey)) return;
       const path = event.composedPath();
       if ([...owners].some(owner => owner.regions.some(region => path.includes(region)))) return;
       event.preventDefault();
@@ -29,7 +30,7 @@ export function lockPageScroll(overlay: HTMLElement, scrollable?: HTMLElement | 
     locks.set(doc, shared);
   }
   const owner = { overlay, regions }; shared.owners.add(owner);
-  const touchAction = overlay.style.touchAction; overlay.style.touchAction = 'none';
+  const touchAction = overlay.style.touchAction; overlay.style.touchAction = 'pinch-zoom';
   let active = true;
   return () => {
     if (!active) return; active = false;

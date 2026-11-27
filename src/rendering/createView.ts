@@ -28,7 +28,9 @@ function initialize(container: HTMLElement, renderer: Renderer) {
   const fill = new DirectionalLight(0xe8f0ff, .25); fill.position.set(-5, 3, -2); scene.add(fill);
   const rim = new DirectionalLight(0xffffff, .35); rim.position.set(1, 4, -6); scene.add(rim);
   let disposed = false;
-  let running = false;
+  let running = false, contextLost = false;
+  let onContextLost: (() => void) | undefined;
+  let onContextRestored: (() => void) | undefined;
   let observer: ResizeObserver | undefined;
   let onFrame: ((seconds: number) => void) | undefined;
   let lastTime: number | undefined;
@@ -48,11 +50,22 @@ function initialize(container: HTMLElement, renderer: Renderer) {
     return visible;
   };
   const stop = () => { running = false; lastTime = undefined; renderer.setAnimationLoop(null); };
+  const loseContext = (event: Event) => {
+    event.preventDefault();
+    if (disposed || contextLost) return;
+    contextLost = true; stop(); onContextLost?.();
+  };
+  const restoreContext = () => {
+    if (disposed || !contextLost) return;
+    contextLost = false; lastSize = ''; onContextRestored?.();
+  };
   const dispose = () => {
     if (disposed) return;
     disposed = true;
     stop();
-    onFrame = undefined;
+    onFrame = undefined; onContextLost = undefined; onContextRestored = undefined;
+    renderer.domElement.removeEventListener?.('webglcontextlost', loseContext);
+    renderer.domElement.removeEventListener?.('webglcontextrestored', restoreContext);
     observer?.disconnect();
     window.removeEventListener('resize', resize);
     renderer.domElement.remove();
@@ -63,6 +76,8 @@ function initialize(container: HTMLElement, renderer: Renderer) {
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
+    renderer.domElement.addEventListener?.('webglcontextlost', loseContext);
+    renderer.domElement.addEventListener?.('webglcontextrestored', restoreContext);
     container.append(renderer.domElement);
     resize();
     observer = new ResizeObserver(resize);
@@ -74,10 +89,11 @@ function initialize(container: HTMLElement, renderer: Renderer) {
   }
   return {
     scene, camera,
+    setContextHandlers(lost: () => void, restored: () => void) { onContextLost = lost; onContextRestored = restored; },
     setPixelRatioCap(value: number) { if(value === pixelRatioCap)return; pixelRatioCap = value; lastSize = ""; resize(); },
     setFrameHandler(handler: ((seconds: number) => void) | undefined) { onFrame = handler; lastTime = undefined; },
     start() {
-      if (disposed || running) return;
+      if (disposed || running || contextLost) return;
       running = true;
       renderer.setAnimationLoop((time: number) => {
         if (!running) return;

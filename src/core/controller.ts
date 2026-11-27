@@ -121,7 +121,7 @@ export function createFreeDiceClass(factory: RuntimeFactory): new (options?: Fre
     }
     reset(): boolean {
       this.#alive();
-      if (!this.#runtime || !['ready', 'error'].includes(this.#state)) return false;
+      if (!this.#runtime || !['ready', 'error'].includes(this.#state) || !this.#runtime.canConfigure()) return false;
       this.#runtime.reset(); this.#state = 'ready'; this.#capture(); return true;
     }
     updateConfig(options: FreeDiceUpdate): boolean {
@@ -188,6 +188,7 @@ export function createFreeDiceClass(factory: RuntimeFactory): new (options?: Fre
         return;
       }
       switch (event.type) {
+        case 'runtimeMode': this.#emit('runtimeMode', event.value); break;
         case 'dragStart': if (this.#state !== 'ready') return; this.#state = 'dragging'; this.#emit('dragStart', undefined); break;
         case 'dragCancel': if (this.#state !== 'dragging') return; this.#state = 'ready'; this.#emit('dragCancel', undefined); break;
         case 'rollStart': if (!['ready', 'dragging'].includes(this.#state)) return; this.#state = 'rolling'; this.#emit('rollStart', undefined); break;

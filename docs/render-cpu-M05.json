@@ -1,0 +1,17 @@
+{
+  "scope": "two-die gesture smoothing CPU only, warmed 1000 calls; ten batches of 10000; excludes WebGL, DOM, physics and render submission",
+  "node": "v25.2.1",
+  "batchMs": [
+    1.8167919999999924,
+    1.2915830000000028,
+    1.0144999999999982,
+    0.7577090000000055,
+    0.7590420000000222,
+    0.7470830000000035,
+    0.5921249999999816,
+    0.85775000000001,
+    0.5186249999999859,
+    0.46887499999999704
+  ],
+  "meanMsPerCall": 0.00008824083999999999
+}

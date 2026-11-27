@@ -10,7 +10,7 @@ Only ✅ Verified work counts toward completion. Status definitions follow MASTE
 | M02 | Proof of Concept | ✅ Verified |
 | M03 | Core experience | ✅ Verified / closed with accepted exceptions |
 | M04 | Library architecture | ✅ Verified / closed within Helper-approved scope; deferred requirements and release blockers retained |
-| M05 | Optimization | ⬜ Pending |
+| M05 | Optimization | ✅ Verified / closed within verified scope; M07 release gates retained |
 | M06 | Playground | ⬜ Pending |
 | M07 | Verification | ⬜ Pending |
 | M08 | Release | ⬜ Pending |
@@ -260,3 +260,41 @@ The seven M04 acceptance criteria and evidence are mapped in docs/M04-closure-re
 Helper approves M04 closure within its verified scope. All seven Milestone 04 acceptance criteria are now recorded ✅ Verified against the implementation, existing automated evidence, package/declaration consumer checks and accepted user reports in `docs/M04-closure-review.md`. The 156-test suite and six latest manual regression checks are recorded from prior Worker/user verification; they were not rerun for this documentation-only closure. No unrelated manual/device checks are inferred.
 
 M04 is closed with its stated scope boundaries. Configurable duration targets and experimental physics profiles remain deferred pending independent fairness/realism verification and approval. Broader browser/Node24/CDN/offline and real-network checks, performance optimization/heap-GPU measurement, broader persistence/customization/device manual checks and release packaging (final README, LICENSE/third-party notices, public registry/CDN verification) remain pending in later milestones. Existing accepted issues and platform limitations remain unchanged. No M05 implementation, commit, push or publication was performed.
+
+## M05-B01 — performance optimization (2026-11-27)
+
+M04 checkpoint7531dad on main verified, starting tree clean. M05-B01 IMPLEMENTED pending Helper review. Captured comparable pre/post full-runtime sizes, Rapier init/physics timings and main demo sizes; added optional CPU smoothing measurement and current bandwidth trace. See docs/performance-M05.md and JSON evidence. Lazy runtime loading reduces initial import graph; total full payload slightly increases and remains within M02 raw/gzip budgets. Gesture smoothing reuses target vectors/quaternions. Cancellation guard covers destroy while dynamic import waits; existing destruction test waits for actual partial DOM creation. No physics/RNG/API/protocol changes.
+
+npm run verify PASS156 tests/29 files, lint/types/build/declarations/smoke; build:demo PASS for both entries; new measurement-script lint/diff check PASS. Large WASM-bearing chunk warning remains unresolved and unsuppressed. Full browser render overhead/FPS/init/cold-start/mobile/memory and real-network measurements remain pending, not replaced by terminal CPU data. Multiplayer bandwidth ~46kB/s/spectator; no protocol optimization without Helper review. M05-B02 not started; no commit/push/publication. All M04 release/fairness/experimental-profile limitations retained.
+
+## M05-B02 — adaptive quality and fallback (2026-11-27)
+
+M05-B01 VERIFIED within its tested scope; user confirms7/7 manual checks PASS in aggregate. Earlier B01 pending entries are historical. No unreported device/GPU metrics are inferred.
+
+B02 IMPLEMENTED pending Helper/manual review: capability/cadence-based DPR/adaptive blur tiers with sustained windows/cooldown; labelled 2D fallback for initial WebGL/physics capability failure; crypto rejection sampling, lifecycle/exactly-once/persistence reuse; no independent spectator outcomes. Helper approved unchanged packet fields plus fallback-ID prefix and optional runtimeMode diagnostic. Physical path/physics/RNG unchanged. Existing resource unwind handles failure before DOM fallback; fallback has explicit cleanup and destroy/recreate physical retry. Midroll context restoration remains later compatibility work.
+
+Final verify PASS165 tests/31 files, build:demo PASS, diff check PASS. Terminal current size/init/physics measurements PASS M02 measured budgets; browser/mobile/GPU/FPS/cold-start remain UNVERIFIED. Optional browser probe and seven consolidated pending manual checks in docs/performance-M05-B02.md. Large-WASM warning preserved. Duration/fairness restrictions, M04 release blockers and other accepted deferrals persist. No M06/commit/push/publication.
+
+## M05 final verification — 2026-11-27
+
+M05-B02 VERIFIED within its tested scope: user reports8/8 manual checks PASS in aggregate. Earlier seven-case checklist is not relabelled into eight observed procedures. No device benchmarks or individual conditional cases are inferred. New context-loss recovery IMPLEMENTED pending real-WebGL manual retest/Helper review: stop rendering, cancel unfinished session/transition/input/feedback without results, reject Reset until restoration, then explicit Reset starts fresh. Completed results remain available and prior successful persistence is retained. No physical-to-sampled midroll substitution. Context listeners removed on disposal; unchanged controller packets communicate error cancellation without spectator result.
+
+Final npm run verify PASS168 tests/31 files, lint/types/build/declarations/smoke; build:demo PASS including isolated diagnostic page; diff check PASS. Final raw5,115,555/gzip9 1,829,368 runtime bytes pass M02 bounds. Prior terminal Rapier/physics timings retained; new device timings unmeasured. docs/M05-final-verification.md provides exact production gzip server/diagnostic commands, Mac/iPhone procedures, budget comparison and all six M05 acceptance statuses. M05 remains IN PROGRESS: device performance budgets, named compatibility matrix, complete basic-accessibility review and critical-performance assessment require more evidence. WASM warning unsuppressed; release/fairness/experimental limitations retained. No M06/commit/push/publication.
+
+## M05 consolidated review — 2026-11-27
+
+Recorded user Safari measurements: Mac initialization27/open32/navigation67ms,59.99rAF FPS/P95interval17ms/600frames; iPhone167/56/237ms,60.35rAF FPS/P95interval17ms/604frames. Both cadence samples meet approved capable-device thresholds. No GPU FPS, cold-start/readiness P95 or resource-usage verification inferred.
+
+Diagnostics now reports lifecycle/errors and Reset-recovers recoverable errors on reopen, guards concurrent frame samples, shows active progress and clears stale frameError after success. Production pointer binding safely recovers an uncaptured stale primary owner. Touch policies suppress double-tap zoom while allowing pinch; scroll-lock respects multitouch zoom. Reported six-roll iPhone freeze not reproduced/conclusively located: diagnostic error-recovery gap confirmed and fixed, stale pointer path regression-tested, actual iPhone cause remains unresolved pending retest. Twelve consecutive physical touch rolls/interrupted gestures pass.
+
+Final verify172 tests/32 files PASS, demo build/diff check PASS. docs/M05-consolidated-review.md records exact LAN instructions and short iPhone-only retest; no unnecessary Mac measurements requested. M05 remains open: freeze confirmation, broader compatibility, readiness/cold-start P95/resource data and complete accessibility review pending. Existing deferrals retained; no M06/commit/publication.
+
+## M05 closure — final iPhone regression and acceptance review (2026-11-27)
+
+The user confirms all six final iPhone regression checks PASS: twelve consecutive rolls without the reported freeze; no unwanted double-tap zoom; pinch-to-zoom preserved; cancellation and subsequent input work; Continue/Open/Reopen work; successful frame measurements clear prior frame errors. The originally reported six-roll freeze did not recur in this retest. Its original root cause remains unconfirmed; the separately confirmed diagnostics recovery gap was fixed, but is not claimed as the cause. Preserve the observation for regression monitoring and collect the visible state/error and gesture stage before reload if it recurs.
+
+M05 is VERIFIED and CLOSED within its implemented and evidenced scope. Adaptive quality and fallback were accepted at their documented tested scope; local size/initialization/physics checks and the user-reported Safari cadence samples meet their measured targets. Safari evidence remains rAF cadence, not GPU FPS. No new browser/device measurements or tests were run for this documentation-only closure.
+
+The following remain explicit M07 verification and v1.0 release acceptance gates, not M05 passes: named browser/OS compatibility matrix; full Phase 14 basic-accessibility review; real GPU/WebGL context-loss and restoration test; repeated lifecycle resource/heap/GPU measurement; and 20-sample cold-start and initialization P95 measurements against the approved desktop/mobile network profiles and budgets. M07 must record actual environments/results, and these gates must pass or receive an explicit user-approved exception before release. Also preserve Node 24, broader CDN/offline, real-network, fairness, supported-device vibration, README/LICENSE/third-party notices, WASM chunk warning and experimental-duration limitations. The in-app accepted iOS vibration limitation remains documented.
+
+The complete current M05 criteria/evidence and deferred M07 release gates are mapped in `docs/M05-closure-review.md`. No source changes, tests, commits, pushes, publication or M06 work were made for this closure.

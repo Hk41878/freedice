@@ -2,7 +2,7 @@
 import process from 'node:process';
 import { Buffer } from 'node:buffer';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { arch, cpus, release, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -82,7 +82,7 @@ const report = {
   method: { sizeUnit: 'bytes; compressed totals sum independent per-file streams (no archive overhead)', compression: 'gzip level 9; Brotli quality 5',
     initialization: '5 fresh Node processes; timed package import and init separately, excluding process startup; OS/filesystem caches may be warm',
     caveat: 'terminal measurements, not browser cold-start, browser FPS or mobile timings', temporaryArtifacts: temporary },
-  production: { scope: 'current public marker JS plus declarations; NOT the full runtime library', files: production,
+  production: { scope: 'complete packaged runtime JS chunks plus declarations; runtime transfer totals exclude declarations', files: production,
     js: aggregate(production.filter(file => file.path.endsWith('.js'))), allFiles: aggregate(production) },
   demo: { scope: 'full static demo including Three.js and embedded Rapier WASM', files: demo, allFiles: aggregate(demo),
     warning: 'demo JS exceeds default 500 kB chunk warning threshold' },
@@ -90,3 +90,4 @@ const report = {
   rapierImportMs: summary(initialization.map(item => item.importMs)), rapierInitMs: summary(initialization.map(item => item.initMs)), physics,
 };
 console.log(JSON.stringify(report, null, 2));
+rmSync(temporary, { recursive: true, force: true });

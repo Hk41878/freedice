@@ -8,7 +8,7 @@ export function bindPointerSwipe(element: HTMLElement, gesture: SwipeGesture, op
   const win = doc.defaultView!;
   const oldTouch = element.style.touchAction;
   const oldSelect = element.style.userSelect;
-  element.style.touchAction = 'none'; element.style.userSelect = 'none';
+  element.style.touchAction = 'pinch-zoom'; element.style.userSelect = 'none';
   let active: number | undefined;
   let rectKey = '';
   let disposed = false;
@@ -23,6 +23,7 @@ export function bindPointerSwipe(element: HTMLElement, gesture: SwipeGesture, op
     return world ? { x: event.clientX, y: event.clientY, time: event.timeStamp, world } : null;
   };
   const down = (event: PointerEvent) => {
+    if (!disposed && active === event.pointerId && event.isPrimary && !element.hasPointerCapture(active)) cancel();
     if (disposed || active !== undefined || !options.enabled() || !event.isPrimary || event.button !== 0) return;
     const point = sample(event);
     if (!point || !gesture.begin(event.pointerId, point, options.bounds().height)) return;

@@ -1,0 +1,464 @@
+{
+  "versions": {
+    "runtime": {
+      "three": "0.187.0",
+      "@dimforge/rapier3d-compat": "0.21.0",
+      "@types/three": "0.187.0"
+    },
+    "development": {
+      "typescript": "6.0.3",
+      "vite": "8.4.0",
+      "@types/node": "24.19.4",
+      "vitest": "4.1.12",
+      "eslint": "10.15.0",
+      "@eslint/js": "10.0.1",
+      "typescript-eslint": "8.74.0"
+    }
+  },
+  "rapierEmbeddedWasm": {
+    "scope": "decoded embedded binary, not an additional network asset",
+    "raw": 3082103,
+    "gzip9": 1168707,
+    "brotli5": 1016718
+  },
+  "measuredAt": "2026-11-27T13:52:53.642Z",
+  "environment": {
+    "node": "v25.2.1",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "osRelease": "25.6.0",
+    "cpu": "Apple M4"
+  },
+  "method": {
+    "sizeUnit": "bytes; compressed totals sum independent per-file streams (no archive overhead)",
+    "compression": "gzip level 9; Brotli quality 5",
+    "initialization": "5 fresh Node processes; timed package import and init separately, excluding process startup; OS/filesystem caches may be warm",
+    "caveat": "terminal measurements, not browser cold-start, browser FPS or mobile timings",
+    "temporaryArtifacts": "/var/folders/40/rztyymxs2ljfwt2yy53vnjwh0000gn/T/freedice-baseline-DBdfZc"
+  },
+  "production": {
+    "scope": "complete packaged runtime JS chunks plus declarations; runtime transfer totals exclude declarations",
+    "files": [
+      {
+        "path": "audio/collisionAudio.d.ts",
+        "raw": 512,
+        "gzip9": 315,
+        "brotli5": 289
+      },
+      {
+        "path": "browserRuntime-BieGcHlo.js",
+        "raw": 4827344,
+        "gzip9": 1757919,
+        "brotli5": 1513983
+      },
+      {
+        "path": "camera/createCamera.d.ts",
+        "raw": 670,
+        "gzip9": 262,
+        "brotli5": 229
+      },
+      {
+        "path": "camera/resultTransition.d.ts",
+        "raw": 395,
+        "gzip9": 272,
+        "brotli5": 235
+      },
+      {
+        "path": "core/browserRuntime.d.ts",
+        "raw": 207,
+        "gzip9": 146,
+        "brotli5": 117
+      },
+      {
+        "path": "core/configuration.d.ts",
+        "raw": 518,
+        "gzip9": 262,
+        "brotli5": 218
+      },
+      {
+        "path": "core/controller.d.ts",
+        "raw": 500,
+        "gzip9": 274,
+        "brotli5": 234
+      },
+      {
+        "path": "core/launchRoll.d.ts",
+        "raw": 693,
+        "gzip9": 379,
+        "brotli5": 339
+      },
+      {
+        "path": "core/persistence.d.ts",
+        "raw": 739,
+        "gzip9": 386,
+        "brotli5": 330
+      },
+      {
+        "path": "core/runtimeTypes.d.ts",
+        "raw": 5125,
+        "gzip9": 1722,
+        "brotli5": 1628
+      },
+      {
+        "path": "fallback/random.d.ts",
+        "raw": 170,
+        "gzip9": 162,
+        "brotli5": 131
+      },
+      {
+        "path": "fallback/runtime.d.ts",
+        "raw": 221,
+        "gzip9": 159,
+        "brotli5": 125
+      },
+      {
+        "path": "fallback/unavailable.d.ts",
+        "raw": 134,
+        "gzip9": 131,
+        "brotli5": 103
+      },
+      {
+        "path": "freedice.js",
+        "raw": 17121,
+        "gzip9": 5068,
+        "brotli5": 4871
+      },
+      {
+        "path": "index.d.ts",
+        "raw": 917,
+        "gzip9": 455,
+        "brotli5": 416
+      },
+      {
+        "path": "input/bindPointerSwipe.d.ts",
+        "raw": 389,
+        "gzip9": 270,
+        "brotli5": 232
+      },
+      {
+        "path": "input/swipeGesture.d.ts",
+        "raw": 1371,
+        "gzip9": 565,
+        "brotli5": 519
+      },
+      {
+        "path": "input/throwImpulses.d.ts",
+        "raw": 960,
+        "gzip9": 422,
+        "brotli5": 386
+      },
+      {
+        "path": "input/vibrationFeedback.d.ts",
+        "raw": 383,
+        "gzip9": 241,
+        "brotli5": 211
+      },
+      {
+        "path": "multiplayer/protocol.d.ts",
+        "raw": 2448,
+        "gzip9": 978,
+        "brotli5": 926
+      },
+      {
+        "path": "multiplayer/replication.d.ts",
+        "raw": 815,
+        "gzip9": 402,
+        "brotli5": 366
+      },
+      {
+        "path": "physics/createPhysics.d.ts",
+        "raw": 4019,
+        "gzip9": 1009,
+        "brotli5": 968
+      },
+      {
+        "path": "physics/demoCalibration.d.ts",
+        "raw": 562,
+        "gzip9": 257,
+        "brotli5": 222
+      },
+      {
+        "path": "rendering/adaptiveQuality.d.ts",
+        "raw": 729,
+        "gzip9": 278,
+        "brotli5": 238
+      },
+      {
+        "path": "rendering/createView.d.ts",
+        "raw": 772,
+        "gzip9": 407,
+        "brotli5": 370
+      },
+      {
+        "path": "rendering/d6.d.ts",
+        "raw": 357,
+        "gzip9": 258,
+        "brotli5": 217
+      },
+      {
+        "path": "rendering/diceShadows.d.ts",
+        "raw": 931,
+        "gzip9": 440,
+        "brotli5": 383
+      },
+      {
+        "path": "rendering/dragPose.d.ts",
+        "raw": 770,
+        "gzip9": 416,
+        "brotli5": 368
+      },
+      {
+        "path": "rendering/floatingDice.d.ts",
+        "raw": 698,
+        "gzip9": 277,
+        "brotli5": 249
+      },
+      {
+        "path": "rendering/gestureMotion.d.ts",
+        "raw": 592,
+        "gzip9": 306,
+        "brotli5": 263
+      },
+      {
+        "path": "rendering/glassHighlights.d.ts",
+        "raw": 343,
+        "gzip9": 214,
+        "brotli5": 186
+      },
+      {
+        "path": "rendering/playingLayout.d.ts",
+        "raw": 1112,
+        "gzip9": 495,
+        "brotli5": 430
+      },
+      {
+        "path": "rendering/pointerPlane.d.ts",
+        "raw": 376,
+        "gzip9": 239,
+        "brotli5": 205
+      },
+      {
+        "path": "rendering/syncDice.d.ts",
+        "raw": 268,
+        "gzip9": 205,
+        "brotli5": 169
+      },
+      {
+        "path": "rendering/tableGeometry.d.ts",
+        "raw": 336,
+        "gzip9": 229,
+        "brotli5": 195
+      },
+      {
+        "path": "resultPresentation-CYEqrHlQ.js",
+        "raw": 15970,
+        "gzip9": 5782,
+        "brotli5": 5480
+      },
+      {
+        "path": "results/rollSession.d.ts",
+        "raw": 981,
+        "gzip9": 487,
+        "brotli5": 439
+      },
+      {
+        "path": "results/settling.d.ts",
+        "raw": 975,
+        "gzip9": 407,
+        "brotli5": 376
+      },
+      {
+        "path": "results/upwardFace.d.ts",
+        "raw": 354,
+        "gzip9": 237,
+        "brotli5": 201
+      },
+      {
+        "path": "runtime-ASRo7e-r.js",
+        "raw": 5761,
+        "gzip9": 2599,
+        "brotli5": 2415
+      },
+      {
+        "path": "three.core-18XPZPB3.js",
+        "raw": 248027,
+        "gzip9": 57578,
+        "brotli5": 54064
+      },
+      {
+        "path": "types/d6Faces.d.ts",
+        "raw": 1232,
+        "gzip9": 257,
+        "brotli5": 219
+      },
+      {
+        "path": "types/diceDimensions.d.ts",
+        "raw": 325,
+        "gzip9": 213,
+        "brotli5": 176
+      },
+      {
+        "path": "types/floating.d.ts",
+        "raw": 253,
+        "gzip9": 183,
+        "brotli5": 159
+      },
+      {
+        "path": "types/playingArea.d.ts",
+        "raw": 341,
+        "gzip9": 231,
+        "brotli5": 198
+      },
+      {
+        "path": "ui/blurPolicy.d.ts",
+        "raw": 200,
+        "gzip9": 174,
+        "brotli5": 145
+      },
+      {
+        "path": "ui/resultPresentation.d.ts",
+        "raw": 600,
+        "gzip9": 343,
+        "brotli5": 303
+      },
+      {
+        "path": "ui/runtimeDOM.d.ts",
+        "raw": 341,
+        "gzip9": 200,
+        "brotli5": 164
+      },
+      {
+        "path": "ui/scrollLock.d.ts",
+        "raw": 125,
+        "gzip9": 121,
+        "brotli5": 91
+      },
+      {
+        "path": "unavailable-C3AxU2Bp.js",
+        "raw": 99,
+        "gzip9": 106,
+        "brotli5": 89
+      }
+    ],
+    "js": {
+      "raw": 5114322,
+      "gzip9": 1829052,
+      "brotli5": 1580902
+    },
+    "allFiles": {
+      "raw": 5149081,
+      "gzip9": 1844738,
+      "brotli5": 1594870
+    }
+  },
+  "demo": {
+    "scope": "full static demo including Three.js and embedded Rapier WASM",
+    "files": [
+      {
+        "path": "assets/browserRuntime--3na6ohd.js",
+        "raw": 382808,
+        "gzip9": 94104,
+        "brotli5": 88917
+      },
+      {
+        "path": "assets/index-BgrotNeL.css",
+        "raw": 1651,
+        "gzip9": 664,
+        "brotli5": 574
+      },
+      {
+        "path": "assets/index-Dk4-0x30.js",
+        "raw": 4562883,
+        "gzip9": 1715448,
+        "brotli5": 1474298
+      },
+      {
+        "path": "assets/resultPresentation-jd2-SmBV.js",
+        "raw": 12904,
+        "gzip9": 5228,
+        "brotli5": 4924
+      },
+      {
+        "path": "assets/runtime-0cxmcWBC.js",
+        "raw": 4402,
+        "gzip9": 2264,
+        "brotli5": 2107
+      },
+      {
+        "path": "assets/unavailable-DL8vRcRS.js",
+        "raw": 60,
+        "gzip9": 80,
+        "brotli5": 63
+      },
+      {
+        "path": "index.html",
+        "raw": 3054,
+        "gzip9": 1205,
+        "brotli5": 1019
+      }
+    ],
+    "allFiles": {
+      "raw": 4967762,
+      "gzip9": 1818993,
+      "brotli5": 1571902
+    },
+    "warning": "demo JS exceeds default 500 kB chunk warning threshold"
+  },
+  "rapierPackageEntry": {
+    "path": "node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs",
+    "raw": 4340292,
+    "gzip9": 1652862,
+    "brotli5": 1414919
+  },
+  "rapierImportMs": {
+    "samples": [
+      25.575791000000002,
+      26.306582999999996,
+      25.268250000000002,
+      24.592792,
+      25.927125
+    ],
+    "minimum": 24.592792,
+    "median": 25.575791000000002,
+    "maximum": 26.306582999999996
+  },
+  "rapierInitMs": {
+    "samples": [
+      56.039667,
+      57.132082999999994,
+      56.032624999999996,
+      56.474,
+      54.003625
+    ],
+    "minimum": 54.003625,
+    "median": 56.039667,
+    "maximum": 57.132082999999994
+  },
+  "physics": {
+    "scenario": "two rounded dice, floor/four walls, first simulated second of each repeated fixed-impulse throw; may include sleeping",
+    "warmupSteps": 120,
+    "batches": 10,
+    "stepsPerBatch": 120,
+    "totalMeasuredSteps": 1200,
+    "batchMs": {
+      "samples": [
+        5.153749999999945,
+        4.07650000000001,
+        3.334041999999954,
+        4.537667000000056,
+        4.181250000000091,
+        3.3916249999999764,
+        3.5452499999998963,
+        3.7363750000000664,
+        3.629291999999964,
+        4.120124999999916
+      ],
+      "minimum": 3.334041999999954,
+      "median": 4.07650000000001,
+      "maximum": 5.153749999999945
+    },
+    "totalMs": 39.705875999999876,
+    "meanMsPerStep": 0.0330882299999999,
+    "scope": "advance() plus loop overhead; excludes launch/reset, rendering, snapshots, gesture, settling/results and browser overhead"
+  }
+}

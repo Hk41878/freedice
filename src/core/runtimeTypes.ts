@@ -43,6 +43,7 @@ export type FreeDiceSettings = Required<Omit<FreeDiceOptions, 'container' | 'phy
 export type FreeDiceUpdate = Partial<Omit<FreeDiceSettings, 'physics'>> & { physics?: Partial<PhysicsSettings> };
 export type RuntimeOptions = FreeDiceSettings & { container: HTMLElement; signal: AbortSignal };
 export interface FreeDiceEvents {
+  runtimeMode: { mode: 'physical' | 'fallback'; reason?: string };
   replication: RollPacket;
   spectatorResult: SpectatorResult;
   playbackError: PlaybackDiagnostic;
@@ -60,6 +61,7 @@ export interface FreeDiceEvents {
   persistenceError: Error;
 }
 export type RuntimeEvent =
+  | { type: 'runtimeMode'; value: FreeDiceEvents['runtimeMode'] }
   | { type: 'frame'; seconds: number; frame: PlaybackFrame }
   | { type: 'tick'; seconds: number }
   | { type: 'settle' | 'result'; value: RollResult }

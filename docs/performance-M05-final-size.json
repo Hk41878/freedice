@@ -1,0 +1,39 @@
+{
+  "scope": "all final runtime JS chunks including optional fallback; no declaration/demo bytes",
+  "files": [
+    {
+      "path": "browserRuntime-BsAKso21.js",
+      "raw": 4828550,
+      "gzip9": 1758230
+    },
+    {
+      "path": "freedice.js",
+      "raw": 17148,
+      "gzip9": 5073
+    },
+    {
+      "path": "resultPresentation-CYEqrHlQ.js",
+      "raw": 15970,
+      "gzip9": 5782
+    },
+    {
+      "path": "runtime-ASRo7e-r.js",
+      "raw": 5761,
+      "gzip9": 2599
+    },
+    {
+      "path": "three.core-18XPZPB3.js",
+      "raw": 248027,
+      "gzip9": 57578
+    },
+    {
+      "path": "unavailable-C3AxU2Bp.js",
+      "raw": 99,
+      "gzip9": 106
+    }
+  ],
+  "totals": {
+    "raw": 5115555,
+    "gzip9": 1829368
+  }
+}

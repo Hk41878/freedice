@@ -1,0 +1,21 @@
+{
+  "method": "Terminal real Rapier two-D6 roll, 390x844 canonical viewport, 120Hz stepping /30Hz JSON stream plus 1Hz keyframes; no actual network/browser",
+  "packets": 92,
+  "keyframes": 3,
+  "seconds": 2.9083333333333257,
+  "minBytes": 1228,
+  "maxBytes": 1572,
+  "meanBytes": 1457.4347826086957,
+  "meanFrameBytes": 1461.0337078651685,
+  "totalBytes": 134084,
+  "bytesPerSecondPerSpectator": 46103.381088825336,
+  "bytesPerSecondThreeSpectators": 138310.143266476,
+  "result": {
+    "id": "a598fb89-eb21-4230-84b7-f82082ac5e35-1",
+    "values": [
+      5,
+      4
+    ],
+    "total": 9
+  }
+}

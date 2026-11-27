@@ -1,3 +1,4 @@
+import { RuntimeUnavailable } from '../fallback/unavailable';
 import { replicaSettings } from '../multiplayer/protocol';
 import type { Mode, PlaybackFrame } from '../multiplayer/protocol';
 import type { FreeDiceSettings } from './runtimeTypes';
@@ -15,7 +16,7 @@ import { playingLayout, settledFrame } from '../rendering/playingLayout';
 import { setTopDownFrame, setRollingDistance } from '../camera/createCamera';
 import { DEFAULT_AREA } from '../types/playingArea';
 import { lockPageScroll } from '../ui/scrollLock';
-import { createBlurPolicy } from '../ui/blurPolicy';
+import { createAdaptiveQuality } from '../rendering/adaptiveQuality';
 import { LineBasicMaterial, LineSegments, Group, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Quaternion, Vector3 } from 'three';
 import { createD6Resources, D6_FACES } from '../rendering/d6';
 import { createPhysics, createPhysicsReady, PHYSICS } from '../physics/createPhysics';
@@ -62,10 +63,10 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
   const dom = own(createRuntimeDOM(options));
   const { container, zone, line, glass, resultPanel } = dom;
   const status = { set textContent(value: string) { notify({ type: 'status', value }); } };
-  const blur = createBlurPolicy();
+  const quality = createAdaptiveQuality(globalThis.navigator?.hardwareConcurrency);
   let unlockScroll = () => {};
   const result = createView(container);
-  if (!result.ok) { dom.dispose(); throw result.error; }
+  if (!result.ok) { dom.dispose(); throw new RuntimeUnavailable(result.error.message); }
   const view = own(result.view);
   const audio=own(createCollisionAudio()),haptics=own(createVibrationFeedback());
   audio.setEnabled(options.sound); audio.setVolume(options.volume); haptics.setEnabled(options.vibration);
@@ -97,7 +98,7 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
   const inspection = { value: '0', disabled: false };
   let physics: DicePhysics | undefined;
   let simulating = false;
-  let disposed = false;
+  let disposed = false, contextLost = false;
   let closed = false;
   const transition = own(createResultTransition(view.camera, () => config.transitionMs));
   const anchorCamera = createCamera();
@@ -211,7 +212,7 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
   const binding = own(bindPointerSwipe(zone, gesture, {
     bounds: () => container.getBoundingClientRect(),
     map: (x, y) => { updateZone(); return pointerOnPlane(x, y, container.getBoundingClientRect(), view.camera, stage, FLOATING.centerHeight); },
-    enabled: () => authorized && mode !== 'spectator' && !!physics && !debugBusy && !closed && !disposed && session.phase === 'idle' && !simulating && inspection.value === '0',
+    enabled: () => !contextLost && authorized && mode !== 'spectator' && !!physics && !debugBusy && !closed && !disposed && session.phase === 'idle' && !simulating && inspection.value === '0',
   }));
   const resetAll = () => {
     if (disposed || debugBusy) return;
@@ -222,6 +223,21 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
     dice.forEach((die, index) => die.quaternion.copy(faceRotation(index)));
     inspection.value = '0'; line.hidden = true; controls(); view.start(); status.textContent = 'Ready — swipe upward from the dice';
   };
+  view.setContextHandlers(() => {
+    if (disposed) return;
+    contextLost = true;
+    audio.silence(); haptics.cancel();
+    if (session.phase === 'result') { status.textContent = 'WebGL context lost — completed result retained; Continue remains available'; return; }
+    binding.cancel(); gesture.reset();
+    activeDrag = undefined; returning = undefined; gestureMotion?.dispose(); gestureMotion = undefined;
+    simulating = false; session.reset(); transition.reset(); presentation.reset(); physicalResult = undefined;
+    if (!closed) notify({type:'error', error:new Error('WebGL context lost: roll cancelled without result. Restore context, then Reset or recreate the instance.')});
+    status.textContent = 'WebGL context lost — interrupted roll cancelled';
+  }, () => {
+    if (disposed) return;
+    contextLost = false;
+    status.textContent = 'WebGL context restored — use Reset before rolling again';
+  });
   const inspect = () => {
     if (session.phase !== 'idle' || simulating || (gesture.state === 'dragging' || gesture.state === 'charging') || gesture.state === 'returning' || disposed) return;
     physics?.reset();
@@ -278,14 +294,16 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
     zone.style.height = `${Math.max(0, Math.min(b.height - top, Math.max(64, Math.max(...corners.map(p => p.y)) + 16 - top)))}px`;
   };
   view.setFrameHandler(seconds => {
-    if (mode === 'spectator') { blur.sample(seconds); if(remoteFrame)applyRemote({...remoteFrame,impacts:[]}); notify({type:'tick',seconds}); return; }
+    const presentationQuality = quality.sample(seconds, !closed && !disposed && container.ownerDocument.visibilityState !== 'hidden');
+    view.setPixelRatioCap(Math.min(config.maxPixelRatio, presentationQuality.dpr));
+    glass.dataset.blur = config.blur === 'adaptive' ? presentationQuality.blur : config.blur;
+    if (mode === 'spectator') { if(remoteFrame)applyRemote({...remoteFrame,impacts:[]}); notify({type:'tick',seconds}); return; }
     if (activeDrag && gestureMotion && (gesture.state === 'charging' || gesture.state === 'dragging')) {
       gestureVisualTime+=Math.min(seconds,.1)*1000;
       const visualDrag={...activeDrag,time:gestureVisualTime};
       const targets=dice.map((_die,i)=>dragPose(dragStarts[i] ?? startPosition(i),visualDrag,i,area,config.diceSizeMm / 1000));
       gestureMotion.advance(targets,seconds)?.forEach((pose,i)=>{dice[i]!.position.copy(pose.position);dice[i]!.quaternion.copy(pose.rotation);});
     }
-    glass.dataset.blur = config.blur === 'adaptive' ? blur.sample(seconds) : config.blur;
     const idlePoses = floating.sample(seconds, !closed && !disposed && !simulating && !returning && session.phase === 'idle' && gesture.state === 'ready' && inspection.value === '0');
     idlePoses?.forEach((pose,i)=>{dice[i]!.position.copy(new Vector3(pose.position.x,pose.position.y,pose.position.z));dice[i]!.quaternion.copy(pose.rotation).multiply(faceRotation(i));});
     updateZone();
@@ -355,12 +373,12 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
     glass.style.maxHeight = next.maxHeight ? `${next.maxHeight}px` : 'none'; glass.style.marginBlock = 'auto';
     resultPanel.querySelector('button')!.textContent = next.continueLabel;
     audio.setEnabled(next.sound); audio.setVolume(next.volume); haptics.setEnabled(next.vibration);
-    view.setPixelRatioCap(next.maxPixelRatio);
+    view.setPixelRatioCap(Math.min(next.maxPixelRatio, quality.current.dpr));
   };
   const snapshot = (): PlaybackFrame => {
     const p = view.camera.position, q = view.camera.quaternion;
     const capturedImpacts=recentImpacts;recentImpacts=[];
-    const phase = closed ? 'closed' : session.phase === 'transition' ? 'settling' : session.phase === 'idle'
+    const phase = closed ? 'closed' : contextLost && session.phase !== 'result' ? 'error' : session.phase === 'transition' ? 'settling' : session.phase === 'idle'
       ? gesture.state === 'dragging' || gesture.state === 'charging' || gesture.state === 'returning' ? gesture.state : 'ready'
       : session.phase === 'disposed' ? 'closed' : session.phase === 'rolling' && recovering ? 'recovery' : session.phase;
     const poses = dice.map(die => ({position:{x:die.position.x,y:die.position.y,z:die.position.z},rotation:{x:die.quaternion.x,y:die.quaternion.y,z:die.quaternion.z,w:die.quaternion.w}})) as [ReleasePose,ReleasePose];
@@ -372,8 +390,10 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
   const applyRemote = (frame: PlaybackFrame) => {
     if (mode !== 'spectator' || disposed) return;
     remoteFrame = frame;
+    const fallbackBadge = dom.host.shadowRoot?.querySelector<HTMLElement>('#runtime-mode');
+    if (fallbackBadge) { fallbackBadge.hidden = !frame.rollId?.startsWith('fallback-'); fallbackBadge.textContent = 'Fallback sampled result — no physical simulation'; }
     const next = {...config,...frame.settings}; applyVisual(next);
-    glass.dataset.blur = frame.settings.blur === 'adaptive' ? blur.sample(0) : frame.settings.blur;
+    glass.dataset.blur = frame.settings.blur === 'adaptive' ? quality.current.blur : frame.settings.blur;
     const outer = glass.getBoundingClientRect(), aspect = frame.camera.aspect;
     const style = glass.ownerDocument.defaultView?.getComputedStyle?.(glass);
     const b = {width:Math.max(0,outer.width-(parseFloat(style?.paddingLeft??'0')||0)-(parseFloat(style?.paddingRight??'0')||0)),height:Math.max(0,outer.height-(parseFloat(style?.paddingTop??'0')||0)-(parseFloat(style?.paddingBottom??'0')||0))};
@@ -403,7 +423,7 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
   applyVisual(config);
   try {
     const created = mode === 'spectator' ? undefined : await createPhysics(undefined, { floatingDice: true, diceSizeMm: config.diceSizeMm, physics: config.physics });
-    if (created && !created.ok) throw created.error;
+    if (created && !created.ok) throw new RuntimeUnavailable(created.error.message);
     if (created?.ok) physics = own(created.physics);
     updateZone();
   } catch (error) { cleanup(); throw error; }
@@ -428,7 +448,7 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
       container.style.width='100%';container.style.height='100%';container.style.left='0';container.style.top='0';layoutSize='';
       resetAll();if(closed)view.stop();else view.start();
     },
-    canConfigure: () => !debugBusy && !returning && (closed || session.phase === 'error' || (session.phase === 'idle' && gesture.state === 'ready')),
+    canConfigure: () => !contextLost && !debugBusy && !returning && (closed || session.phase === 'error' || (session.phase === 'idle' && gesture.state === 'ready')),
     restoreFaces(values) {
       savedFaces = values ? Object.freeze([...values] as [number, number]) : undefined;
       if (!simulating && session.phase === 'idle' && gesture.state === 'ready' && !returning) {

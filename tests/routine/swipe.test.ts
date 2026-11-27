@@ -182,3 +182,12 @@ test('automatic swipe release transfers pose and bounded impulses into real phys
     expect(releases).toBe(1); expect(physics.snapshot()).toEqual(before);
   } finally { gesture.dispose(); physics.dispose(); }
 });
+
+test('a new primary sequence recovers stale pointer ownership when capture disappeared without a notification',()=>{
+ const {surface,binding,gesture,callbacks}=boundFixture();
+ pointer(surface,'pointerdown');surface.captured=undefined;
+ pointer(surface,'pointerdown');expect(callbacks.cancel).toHaveBeenCalledTimes(1);
+ gesture.finishReturn();pointer(surface,'pointerdown');expect(surface.captured).toBe(1);
+ pointer(surface,'pointercancel');gesture.finishReturn();pointer(surface,'pointerdown');
+ expect(gesture.state).toBe('dragging');expect(surface.style.touchAction).toBe('pinch-zoom');binding.dispose();
+});
