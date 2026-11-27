@@ -5,6 +5,18 @@
   "description": "FreeDice temporary local development package",
   "license": "MIT",
   "type": "module",
+  "main": "./dist/freedice.js",
+  "module": "./dist/freedice.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/freedice.js"
+    }
+  },
+  "files": [
+    "dist/"
+  ],
   "engines": {
     "node": "^24.0.0 || ^25.0.0",
     "npm": ">=11.0.0"
@@ -13,21 +25,23 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build && tsc -p tsconfig.build.json",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.build.json && node scripts/fix-declarations.mjs",
     "smoke": "node scripts/smoke.mjs",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
     "verify": "npm run lint && npm run build && npm run test && npm run smoke",
-    "dev:lan": "vite --host 0.0.0.0 --port 3010 --strictPort"
+    "dev:lan": "vite --host 0.0.0.0 --port 3010 --strictPort",
+    "build:demo": "node scripts/build-demo.mjs",
+    "measure:multiplayer": "node scripts/measure-multiplayer.mjs"
   },
   "dependencies": {
     "three": "0.187.0",
-    "@dimforge/rapier3d-compat": "0.21.0"
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@types/three": "0.187.0"
   },
   "devDependencies": {
     "typescript": "6.0.3",
     "vite": "8.4.0",
-    "@types/three": "0.187.0",
     "@types/node": "24.19.4",
     "vitest": "4.1.12",
     "eslint": "10.15.0",

@@ -9,7 +9,7 @@ Only ✅ Verified work counts toward completion. Status definitions follow MASTE
 | M01 | Foundation | ✅ Verified |
 | M02 | Proof of Concept | ✅ Verified |
 | M03 | Core experience | ✅ Verified / closed with accepted exceptions |
-| M04 | Library architecture | ⬜ Pending |
+| M04 | Library architecture | ✅ Verified / closed within Helper-approved scope; deferred requirements and release blockers retained |
 | M05 | Optimization | ⬜ Pending |
 | M06 | Playground | ⬜ Pending |
 | M07 | Verification | ⬜ Pending |
@@ -170,3 +170,93 @@ The user manually confirmed that the refined collision sound is smoother and app
 iOS Safari vibration is an accepted browser limitation. Physical vibration on devices exposing the standard API remains pending. Weak table shadows remain user-accepted DEFERRED, and the existing demo bundle warning remains open. Production defaults remain approved. The 3-second and refined 5-second profiles remain experimental demo options pending comprehensive fairness verification. The 8-second candidate remains excluded.
 
 Final npm run verify PASS with 92 tests across 21 files, lint, strict types, production/declaration build and smoke. M03 is closed within accepted scope and ready for the authorized M04 batch. Public API, scoped last-face persistence and other M04 requirements remain recorded for that milestone. The current branch is main at core checkpoint 9ab7f93. Final audio checkpoint commands are in docs/M03-checkpoint.md.
+
+
+## M04-B01 — public API and runtime extraction (2026-11-27)
+
+M03 accepted by Helper/user and checkpoint `2317d52` verified on main; starting working tree was clean. Earlier checkpoint-preparation entries are historical. M03 remains verified with its accepted exceptions.
+
+| Batch | Status | Evidence |
+|---|---|---|
+| M04-B01 | ✅ Verified | Helper approved B01; user confirmed all eight manual checks PASS. Previous 105 tests /23 files, lint/types/build/declarations/smoke and demo build PASS. No additional per-case/device results inferred. |
+| M04-B02 | ✅ Verified within Helper-approved scope | Helper accepted M04 closure. User confirms spectator regression fixed, all156 automated tests and all6 latest manual regression checks PASS. This aggregate manual report does not upgrade unrelated pending device/persistence checks. |
+| M04-B03 | ✅ Verified within packaging/scope review | Package ESM export and declarations resolve; archive allowlist and independent consumer verified. Natural production duration retained; public target/profiles deferred pending independent fairness/realism verification and Helper approval. No registry/public-release verification. |
+
+Public signatures, defaults, state/event ordering, invalid-operation behavior, internal demo seam and focused pending manual checklist are in docs/public-api.md. New terminal tests run real Rapier and runtime orchestration with lightweight DOM/renderer doubles; they do not verify browser visuals, WebGL, audible output or mobile performance. B01 is not counted as verified completion before Helper/user review. Production physics and approved M03 geometry/gestures/camera/audio remain unchanged. The temporary controls/background and experimental profile selection stay demo-owned; 3s/refined5s remain experimental, no 8s option.
+
+Preserve deferred weak table shadows, existing bundle warning, supported-device physical vibration, accepted iOS vibration limitation, Node24 execution, wider browser/device/CDN/offline tests, quantitative browser performance/memory and comprehensive fairness cohorts. Scope-local pending checks include shadow-DOM appearance/layout, two real browser instances, close/reopen and destroy during gestures/initialization. No dependencies changed, commits, publication, push or B02/B03 work.
+
+
+## M04-B02 independent persistence and review hold
+
+B01 is accepted by Helper; user reports all eight manual checks PASS. This is aggregate user evidence, not an independently executed Worker browser session or a per-device compatibility claim. B01 is now verified. Earlier B01 pending entries are historical.
+
+B02 persistence is implemented pending manual/Helper review: explicit optional stable scope/storage adapter, lazy localStorage, versioned validated records, nonfatal persistenceError events, successful-result-only writes, restore across instance recreation, and in-memory last faces without persistent storage. Restored faces appear only in idle display, are removed before new physical launch poses, return after cancelled gestures, and do not emit new results. The demo opts into a stable development scope for manual reload/restart evaluation. Safe config changes reject cancellation return as well as active rolls.
+
+Current npm run verify PASS: 114 tests /24 files, zero-warning lint, strict types, production/declaration build and smoke. Separate demo build PASS, existing size warning retained. No actual browser restart, new visual or storage-policy manual checks have been performed. Multiplayer validation/synchronization/cleanup tests and local multiplayer harness are NOT implemented because approval is pending.
+
+The user explicitly requested the complete contents of docs/M04-B02-design-review.md for Helper review and authorized continuing only independent persistence while that review is pending. Proposed multiplayer contract/customization bounds are documentation only. README final requirements are recorded in that proposal; no unpublished npm/CDN integration is claimed. B02 overall is incomplete, not verified or PASS. Production physics, experimental profile restrictions and all deferred issues remain unchanged. No Master Plan changes, dependencies, B03, commit, push or publication.
+
+
+## M04-B02 approved continuation — implemented, pending review (2026-11-27)
+
+Helper/user approved the design proposal, two D6 v1.0 scope, customization bounds/cross-field validation, provisional replication defaults and opt-in persistence. This supersedes the prior design hold; B01 remains verified from its accepted eight manual passes. M04-B03 is not started.
+
+Implemented typed advanced visual/size/presentation/physics configuration with preserved defaults; matched proportional 12–20mm visual/collider geometry; transactional idle physics replacement; conservative energy/dissipation validation; separate standalone/controller/read-only spectator modes; explicit authorized session/controller epochs; serializable gestures/physical/camera/result frames; bounded interpolation/reorder, keyframe/late-join recovery, stale/malformed rejection and separate spectatorResult events. Spectators create no Rapier world and never overwrite local successful results. No mandatory transport/server/authentication/paid services. Demo persistence scope controls and a four-cell in-memory network harness are available.
+
+Final npm run verify PASS: 137 tests /27 files, zero-warning lint, strict TypeScript (including measurement source), library/declaration build and smoke. npm run build:demo PASS for main and multiplayer entries; existing chunk warning retained. git diff --check PASS. Measured actual JSON baseline: 98 packets /3.133s, 1,228–1,542 bytes (mean1,458.32), 45,611.17 bytes/s per spectator /136,833.51 bytes/s for three direct recipients. This is terminal application-payload measurement from one real physics trace, not network/mobile timing or fairness evidence. Complete API and consolidated manual instructions are in docs/public-api.md and TESTING.md.
+
+No new B02 manual visual/device/restart/network results were claimed. B02 is implemented but not counted verified pending Helper/user review. Keep weak shadows, bundle warning, iOS vibration limits/pending supported-device vibration, Node24/browser/CDN/offline, instrumented browser performance/memory, duration API/calibration and comprehensive production/experimental/custom-physics fairness work outstanding. Production defaults unchanged; named 3s/refined5s stay demo-only, no8s. Existing B01 work preserved, main remains2317d52, no staging/commit/push/publication or B03 work.
+
+
+## M04-B02 slingshot regression correction — implemented, retest pending
+
+User clarified the failure occurs while pulling back in the multiplayer harness on Mac/iPhone, with "Release pose outside supported bounds"; standalone was reported working and other functionality satisfactory. This does not verify all individual B02 checklist cases. Worker reproduced the harness rejection in one lightweight local browser gesture, and reproduced the exact error automatically in standalone/controller runtimes when constrained to the measured294.5x341.5 cell. Ordinary400x800 and repeated390x844 standalone/controller releases had passed, explaining the missing coverage.
+
+Cause: the short viewport's projected near floor edge left10.601mm behind the floating center, below the unchanged13.856mm spherical release clearance, with no full8mm pull room. Existing drag clipping assumed a valid initial center. Rejected physical launch entered the guarded error state; the harness's old Open all action could not reset it, appearing frozen rather than a JS deadlock.
+
+Correction fits the rolling camera distance to the existing release-and-pull envelope only when needed. Normalized table edges (55% far width at31% height,100% near/bottom) and floating82% anchor remain; rolling angle45°, physical die dimensions/rounding/mass, all coefficients, impulses/RNG, result detection and700ms result transition are preserved. View camera and physical floor/walls share the fitted layout, including safe size updates and early pointer mapping. Open all / recover now uses the existing reset API for error states, then opens/resynchronizes; no automatic roll or fabricated result.
+
+Verification PASS: npm run verify152 tests /28 files, zero-warning lint, strict types/library/declarations/smoke; npm run build:demo both entries; git diff --check. New coverage includes measured failing cell, phone repetition/cancellation/reopen, strict rejected-pose failure followed by successful recovery, charged synchronization to5 spectators, and0/1/3/8/16 protocol spectator counts. The library has no four-player limit; only the demonstration creates four views. Node-only fake event targets allow the intentional per-instance listener fan-out; cleanup assertions remain in place.
+
+Post-fix real-browser verification could not complete after the local server became unavailable (connection refused); no Mac/iPhone post-fix PASS is claimed. Retest charged pull/release/diagonals, cancellation, resize, recovery button, spectator sync/late join/handoff and disposal. All earlier deferred issues and experimental-physics restrictions remain. B02 stays implemented pending Helper/manual review. No B03, commits, publication or system/dependency changes.
+
+
+## M04-B02 spectator timeline regression — closure suspended
+
+User reports frequent intermittent skipped rolling/camera playback (e.g. Player4 controller, Player3 observer). M04 closure is explicitly suspended. Reproduced with deterministic tests, including normal lossless60ms latency/±30ms jitter: a700ms camera phase was reduced to433ms. Earlier tests checked final results but did not assert complete presented phase duration.
+
+Root: a keyframe could bypass the sequence queue whenever pending successors existed or it overtook a missing packet. It replaced frames, cleared already-received rolling packets and reset the clock; later snapshots could skip directly to a terminal result. Startup ordinary frames arriving before a baseline were also discarded, creating artificial gaps without packet loss.
+
+Fix is confined to the replication receiver: healthy keyframes use the same bounded order/transition path as ordinary frames, retaining/draining successors and preserving queued phases/clock. Initial joins and diagnosed interruptions retain snapshot bootstrap/recovery; startup staging remains bounded and still reports need-keyframe. Buffer100ms, reorder32/500ms, timeout2s, physics, gestures and authoritative result values remain unchanged. No arbitrary hold or timer added.
+
+npm run verify PASS:156 tests /29 files, lint zero warnings, strict types, library/declarations and smoke. Regression coverage checks reordered refreshes, overtaking terminal snapshots, startup order, nine repeated rolls across three spectators/controller epochs (including Player4), full rolling/700ms camera duration within existing source/render sampling tolerance, rotation toward90° before exactly-once result, and existing late-join/interruption/stale-authority cases. No new manual/device PASS claimed. M04 remains suspended pending Helper and Mac/iPhone retests. No M05, commits or publication; all prior deferred issues remain.
+
+
+## M04 closure resumed — accepted regression evidence (2026-11-27)
+
+User explicitly confirms the multiplayer animation regression is fixed, all156 automated tests passed and all6 latest user-executed manual regression tests passed. Record the six as an aggregate report: no individual case list, device versions, timestamps or network measurements were supplied. This acceptance resolves the spectator-animation closure suspension. Previous suspended/pending-regression entries remain historical and are superseded at this scope.
+
+Resume M04 closure review; do not equate removal of the regression blocker with verified completion of every planned batch/requirement. docs/M04-closure-review.md maps all7 milestone Definition of Done items to existing implementation/test evidence and preserves outstanding items. B01 remains verified. B02 implementation/latest regression evidence is accepted for review, without inferring every older customization/persistence/device checklist case passed. B03 is still recorded pending with no supplied implementation instruction, and the recorded natural-duration public API option is still unimplemented while experimental profiles remain excluded from production. Helper must reconcile these items before final M04 closure; no requirement is silently waived.
+
+Documentation-only continuation: no source/dependency/system changes and no repeated verification suite. The accepted Worker suite is156 tests /29 files with lint/types/build/declarations/smoke PASS; the user now independently confirms all156 PASS. Six latest manual checks are USER-REPORTED PASS. Main remains2317d52 with uncommitted M04 work; no staging/commit, remote, push, publication, B03 implementation or M05 work. Preserve all accepted deferrals/compatibility/performance/fairness restrictions.
+
+## M04-B03 — natural-duration scope verification (2026-11-27)
+
+Helper decision recorded: natural physics-based duration remains production behavior. Optional configurable target-duration profiles are deferred until independent fairness and realism verification is complete and separately approved. The Master Plan retains the natural-duration behavior and explicitly labels the optional API target deferred; it is not removed or silently treated as implemented. The production exports/settings contain no duration/profile API, and the validator rejects unsupported duration/profile keys. An automated assertion covers `rollDuration`, `rollDurationTarget`, `durationProfile`, and experimental profile configuration attempts. Demo-only advisory duration display/experimental profiles remain outside the production library API; neither 3s/refined5s nor the 8s candidate is promoted.
+
+Verification on Node25.2.1: `npm run verify` PASS — lint (zero warnings), strict typecheck, library/declaration build, 29 files /156 tests, and Three.js/Rapier/compiled ESM smoke. `npm run build:demo` PASS for main and multiplayer pages; existing Vite >500kB chunk warning remains. `git diff --check` PASS. No dependency changes or browser runs. The six latest manual regression checks remain USER-REPORTED PASS in aggregate; no new manual checks were performed.
+
+M04-B03's duration-scope verification is complete. M04 itself remains open for Helper acceptance and reconciliation of the broader B02 manual checklist and previously recorded compatibility, performance, distribution and fairness limitations. The latest six manual regression checks do not replace or broaden those records. No M05, commit, push or publication.
+
+## M04 final packaging verification — 2026-11-27
+
+Closed the remaining local packaging checks. Added root ESM `exports`/`main`/`module` entries, declaration `types`, and a `dist/` package allowlist while keeping the working package private and temporary. The build now rewrites declaration-only relative specifiers to `.js` paths for NodeNext consumers. `@types/three` is exact in dependencies because the declaration graph references its types. `npm run build` passed; package-name import and construction/destroy passed from an extracted pack in an independent temporary consumer; a NodeNext TypeScript consumer resolved public API types. `npm pack --dry-run --json` included42 files (package.json + dist only),1,833,168 packed /5,139,292 unpacked bytes. Source, demo, tests, docs and node_modules were excluded. Initial pack attempt hit a pre-existing npm cache permission error; a temporary npm cache was used successfully without changing the user cache. No `npm install` from registry or publication was performed.
+
+The seven M04 acceptance criteria and evidence are mapped in docs/M04-closure-review.md. M04 is ready for Helper acceptance, not Worker-marked verified: broader B02 manual checklist evidence remains pending. Real network, browser compatibility, fairness, performance optimization and public distribution checks remain assigned to later milestones. README/LICENSE/third-party notice assembly is still a release-stage requirement; no prior public package exists for semver compatibility testing. No M05, commit, push or publication.
+
+## M04 closure — Helper accepted (2026-11-27)
+
+Helper approves M04 closure within its verified scope. All seven Milestone 04 acceptance criteria are now recorded ✅ Verified against the implementation, existing automated evidence, package/declaration consumer checks and accepted user reports in `docs/M04-closure-review.md`. The 156-test suite and six latest manual regression checks are recorded from prior Worker/user verification; they were not rerun for this documentation-only closure. No unrelated manual/device checks are inferred.
+
+M04 is closed with its stated scope boundaries. Configurable duration targets and experimental physics profiles remain deferred pending independent fairness/realism verification and approval. Broader browser/Node24/CDN/offline and real-network checks, performance optimization/heap-GPU measurement, broader persistence/customization/device manual checks and release packaging (final README, LICENSE/third-party notices, public registry/CDN verification) remain pending in later milestones. Existing accepted issues and platform limitations remain unchanged. No M05 implementation, commit, push or publication was performed.

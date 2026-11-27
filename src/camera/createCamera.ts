@@ -1,6 +1,6 @@
 import { PerspectiveCamera, Vector3 } from 'three';
 const rollingDistances = new WeakMap<PerspectiveCamera, number>();
-export function setRollingDistance(camera: PerspectiveCamera, distance: number) { rollingDistances.set(camera, distance); setCameraElevation(camera, Math.PI / 4); }
+export function setRollingDistance(camera: PerspectiveCamera, distance: number, preserveElevation = false) { rollingDistances.set(camera, distance); setCameraElevation(camera, preserveElevation ? elevations.get(camera) ?? Math.PI / 4 : Math.PI / 4); }
 const topFrames = new WeakMap<PerspectiveCamera, { x: number; z: number; distance: number; fov?: number; points?: readonly {x:number;y:number;z:number}[] }>();
 export function setTopDownFrame(camera: PerspectiveCamera, frame: { x: number; z: number; distance: number; fov?: number; points?: readonly {x:number;y:number;z:number}[] }) { topFrames.set(camera, frame); setCameraElevation(camera, elevations.get(camera) ?? Math.PI / 4); }
 const elevations = new WeakMap<PerspectiveCamera, number>();

@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
 import { REVISION, Vector3 } from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
-import { foundationBuild } from '../dist/freedice.js';
+import { FreeDice, foundationBuild } from '../dist/freedice.js';
 assert.equal(foundationBuild, true);
+const dice = new FreeDice({ sound: false });
+assert.equal(dice.state, 'closed');
+dice.destroy();
+assert.equal(dice.state, 'destroyed');
 assert.equal(new Vector3(1, 2, 3).lengthSq(), 14);
 await RAPIER.init();
 assert.equal(typeof RAPIER.version(), 'string');

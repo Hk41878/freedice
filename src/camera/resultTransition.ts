@@ -1,7 +1,7 @@
 import type { PerspectiveCamera } from 'three';
 import { setCameraElevation } from './createCamera';
 export const CAMERA_TRANSITION_MS = 700;
-export function createResultTransition(camera: PerspectiveCamera) {
+export function createResultTransition(camera: PerspectiveCamera, duration: () => number = () => CAMERA_TRANSITION_MS) {
   let phase: 'idle' | 'running' | 'done' | 'disposed' = 'idle';
   let elapsed = 0;
   let id = '';
@@ -13,10 +13,11 @@ export function createResultTransition(camera: PerspectiveCamera) {
     },
     advance(milliseconds: number) {
       if (phase !== 'running' || !Number.isFinite(milliseconds) || milliseconds < 0) return undefined;
-      elapsed = Math.min(CAMERA_TRANSITION_MS, elapsed + milliseconds);
-      const t = elapsed / CAMERA_TRANSITION_MS, eased = t * t * t * (t * (t * 6 - 15) + 10);
+      const limit = duration();
+      elapsed = Math.min(limit, elapsed + milliseconds);
+      const t = limit === 0 ? 1 : elapsed / limit, eased = t * t * t * (t * (t * 6 - 15) + 10);
       setCameraElevation(camera, Math.PI / 4 + eased * Math.PI / 4);
-      if (elapsed < CAMERA_TRANSITION_MS) return undefined;
+      if (elapsed < limit) return undefined;
       phase = 'done'; return id;
     },
     reset() { if (phase !== 'disposed') { phase = 'idle'; elapsed = 0; id = ''; setCameraElevation(camera, Math.PI / 4); } },

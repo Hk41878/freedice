@@ -2,7 +2,7 @@ import { Quaternion, Vector3 } from 'three';
 import { minimumDiceHeight } from './dragPose';
 type Pose = {position:{x:number;y:number;z:number};rotation:{x:number;y:number;z:number;w:number}};
 /** Frame-rate independent visual ownership bridge; physics receives its displayed pose. */
-export function createGestureMotion(initial:readonly Pose[]) {
+export function createGestureMotion(initial:readonly Pose[], size = .016) {
   const poses=initial.map(p=>({position:new Vector3(p.position.x,p.position.y,p.position.z),rotation:new Quaternion(p.rotation.x,p.rotation.y,p.rotation.z,p.rotation.w)}));
   let disposed=false;
   return {
@@ -13,7 +13,7 @@ export function createGestureMotion(initial:readonly Pose[]) {
       poses.forEach((p,i)=>{const target=targets[i];if(!target)return;
         p.position.lerp(new Vector3(target.position.x,target.position.y,target.position.z),translation);
         p.rotation.slerp(new Quaternion(target.rotation.x,target.rotation.y,target.rotation.z,target.rotation.w),rotation);
-        p.position.y=Math.max(p.position.y,minimumDiceHeight(p.rotation));
+        p.position.y=Math.max(p.position.y,minimumDiceHeight(p.rotation, size));
       });
       return poses;
     },

@@ -33,11 +33,12 @@ function initialize(container: HTMLElement, renderer: Renderer) {
   let onFrame: ((seconds: number) => void) | undefined;
   let lastTime: number | undefined;
   let lastSize = "";
+  let pixelRatioCap = 2;
   const resize = () => {
     if (disposed) return;
     const { width, height } = container.getBoundingClientRect();
     const visible = width > 0 && height > 0;
-    const ratio = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    const ratio = Math.min(pixelRatioCap, Math.max(1, window.devicePixelRatio || 1));
     const key = `${width}/${height}/${ratio}`;
     if (key === lastSize) return visible;
     lastSize = key;
@@ -73,6 +74,7 @@ function initialize(container: HTMLElement, renderer: Renderer) {
   }
   return {
     scene, camera,
+    setPixelRatioCap(value: number) { if(value === pixelRatioCap)return; pixelRatioCap = value; lastSize = ""; resize(); },
     setFrameHandler(handler: ((seconds: number) => void) | undefined) { onFrame = handler; lastTime = undefined; },
     start() {
       if (disposed || running) return;

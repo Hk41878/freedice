@@ -25,6 +25,7 @@
     "vite.config.ts",
     "tests/**/*.ts",
     "vitest.config.ts",
-    "demo/**/*.ts"
+    "demo/**/*.ts",
+    "scripts/**/*.ts"
   ]
 }

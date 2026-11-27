@@ -22,14 +22,14 @@ export function createDiceShadows() {
   let disposed=false;
   const meshes=[0,1].map(()=>{
     const material=new ShaderMaterial({transparent:true,depthWrite:false,
-      uniforms:{center:{value:new Vector2()},radius:{value:.01},core:{value:.008},softness:{value:.003},opacity:{value:.2},edges:{value:Array.from({length:4},()=>new Vector3())}},
+      uniforms:{center:{value:new Vector2()},radius:{value:.01},core:{value:.008},softness:{value:.003},opacity:{value:.2},rounding:{value:.002},edges:{value:Array.from({length:4},()=>new Vector3())}},
       vertexShader:`varying vec2 localFloor; varying vec2 radial; uniform vec2 center; uniform float radius;
         void main(){radial=position.xy;localFloor=center+vec2(position.x,-position.y)*radius;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec2 localFloor; varying vec2 radial; uniform float opacity; uniform float radius; uniform float core; uniform float softness; uniform vec3 edges[4];
+      fragmentShader:`varying vec2 localFloor; varying vec2 radial; uniform float opacity; uniform float radius; uniform float core; uniform float softness; uniform float rounding; uniform vec3 edges[4];
         void main(){for(int i=0;i<4;i++){if(dot(edges[i].xy,localFloor)+edges[i].z<0.) discard;}
-        vec2 q=abs(radial*radius)-vec2(core-.002);
-        float d=length(max(q,vec2(0.)))+min(max(q.x,q.y),0.)-.002;
+        vec2 q=abs(radial*radius)-vec2(core-rounding);
+        float d=length(max(q,vec2(0.)))+min(max(q.x,q.y),0.)-rounding;
         float a=(1.-smoothstep(-softness,softness,d))*opacity;
         a*=1.-smoothstep(.9,1.,max(abs(radial.x),abs(radial.y)));
         gl_FragColor=vec4(.07,.09,.12,a);}`,
@@ -45,11 +45,13 @@ export function createDiceShadows() {
         (mesh.material.uniforms['edges']!.value as Vector3[])[i]!.set(-dz,dx,dz*a.x-dx*a.z);
       });
     },
-    update(positions:readonly {x:number;y:number;z:number}[]) {
+    update(positions:readonly {x:number;y:number;z:number}[], scale=1) {
       if(disposed) return;
       meshes.forEach((mesh,i)=>{
         const p=positions[i];mesh.visible=!!p;if(!p)return;
-        const pose=shadowPose(p);mesh.position.set(pose.x,.00004,pose.z);mesh.scale.setScalar(pose.radius);
+        const pose=shadowPose({x:p.x/scale,y:p.y/scale,z:p.z/scale});
+        pose.x*=scale;pose.z*=scale;pose.radius*=scale;pose.core*=scale;pose.softness*=scale;mesh.material.uniforms['rounding']!.value=.002*scale;
+        mesh.position.set(pose.x,.00004,pose.z);mesh.scale.setScalar(pose.radius);
         mesh.material.uniforms['center']!.value.set(pose.x,pose.z);
         mesh.material.uniforms['radius']!.value=pose.radius;
         mesh.material.uniforms['core']!.value=pose.core;mesh.material.uniforms['softness']!.value=pose.softness;mesh.material.uniforms['opacity']!.value=pose.opacity;

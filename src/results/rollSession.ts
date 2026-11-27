@@ -7,13 +7,13 @@ import { upwardFace } from './upwardFace';
 
 export type RollResult = Readonly<{ id: string; values: readonly [number, number]; total: number }>;
 type Phase = 'idle' | 'rolling' | 'transition' | 'result' | 'error' | 'disposed';
-let sequence = 0;
-const prefix = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 /** Internal lifecycle coordinator; adapter keeps it independent of Rapier and UI. */
 export function createRollSession(adapter: {
-  area?(): PlayingArea; snapshot(): readonly DieState[]; preserve(index: number): void; recover(index: number): void;
+  size?(): number; area?(): PlayingArea; snapshot(): readonly DieState[]; preserve(index: number): void; recover(index: number): void;
 }, events: { settled(result: RollResult): void; result(result: RollResult): void; error(error: Error): void }) {
+  let sequence = 0;
+  const prefix = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   let phase: Phase = 'idle';
   let id = '';
   let result: RollResult | undefined;
@@ -28,6 +28,7 @@ export function createRollSession(adapter: {
   const clear = () => { accepted = []; ages = [0, 0]; retries = [0, 0]; result = undefined; trackers.forEach(t => t.reset()); };
   return {
     get phase() { return phase; },
+    get id() { return id; },
     start() {
       if (phase !== 'idle') return undefined;
       clear(); phase = 'rolling'; id = `${globalThis.crypto?.randomUUID?.() ?? prefix}-${++sequence}`;
@@ -54,8 +55,8 @@ export function createRollSession(adapter: {
           if (accepted[i]) continue;
           const state = states[i]!;
           const value = stable[i] ? upwardFace(state.rotation) : undefined;
-          const onFloor = Math.abs(state.position.y - D6_SIZE / 2) <= SETTLING.floorTolerance
-            && insideArea(state.position, adapter.area?.() ?? DEFAULT_AREA, D6_SIZE / 2 - SETTLING.floorTolerance);
+          const onFloor = Math.abs(state.position.y - (adapter.size?.() ?? D6_SIZE) / 2) <= SETTLING.floorTolerance
+            && insideArea(state.position, adapter.area?.() ?? DEFAULT_AREA, (adapter.size?.() ?? D6_SIZE) / 2 - SETTLING.floorTolerance);
           if (value !== undefined && onFloor) {
             adapter.preserve(i);
             accepted[i] = { value, state: { ...state, position: { ...state.position }, rotation: { ...state.rotation } } };

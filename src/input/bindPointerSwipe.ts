@@ -26,6 +26,8 @@ export function bindPointerSwipe(element: HTMLElement, gesture: SwipeGesture, op
     if (disposed || active !== undefined || !options.enabled() || !event.isPrimary || event.button !== 0) return;
     const point = sample(event);
     if (!point || !gesture.begin(event.pointerId, point, options.bounds().height)) return;
+    // A dragStart subscriber may destroy the instance synchronously.
+    if (disposed) return;
     active = event.pointerId; rectKey = signature();
     try { element.setPointerCapture(active); } catch { cancel(); return; }
     event.preventDefault();

@@ -1,3 +1,4 @@
+import type { PhysicsSettings } from '../core/configuration';
 import { DEMO_CALIBRATIONS } from './demoCalibration';
 import type { DemoCalibration } from './demoCalibration';
 import { FLOATING } from '../types/floating';
@@ -22,25 +23,26 @@ async function initializeRapier() {
   await initialization;
 }
 
-export async function createPhysics(initialize: () => Promise<void> = initializeRapier, options: { floatingDice?: boolean; experimentalDemoProfile?: DemoCalibration } = {}) {
+export async function createPhysics(initialize: () => Promise<void> = initializeRapier, options: { floatingDice?: boolean; experimentalDemoProfile?: DemoCalibration; diceSizeMm?: number; physics?: Readonly<PhysicsSettings> } = {}) {
   let world: RAPIER.World | undefined;
   try {
     if(options.experimentalDemoProfile !== undefined && !Object.hasOwn(DEMO_CALIBRATIONS,options.experimentalDemoProfile)) throw new Error('Unknown experimental demo physics profile');
     await initialize();
-    world = new RAPIER.World({ x: 0, y: PHYSICS.gravity, z: 0 });
-    return { ok: true as const, physics: configure(world, options.floatingDice ?? false, options.experimentalDemoProfile) };
+    world = new RAPIER.World({ x: 0, y: -(options.physics?.gravity ?? -PHYSICS.gravity), z: 0 });
+    return { ok: true as const, physics: configure(world, options.floatingDice ?? false, options.experimentalDemoProfile, options.diceSizeMm, options.physics) };
   } catch (cause) {
     world?.free();
     return { ok: false as const, error: cause instanceof Error ? cause : new Error(String(cause)) };
   }
 }
 
-function configure(world: RAPIER.World, floatingDice: boolean, experimentalDemoProfile?: DemoCalibration) {
+function configure(world: RAPIER.World, floatingDice: boolean, experimentalDemoProfile?: DemoCalibration, diceSizeMm = 16, custom?: Readonly<PhysicsSettings>) {
   // Per-world fixed coefficients. Production defaults are never mutated.
-  const material = Object.freeze({... (experimentalDemoProfile ? DEMO_CALIBRATIONS[experimentalDemoProfile] : PHYSICS)});
+  const size = diceSizeMm / 1000, radius = D6_RADIUS * size / D6_SIZE;
+  const material = Object.freeze({ ...PHYSICS, ...custom, ...(experimentalDemoProfile ? DEMO_CALIBRATIONS[experimentalDemoProfile] : {}) });
   world.timestep = PHYSICS.timestep;
   // Small objects need appropriately scaled contact tolerances/sleep thresholds.
-  world.lengthUnit = D6_SIZE;
+  world.lengthUnit = size;
   world.maxCcdSubsteps = 4;
   let area: PlayingArea = DEFAULT_AREA;
   const wall = 0.01;
@@ -69,9 +71,9 @@ function configure(world: RAPIER.World, floatingDice: boolean, experimentalDemoP
       .setCcdEnabled(true).setCanSleep(true)
       .setLinearDamping(material.linearDamping).setAngularDamping(material.angularDamping));
     // Rapier's border radius expands a cuboid; subtract it from core half-extents.
-    const core = D6_SIZE / 2 - D6_RADIUS;
-    world.createCollider(RAPIER.ColliderDesc.roundCuboid(core, core, core, D6_RADIUS)
-      .setMass(PHYSICS.mass).setFriction(material.friction).setRestitution(material.restitution), body);
+    const core = size / 2 - radius;
+    world.createCollider(RAPIER.ColliderDesc.roundCuboid(core, core, core, radius)
+      .setMass(custom ? custom.massGrams / 1000 : PHYSICS.mass).setFriction(material.friction).setRestitution(material.restitution), body);
     return body;
   });
   const events = new RAPIER.EventQueue(true);
@@ -98,7 +100,7 @@ function configure(world: RAPIER.World, floatingDice: boolean, experimentalDemoP
       else if(impacts.length<16) impacts.push({kind:a>=0&&b>=0?'dice':'table',impulse,pair});
     });
   };
-  const launchHeight = floatingDice ? FLOATING.centerHeight - D6_SIZE/2 : 0;
+  const launchHeight = floatingDice ? FLOATING.centerHeight - size/2 : 0;
   const preserved = new Set<number>();
   let disposed = false;
   let accumulator = 0;
@@ -109,7 +111,7 @@ function configure(world: RAPIER.World, floatingDice: boolean, experimentalDemoP
     preserved.clear();
     bodies.forEach((body, i) => {
       body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
-      body.setTranslation({ x: i === 0 ? -0.012 : 0.012, y: launchHeight + (released ? 0.045 + i * 0.01 : D6_SIZE / 2), z: 0.025 }, true);
+      body.setTranslation({ x: i === 0 ? -0.012 : 0.012, y: launchHeight + (released ? 0.045 + i * 0.01 : size / 2), z: 0.025 }, true);
       body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
       body.setLinvel({ x: 0, y: 0, z: 0 }, true);
       body.setAngvel({ x: 0, y: 0, z: 0 }, true);
@@ -136,7 +138,7 @@ function configure(world: RAPIER.World, floatingDice: boolean, experimentalDemoP
       }
       if (poses) for (const pose of poses) {
         const p = pose.position; const q = pose.rotation;
-        const margin = Math.sqrt(3) * D6_SIZE / 2;
+        const margin = Math.sqrt(3) * size / 2;
         if (![p.x, p.y, p.z, q.x, q.y, q.z, q.w].every(Number.isFinite)
           || !insideArea(p, area, margin) || p.y < (floatingDice ? FLOATING.centerHeight - FLOATING.amplitude : 0.016) || p.y > launchHeight + 0.08
           || Math.abs(Math.hypot(q.x, q.y, q.z, q.w) - 1) > 0.001) throw new Error('Release pose outside supported bounds');
@@ -198,3 +200,9 @@ function configure(world: RAPIER.World, floatingDice: boolean, experimentalDemoP
   };
 }
 export type DicePhysics = Extract<Awaited<ReturnType<typeof createPhysics>>, { ok: true }>['physics'];
+
+/** Already-initialized internal synchronous constructor for transactional idle updates. */
+export function createPhysicsReady(diceSizeMm: number, physics: Readonly<PhysicsSettings>) {
+  const world = new RAPIER.World({x:0,y:-physics.gravity,z:0});
+  try { return configure(world, true, undefined, diceSizeMm, physics); } catch (cause) { world.free(); throw cause; }
+}

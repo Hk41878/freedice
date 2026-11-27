@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FreeDice local multiplayer harness</title></head><body>
+<header><strong>Local multiplayer harness</strong> — one controller, three read-only spectators. In-memory transport only; separate devices require your own authorized transport.</header>
+<section id="controls"><label>Controller <select id="controller"><option value="0">Player 1</option><option value="1">Player 2</option><option value="2">Player 3</option><option value="3">Player 4</option></select></label>
+<label>Latency (ms) <input id="latency" type="number" min="0" max="2000" value="60"></label><label>Jitter (ms) <input id="jitter" type="number" min="0" max="300" value="30"></label>
+<label>Drop % <input id="drop" type="number" min="0" max="100" value="0"></label><label>Duplicate % <input id="duplicate" type="number" min="0" max="100" value="0"></label>
+<label><input id="pause" type="checkbox">Interrupt transport</label><button id="resync">Fresh keyframe</button><button id="join">Recreate a spectator (late join)</button><button id="open">Open all / recover</button><button id="destroy">Dispose all</button>
+<output id="stats" role="status">Initializing</output></section>
+<main id="players"><article><h2>Player 1</h2><div class="mount"></div><output></output></article><article><h2>Player 2</h2><div class="mount"></div><output></output></article><article><h2>Player 3</h2><div class="mount"></div><output></output></article><article><h2>Player 4</h2><div class="mount"></div><output></output></article></main>
+<script type="module" src="./main.ts"></script></body></html>

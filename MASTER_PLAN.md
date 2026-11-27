@@ -236,7 +236,7 @@ Phase 09 — Reusable library architecture
 * Configuration validation.
 * Sensible defaults.
 * Independent library instances.
-* Approved future M04 option: configurable natural roll-duration target, not a fixed stop time. Calibration must preserve real physics, actual face results, impulse limits, recovery and exactly-once delivery; no forced stopping, artificial prolongation or hidden corrective impulses. Coefficient profiles require review before production activation.
+* Deferred optional public configuration: a configurable natural roll-duration target is not part of the current v1.0 public API. Production rolls retain their natural physics-based duration. Reconsider a target option only after independent fairness and realism verification and Helper approval; any calibration must preserve real physics, actual face results, impulse limits, recovery and exactly-once delivery, with no forced stopping, artificial prolongation or hidden corrective impulses. Experimental coefficient profiles are not exposed through the production API and require independent fairness/realism review before any production activation.
 * Approved M04 requirement: each instance remembers individual faces from its last successfully completed roll and displays them when reopened.
 * Appropriately scoped local persistence must retain those faces across page refresh and browser restart, with graceful handling of unavailable storage.
 * Failed or cancelled rolls must not overwrite saved faces. Persistence must never determine or manipulate future physical outcomes.
@@ -320,6 +320,7 @@ Fallback	Enabled
 * Document all public settings.
 * Preserve realistic defaults.
 * Prevent configuration changes from corrupting active rolls.
+* Production roll duration remains natural and physics-based. A configurable target-duration option is deferred until independent fairness and realism verification is complete and separately approved; experimental coefficient profiles are not public settings.
 Phase 11 — Lifecycle and state management
 * Explicit state machine.
 * Closed, initializing and ready states.
