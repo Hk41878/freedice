@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101218">
+<title>404 — FreeDice</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 42%,#242a36 0%,#101218 58%);color:#f5f6f8;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}header,footer{width:min(100%,1100px);margin:auto;padding:26px clamp(20px,5vw,48px)}header{margin-top:0;margin-bottom:0}.brand{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:21px;font-weight:750;letter-spacing:-.7px}.brand svg{width:29px;height:29px}main{flex:1;display:grid;place-items:center;padding:36px 20px 48px;text-align:center}.content{width:min(100%,640px)}.eyebrow{font-size:11px;letter-spacing:.22em;color:#a9b1c0;font-weight:700}.art{width:min(100%,420px);margin:18px auto 8px;display:block;overflow:visible}.die-a,.die-b{transform-box:fill-box;transform-origin:center;animation:float 4s ease-in-out infinite}.die-b{animation-delay:-2s}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}h1{font-size:clamp(40px,8vw,66px);line-height:1.08;letter-spacing:-.055em;margin:10px 0 16px}p{color:#b9c0cd;margin:0 auto;max-width:400px}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;text-decoration:none;font-weight:650;min-height:48px;transition:transform .2s,background .2s;border:1px solid #454b58;color:#f5f6f8}.primary{background:#f5f6f8;color:#101218;border-color:#f5f6f8}.button:hover{transform:translateY(-2px);background:#303644}.primary:hover{background:#dce1e9}.button:focus-visible,.brand:focus-visible{outline:3px solid #a8c7ff;outline-offset:5px}footer{margin-top:0;text-align:center;color:#929baa;font-size:12px;letter-spacing:.02em}.paused .die-a,.paused .die-b{animation-play-state:paused}@media(max-width:380px){.actions{flex-direction:column}.button{width:100%}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="FreeDice homepage"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#f5f6f8"/><g fill="#101218"><circle cx="9" cy="9" r="2.5"/><circle cx="23" cy="9" r="2.5"/><circle cx="16" cy="16" r="2.5"/><circle cx="9" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/></g></svg>FreeDice</a></header>
+<main><section class="content" aria-labelledby="heading">
+<div class="eyebrow">ERROR 404 / PAGE NOT FOUND</div>
+<svg class="art" viewBox="0 0 420 190" role="img" aria-label="Two dice showing four, surrounding a zero, forming 404">
+<defs><linearGradient id="face" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce1e9"/></linearGradient><radialGradient id="shadow"><stop stop-color="#000" stop-opacity=".65"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><g id="die"><rect x="0" y="9" width="100" height="100" rx="20" fill="#858e9e"/><rect width="100" height="100" rx="20" fill="url(#face)" stroke="#fff" stroke-opacity=".6"/><g fill="#171b23"><circle cx="26" cy="26" r="8"/><circle cx="74" cy="26" r="8"/><circle cx="26" cy="74" r="8"/><circle cx="74" cy="74" r="8"/></g></g></defs>
+<ellipse cx="95" cy="163" rx="77" ry="15" fill="url(#shadow)"/><ellipse cx="325" cy="163" rx="77" ry="15" fill="url(#shadow)"/>
+<g class="die-a"><use href="#die" transform="translate(45 32) rotate(-14 50 50)"/></g>
+<text x="210" y="129" text-anchor="middle" fill="#f5f6f8" font-size="105" font-weight="750" font-family="system-ui,sans-serif">0</text>
+<g class="die-b"><use href="#die" transform="translate(275 32) rotate(14 50 50)"/></g>
+</svg>
+<h1 id="heading">Bad roll.</h1>
+<p>Looks like this page rolled out of bounds.<br>Let's get you back in the game.</p>
+<nav class="actions" aria-label="Recovery links"><a class="button primary" href="/"> <span aria-hidden="true">←</span> Back to homepage</a><a class="button" href="/demo/">Try the dice <span aria-hidden="true">↗</span></a></nav>
+</section></main>
+<footer>FreeDice · Open-source 3D dice library</footer>
+<script>
+// Avoid unnecessary animation when this page is not visible.
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
+</script>
+</body>
+</html>
