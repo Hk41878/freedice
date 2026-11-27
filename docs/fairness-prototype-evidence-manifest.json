@@ -1,0 +1,24 @@
+{
+  "originalEvidenceUnchanged": true,
+  "originalFilesChecked": 21,
+  "hashes": {
+    "docs/fairness-prototype-comparison.json": "7dbe83c7c3f7f49131b014a63088c2a35047f16fafab095c5cde8068b82eca3f",
+    "docs/fairness-prototype-continuity-60-120.json": "a3d2376fb9ec7b576a33e6db13952f6b07b6427b4a8cc814d59b4d3ab32f1621",
+    "docs/fairness-prototype-continuity.json": "937e40bac324e0757f1769b53719088fa9898babfc953e4f9e0451708530aab9",
+    "docs/fairness-prototype-impulse-parity.json": "6d69791565f044f7f466c1e437a148c4b068b1a6c1e51fefda3a35e88bff3a2e",
+    "docs/fairness-prototype-impulse-tolerance.json": "69125aab42d6797fccca8720395c3dfd457cd7192d094413682c550913f827fa",
+    "docs/fairness-prototype-plan.md": "9b0649ef8a32dcebf7b6738ea85e11c3876ccf8d947526565084dc8a800f5b76",
+    "docs/fairness-prototype-remembered-faces.json": "880fc797bdb413c7d3df4c3bdfa56a348317ccc40af3945ab318cf6fc84c0d71",
+    "docs/fairness-prototype-report.md": "6572ceba7a358a14bd86f38faa80af95db918a4a32c84e38276513d4efc014ef",
+    "docs/fairness-prototype-results.json": "1e41a32ff3d44c2d46e73e8d66828efbef454fc666aed1c8dfaae8155dfe3ba2",
+    "docs/fairness-prototype-review.md": "89fca57ab987b3835b467f12cb4f43e77a25f6e3d78637bb8a4ae1e98d841039",
+    "docs/fairness-prototype-rolls.jsonl": "f233e650cb44f794709aacb3b821fdc04edb69064384edbf46a8d21365de25a6",
+    "docs/fairness-prototype-wire-continuity.json": "624e0f8d98cc0cc922dbc28b2ee09366fc966f393789ae5f99e625206ce903c4",
+    "tests/extended/fairness/correctionPrototypes.ts": "c3a9b142a46db727d8e09a913faeaea672f6ee325f01dfc75265941b417c65bd",
+    "tests/extended/fairness/prototypeStudySetup.ts": "efd12275bdee96e09f28f26ab356ee2397a3dbef7825ffd9243160d2ad32f70a",
+    "tests/extended/fairness/prototypeSetup.ts": "c0120f4ac37ff83dd58230a6801868eebf698c2f8ab82b85ca60cce4c7085ddf",
+    "tests/extended/fairness/prototypeGesture.ts": "ff13c81eeaf406492a3f215c65939c7600099a6db930be20b9e9596ba4b8430b",
+    "tests/extended/fairness/prototypeCohorts.test.ts": "153cfd2b26d7ebab3f38e369bf5805d500917e9ed801797b294649c60d22d3f4",
+    "tests/extended/fairness/prototypeAudit.test.ts": "4dff28ed018104cf6d3cec99a3f25a0936d2a610340859c7fa4e3e836da284f8"
+  }
+}

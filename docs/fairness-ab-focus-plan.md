@@ -1,0 +1,7 @@
+# Focused A+B diagnostic — predefined
+
+No parameter changes. Small local diagnostic: existing corrected A+B versus A+B with target mixing disabled but remembered start retained,16 independent fixed seeds ×6 equal-face starting pairs ×swipe/slingshot ×50/900ms=768 rolls. Actual public API/prototype runtime, fresh instance and fixed initial clock per observation. Target/force seeds shared across initial faces and arms, independently domain-separated. Inspect release-orientation dependence on remembered start, conditional final face tables and paired differences; report CIs/adequacy, never call sparse nonsignificance proof of independence. Retain all errors. Original thresholds unchanged (.000002 reference,2pp,5% recovery); not certification.
+
+Checks: remembered faces shown before interaction, zero jump at down, exact displayed→physical launch, real settlement and exactly-once result. Reuse completed60/120Hz spectator continuity evidence; do not rerun it. No-target ablation isolates retention from new mixing. If short poses/outcomes remain initial-dependent or evidence inadequate, A+B is not ready; do not speed up mixing, delay gestures or select outcomes. Partial target mixing alone is not a source of uniform release orientations.
+
+Optional manual larger diagnostic uses all36 initial face pairs and128 seeds per cell (36864 rolls), separate output key; not run by Worker. Fixed source namespace identical across arms. Existing prototype/evidence manifests hash-checked before/after. No new certification, candidate changes or production integration.

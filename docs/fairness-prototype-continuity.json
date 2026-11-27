@@ -1,0 +1,71 @@
+{
+  "records": [
+    {
+      "duration": 50,
+      "mode": 0,
+      "jump": 2.9802322387695312e-8,
+      "launchCount": 1,
+      "values": [
+        1,
+        1
+      ],
+      "spectatorResults": 1
+    },
+    {
+      "duration": 50,
+      "mode": 1,
+      "jump": 2.9802322387695312e-8,
+      "launchCount": 1,
+      "values": [
+        4,
+        1
+      ],
+      "spectatorResults": 1
+    },
+    {
+      "duration": 200,
+      "mode": 0,
+      "jump": 2.9802322387695312e-8,
+      "launchCount": 1,
+      "values": [
+        3,
+        6
+      ],
+      "spectatorResults": 1
+    },
+    {
+      "duration": 200,
+      "mode": 1,
+      "jump": 2.9802322387695312e-8,
+      "launchCount": 1,
+      "values": [
+        2,
+        5
+      ],
+      "spectatorResults": 1
+    },
+    {
+      "duration": 900,
+      "mode": 0,
+      "jump": 2.9802322387695312e-8,
+      "launchCount": 1,
+      "values": [
+        3,
+        3
+      ],
+      "spectatorResults": 1
+    },
+    {
+      "duration": 900,
+      "mode": 1,
+      "jump": 2.9802322387695312e-8,
+      "launchCount": 1,
+      "values": [
+        4,
+        3
+      ],
+      "spectatorResults": 1
+    }
+  ],
+  "scope": "synthetic120Hz; actual rendering/manual appearance unverified"
+}

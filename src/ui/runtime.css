@@ -35,3 +35,6 @@ button { padding:8px 12px; margin:4px; }
 @media (max-height:430px) { #result-panel {padding:8px;} #result-panel .result-heading {display:none;} #result-panel output {font-size:36px;} #result-panel button {margin-top:6px;} }
 [hidden]{display:none!important;}
 :host{font:16px system-ui;color:#18232c;}
+
+#gesture-zone:focus-visible, #keyboard-roll:focus-visible { outline:3px solid #297da6; outline-offset:3px; }
+#keyboard-roll { position:absolute; z-index:3; top:max(10px,env(safe-area-inset-top)); right:10px; min-height:44px; border:1px solid #476274; border-radius:10px; background:rgba(255,255,255,.9); color:#18232c; font:inherit; cursor:pointer; }

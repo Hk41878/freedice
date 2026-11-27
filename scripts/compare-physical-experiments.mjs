@@ -1,0 +1,8 @@
+import {createReadStream,writeFileSync,existsSync} from 'node:fs';
+import {createInterface} from 'node:readline';
+import {chi} from '../tests/extended/fairness/statistics.ts';
+const target='docs/fairness-physical-paired-comparisons.json';if(existsSync(target))throw new Error('Preserve previous comparisons');
+const conditions=new Map();for await(const line of createInterface({input:createReadStream('docs/fairness-physical-experiments.jsonl'),crlfDelay:Infinity})){const row=JSON.parse(line);if(!conditions.has(row.condition))conditions.set(row.condition,new Map());conditions.get(row.condition).set(row.input,row);}
+const baseline=conditions.get('baseline'),permutation=[0,6,5,3,4,2,1];const results=[];
+for(const [condition,rows]of conditions){const comparison=[0,1].map(d=>{let added=0,removed=0,n=0,exactSymmetryMatches=0,baseline6=0,variant6=0;for(const [input,row]of rows){const base=baseline.get(input);if(!base.values||!row.values)continue;n++;const a=base.values[d]===6,b=row.values[d]===6;if(!a&&b)added++;if(a&&!b)removed++;if(a)baseline6++;if(b)variant6++;if(condition==='cube-flip'&&permutation[base.values[d]]===row.values[d])exactSymmetryMatches++;}const effect=(added-removed)/n,se=Math.sqrt(((added+removed)/n-effect*effect)/n);return {die:d,n,baseline6,variant6,added,removed,difference:effect,descriptive95CI:[effect-1.959964*se,effect+1.959964*se],mcnemar:added+removed?chi([added,removed],[(added+removed)/2,(added+removed)/2],1):null,exactSymmetryMatches};});results.push({condition,comparison});}
+writeFileSync(target,JSON.stringify({purpose:'exploratory paired contrasts, no new acceptance thresholds; normal paired CI descriptive',results},null,2));

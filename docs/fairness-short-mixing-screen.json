@@ -1,0 +1,138 @@
+{
+  "purpose": "paired kinematic screen only; no fairness certification",
+  "planHash": "8192b2940ec693ff03c39ab3ef2e0501942963421c6d57ae5eec229cf19abe02",
+  "rows": [
+    {
+      "blendMs": 600,
+      "smoothingMs": 50,
+      "hz": 60,
+      "releaseMs": 35,
+      "trajectories": 192,
+      "worstMemoryRadians": 3.1414467051607966,
+      "peakRadiansPerSecond": 0.08185968330800593,
+      "memoryPass": false,
+      "continuityPass": true
+    },
+    {
+      "blendMs": 600,
+      "smoothingMs": 50,
+      "hz": 60,
+      "releaseMs": 50,
+      "trajectories": 192,
+      "worstMemoryRadians": 3.141090256664899,
+      "peakRadiansPerSecond": 0.2453116642534159,
+      "memoryPass": false,
+      "continuityPass": true
+    },
+    {
+      "blendMs": 600,
+      "smoothingMs": 50,
+      "hz": 120,
+      "releaseMs": 35,
+      "trajectories": 192,
+      "worstMemoryRadians": 3.1414822924136154,
+      "peakRadiansPerSecond": 0.09007155537428048,
+      "memoryPass": false,
+      "continuityPass": true
+    },
+    {
+      "blendMs": 600,
+      "smoothingMs": 50,
+      "hz": 120,
+      "releaseMs": 50,
+      "trajectories": 192,
+      "worstMemoryRadians": 3.1411951270156595,
+      "peakRadiansPerSecond": 0.2498540361278943,
+      "memoryPass": false,
+      "continuityPass": true
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 50,
+      "hz": 60,
+      "releaseMs": 35,
+      "trajectories": 192,
+      "worstMemoryRadians": 3.110867820664911,
+      "peakRadiansPerSecond": 46.39481539871984,
+      "memoryPass": false,
+      "continuityPass": false
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 50,
+      "hz": 60,
+      "releaseMs": 50,
+      "trajectories": 192,
+      "worstMemoryRadians": 2.5129881750979046,
+      "peakRadiansPerSecond": 46.39481539871984,
+      "memoryPass": false,
+      "continuityPass": false
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 50,
+      "hz": 120,
+      "releaseMs": 35,
+      "trajectories": 192,
+      "worstMemoryRadians": 3.140734503811977,
+      "peakRadiansPerSecond": 46.125323910409755,
+      "memoryPass": false,
+      "continuityPass": false
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 50,
+      "hz": 120,
+      "releaseMs": 50,
+      "trajectories": 192,
+      "worstMemoryRadians": 2.716501381654978,
+      "peakRadiansPerSecond": 46.125323910409755,
+      "memoryPass": false,
+      "continuityPass": false
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 5,
+      "hz": 60,
+      "releaseMs": 35,
+      "trajectories": 192,
+      "worstMemoryRadians": 0.08559858959103321,
+      "peakRadiansPerSecond": 101.57040985054418,
+      "memoryPass": false,
+      "continuityPass": false
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 5,
+      "hz": 60,
+      "releaseMs": 50,
+      "trajectories": 192,
+      "worstMemoryRadians": 0.004261758165443612,
+      "peakRadiansPerSecond": 101.57040985054418,
+      "memoryPass": true,
+      "continuityPass": false
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 5,
+      "hz": 120,
+      "releaseMs": 35,
+      "trajectories": 192,
+      "worstMemoryRadians": 0.1835511428325963,
+      "peakRadiansPerSecond": 144.03233613691634,
+      "memoryPass": false,
+      "continuityPass": false
+    },
+    {
+      "blendMs": 35,
+      "smoothingMs": 5,
+      "hz": 120,
+      "releaseMs": 50,
+      "trajectories": 192,
+      "worstMemoryRadians": 0.009138887616211046,
+      "peakRadiansPerSecond": 144.03233613691634,
+      "memoryPass": true,
+      "continuityPass": false
+    }
+  ]
+}

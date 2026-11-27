@@ -1,0 +1,369 @@
+{
+  "purpose": "exploratory paired contrasts, no new acceptance thresholds; normal paired CI descriptive",
+  "results": [
+    {
+      "condition": "baseline",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 299,
+          "added": 0,
+          "removed": 0,
+          "difference": 0,
+          "descriptive95CI": [
+            0,
+            0
+          ],
+          "mcnemar": null,
+          "exactSymmetryMatches": 0
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 308,
+          "added": 0,
+          "removed": 0,
+          "difference": 0,
+          "descriptive95CI": [
+            0,
+            0
+          ],
+          "mcnemar": null,
+          "exactSymmetryMatches": 0
+        }
+      ]
+    },
+    {
+      "condition": "cube-flip",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 350,
+          "added": 348,
+          "removed": 297,
+          "difference": 0.02361111111111111,
+          "descriptive95CI": [
+            0.0005877659662239416,
+            0.04663445625599828
+          ],
+          "mcnemar": {
+            "statistic": 4.032558139534884,
+            "df": 1,
+            "p": 0.04463021860413581,
+            "adequate": true,
+            "effectW": 0.07906976744186046
+          },
+          "exactSymmetryMatches": 2004
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 339,
+          "added": 338,
+          "removed": 307,
+          "difference": 0.014351851851851852,
+          "descriptive95CI": [
+            -0.008685065559396282,
+            0.03738876926309999
+          ],
+          "mcnemar": {
+            "statistic": 1.489922480620155,
+            "df": 1,
+            "p": 0.22222848780201376,
+            "adequate": true,
+            "effectW": 0.04806201550387597
+          },
+          "exactSymmetryMatches": 1999
+        }
+      ]
+    },
+    {
+      "condition": "uniform-so3",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 361,
+          "added": 312,
+          "removed": 250,
+          "difference": 0.028703703703703703,
+          "descriptive95CI": [
+            0.007226695083513316,
+            0.050180712323894094
+          ],
+          "mcnemar": {
+            "statistic": 6.839857651245552,
+            "df": 1,
+            "p": 0.008914594247444039,
+            "adequate": true,
+            "effectW": 0.1103202846975089
+          },
+          "exactSymmetryMatches": 0
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 357,
+          "added": 308,
+          "removed": 259,
+          "difference": 0.022685185185185187,
+          "descriptive95CI": [
+            0.0010998026796418987,
+            0.04427056769072847
+          ],
+          "mcnemar": {
+            "statistic": 4.234567901234568,
+            "df": 1,
+            "p": 0.03960870463975932,
+            "adequate": true,
+            "effectW": 0.08641975308641975
+          },
+          "exactSymmetryMatches": 0
+        }
+      ]
+    },
+    {
+      "condition": "isotropic-angular",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 329,
+          "added": 290,
+          "removed": 260,
+          "difference": 0.013888888888888888,
+          "descriptive95CI": [
+            -0.007383248055831956,
+            0.035161025833609735
+          ],
+          "mcnemar": {
+            "statistic": 1.6363636363636365,
+            "df": 1,
+            "p": 0.2008251226951453,
+            "adequate": true,
+            "effectW": 0.05454545454545455
+          },
+          "exactSymmetryMatches": 0
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 371,
+          "added": 323,
+          "removed": 260,
+          "difference": 0.029166666666666667,
+          "descriptive95CI": [
+            0.007291914820625727,
+            0.051041418512707604
+          ],
+          "mcnemar": {
+            "statistic": 6.807890222984563,
+            "df": 1,
+            "p": 0.009075593235110486,
+            "adequate": true,
+            "effectW": 0.10806174957118353
+          },
+          "exactSymmetryMatches": 0
+        }
+      ]
+    },
+    {
+      "condition": "angular-2x-capped",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 378,
+          "added": 324,
+          "removed": 245,
+          "difference": 0.03657407407407407,
+          "descriptive95CI": [
+            0.014984453735926256,
+            0.058163694412221884
+          ],
+          "mcnemar": {
+            "statistic": 10.968365553602812,
+            "df": 1,
+            "p": 0.0009268046856700924,
+            "adequate": true,
+            "effectW": 0.13884007029876977
+          },
+          "exactSymmetryMatches": 0
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 382,
+          "added": 339,
+          "removed": 265,
+          "difference": 0.03425925925925926,
+          "descriptive95CI": [
+            0.012005701324366645,
+            0.056512817194151875
+          ],
+          "mcnemar": {
+            "statistic": 9.066225165562914,
+            "df": 1,
+            "p": 0.002603740196460707,
+            "adequate": true,
+            "effectW": 0.12251655629139073
+          },
+          "exactSymmetryMatches": 0
+        }
+      ]
+    },
+    {
+      "condition": "damping-10pct",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 305,
+          "added": 94,
+          "removed": 88,
+          "difference": 0.002777777777777778,
+          "descriptive95CI": [
+            -0.009463032057724247,
+            0.015018587613279804
+          ],
+          "mcnemar": {
+            "statistic": 0.1978021978021978,
+            "df": 1,
+            "p": 0.6565007277753425,
+            "adequate": true,
+            "effectW": 0.03296703296703297
+          },
+          "exactSymmetryMatches": 0
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 305,
+          "added": 92,
+          "removed": 95,
+          "difference": -0.001388888888888889,
+          "descriptive95CI": [
+            -0.013797132406215912,
+            0.011019354628438133
+          ],
+          "mcnemar": {
+            "statistic": 0.0481283422459893,
+            "df": 1,
+            "p": 0.8263527028971506,
+            "adequate": true,
+            "effectW": 0.0160427807486631
+          },
+          "exactSymmetryMatches": 0
+        }
+      ]
+    },
+    {
+      "condition": "friction-02",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 268,
+          "added": 183,
+          "removed": 214,
+          "difference": -0.014351851851851852,
+          "descriptive95CI": [
+            -0.03242135075552718,
+            0.0037176470518234736
+          ],
+          "mcnemar": {
+            "statistic": 2.420654911838791,
+            "df": 1,
+            "p": 0.11974485917762945,
+            "adequate": true,
+            "effectW": 0.07808564231738035
+          },
+          "exactSymmetryMatches": 0
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 230,
+          "added": 154,
+          "removed": 232,
+          "difference": -0.03611111111111111,
+          "descriptive95CI": [
+            -0.05387334763281601,
+            -0.018348874589406202
+          ],
+          "mcnemar": {
+            "statistic": 15.761658031088082,
+            "df": 1,
+            "p": 0.00007184383905843968,
+            "adequate": true,
+            "effectW": 0.20207253886010362
+          },
+          "exactSymmetryMatches": 0
+        }
+      ]
+    },
+    {
+      "condition": "wide-table-4x",
+      "comparison": [
+        {
+          "die": 0,
+          "n": 2160,
+          "baseline6": 299,
+          "variant6": 301,
+          "added": 28,
+          "removed": 26,
+          "difference": 0.000925925925925926,
+          "descriptive95CI": [
+            -0.0057418926759613045,
+            0.0075937445278131555
+          ],
+          "mcnemar": {
+            "statistic": 0.07407407407407407,
+            "df": 1,
+            "p": 0.7854947471183541,
+            "adequate": true,
+            "effectW": 0.037037037037037035
+          },
+          "exactSymmetryMatches": 0
+        },
+        {
+          "die": 1,
+          "n": 2160,
+          "baseline6": 308,
+          "variant6": 309,
+          "added": 25,
+          "removed": 24,
+          "difference": 0.000462962962962963,
+          "descriptive95CI": [
+            -0.005888742215843782,
+            0.006814668141769707
+          ],
+          "mcnemar": {
+            "statistic": 0.02040816326530612,
+            "df": 1,
+            "p": 0.8864030063670636,
+            "adequate": true,
+            "effectW": 0.02040816326530612
+          },
+          "exactSymmetryMatches": 0
+        }
+      ]
+    }
+  ]
+}

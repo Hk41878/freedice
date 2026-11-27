@@ -498,6 +498,7 @@ Statistical fairness testing
 * Define statistical acceptance criteria before the extended test.
 * Reproducible test reports.
 * Separate expensive extended testing from routine CI.
+* **Accepted release exception (2026-11-27):** the current production physical D6 roll has measured face/total distribution bias and does not meet the approved statistical fairness acceptance criteria. The project owner explicitly elects to retain current production physics for this release and defer physical redesign and recertification to a future release. This exception is not a fairness pass or certification. Do not describe FreeDice as certified fair or suitable for fairness-critical applications. Prominently disclose this limitation in README.md, GUIDE.md and website documentation before release. Preserve the failed certification and all diagnostic evidence.
 Theoretical distribution of two independent fair D6 dice. These are not measured FreeDice results.
 Performance testing
 * FPS measurement.
@@ -732,7 +733,8 @@ Relevant phases: 01, 19, 21
 * Performance and memory tests completed.
 * Documentation complete.
 * License compliance verified.
-* No unresolved critical bugs. Milestone 08 — Release Relevant phases: 19, 20, 21 
+* No unresolved critical bugs. 
+**Owner-approved limited-verification exception (2026-11-28):** M07 closes with accepted exceptions for actual WebGL context loss/restoration, retained browser resource/memory leak verification, controlled cold-start and actual GPU-presentation measurements, remaining browser coverage including Edge and Android, and missing exact device/OS details. These remain unverified and must be disclosed in M08 public documentation. This is not an unconditional verification pass. The separately accepted production physical fairness criterion remains FAILED, not PASS or certification; prominent disclosure in README.md, GUIDE.md and website documentation is mandatory. Milestone 08 — Release Relevant phases: 19, 20, 21 
 * Final name selected and checked.
 * Branding finalized.
 * Production package verified.

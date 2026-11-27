@@ -1,0 +1,28 @@
+{
+  "originalsUnchanged": true,
+  "originals": {
+    "docs/fairness-M07-results.json": "0f99175186999005e77ae783ded885f375d9a7c5f02b1ee842b281b840a477de",
+    "docs/fairness-M07-rolls.jsonl": "3e073e2e4e337fc08955d1e78629a9ce5c8415600a3225515024777344d90236",
+    "docs/fairness-M07-protocol.md": "d3dcdc0c38d3b0873ae4d90c2e08547449641c7c8c4f8762c2bbdc1bc43b1dd4",
+    "docs/fairness-M07-report.md": "46e9e437c9cf112f3cac7c4a40ecfbd8882da4fc5850cc3d1c483e37aa7cbedd",
+    "docs/fairness-M07-diagnostic.json": "78794a297116576c7d0459e4efe8db7d50c321f275708b9f491e044f1ea6ec3f",
+    "docs/fairness-M07-investigation.md": "d54a7bdec5391c8040eff2fac9d5c91b6a20911c9e7880310c589260dc0034e9",
+    "docs/fairness-M07-v2-results.json": "0dde387c977fc20efcca08402863ba02e023338fbf9a6e9d8a368f4be29fc5ef",
+    "docs/fairness-M07-v2-rolls.jsonl": "1bcaca05bd56ee6f816881b154b2fb742e1925de85f56ceca489539b5045b7e4",
+    "docs/fairness-M07-v2-protocol.md": "c035a08d4c73138f2887b5ab834c7e2a2de292f723fc6a1eb888abd36d376bb5",
+    "docs/fairness-M07-v2-parity.json": "fefcced2897be882a3e43d1a3aeddc4a01c3c9d4cfcd893ec45e22285138ee02",
+    "docs/fairness-M07-v2-report.md": "108f4cf81115c964072dbe7fd2de65e1e997158c07515e5ba87fc3d2599d2db9",
+    "docs/fairness-M07-v2-recovery-summary.json": "7f1c1c9b7304da739c79b1ac75f0c67a93fbd3be587672ea7e881434e1229dbc"
+  },
+  "diagnosticHashes": {
+    "docs/fairness-physical-cohort-analysis.json": "c474dd470ff8bc8a2a6d0e8a2c3493496251632142ee8348374a79276ee55c44",
+    "docs/fairness-physical-diagnostic-plan.md": "10c5f1dd85977b7161e086804303dd51f104edec67dff5fb4684fa80898c9b7d",
+    "docs/fairness-physical-diagnostic.json": "f2e6a0cffc7fec9dbad3a435556f99d681a61ab1b30aa900448a3092d40dcacf",
+    "docs/fairness-physical-experiments.jsonl": "9bd081de0234d9cf59e65ef0cfdceded13db59d765d3b6bc5932e570a2a5a25e",
+    "docs/fairness-physical-inertia-audit.json": "1ed004dfaca2b669b06e3f3b7a32f752c7828a65925a019b92ef67d9d56e8a2b",
+    "docs/fairness-physical-inputs.json": "d35449c609c228c6c6eb9a650ce84e2b25842ff44a83d6b608e18fd920b35d31",
+    "docs/fairness-physical-investigation.md": "ee496dd5ed64b268af67f72d52d4c0e8349b32835f86b097a6b8e16b8dcff481",
+    "docs/fairness-physical-paired-comparisons.json": "709837a02e2b6154dea9531801e6421c745b76b10227e36582b230b050cb840b",
+    "docs/fairness-physical-persistence-audit.json": "75c2174fae4110845ed87386fcafbf695efe73e4154323c8da9fcd426ea44749"
+  }
+}

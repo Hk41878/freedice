@@ -1,0 +1,5 @@
+import {test,expect,vi} from 'vitest';
+import { seededWords } from '../extended/fairness/randomSource';
+import { sampleD6 } from '../../src/fallback/random';
+test('hash-counter seeded words are reproducible and have no deterministic parity split',()=>{const a=seededWords('a'),b=seededWords('a'),other=seededWords('b');const words=Array.from({length:100},()=>a());expect(Array.from({length:100},()=>b())).toEqual(words);expect(words[0]).not.toBe(other());for(const parity of [0,1])expect(new Set(words.filter((_,i)=>i%2===parity).map(w=>w%2)).size).toBe(2);});
+test('default sampler delegates to native cryptography and rejects each tail value',()=>{const native=crypto.getRandomValues.bind(crypto);const spy=vi.spyOn(crypto,'getRandomValues').mockImplementation(array=>native(array));try{for(let i=0;i<100;i++)expect(sampleD6()).toBeGreaterThanOrEqual(1);expect(spy).toHaveBeenCalledTimes(100);}finally{spy.mockRestore();}for(const tail of [4294967292,4294967293,4294967294,4294967295]){let count=0;expect(sampleD6(words=>{words[0]=count++===0?tail:5;})).toBe(6);expect(count).toBe(2);}});

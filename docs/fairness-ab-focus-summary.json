@@ -1,0 +1,173 @@
+{
+  "attempted": 768,
+  "completed": 768,
+  "errors": 0,
+  "exactlyOneResult": true,
+  "releaseDependence": [
+    {
+      "duration": 50,
+      "mode": 0,
+      "meanAngle": 1.8845968602276186,
+      "maxAngle": 3.1413651417778135,
+      "changedValues": 78,
+      "pairs": 80
+    },
+    {
+      "duration": 50,
+      "mode": 1,
+      "meanAngle": 1.8842227388267194,
+      "maxAngle": 3.1412380051988027,
+      "changedValues": 79,
+      "pairs": 80
+    },
+    {
+      "duration": 900,
+      "mode": 0,
+      "meanAngle": 0.0004881617185544248,
+      "maxAngle": 0.0009486856858081317,
+      "changedValues": 11,
+      "pairs": 80
+    },
+    {
+      "duration": 900,
+      "mode": 1,
+      "meanAngle": 0.0001324226052584093,
+      "maxAngle": 0.000268649180079082,
+      "changedValues": 10,
+      "pairs": 80
+    }
+  ],
+  "ablation": [
+    {
+      "duration": 50,
+      "n": 192,
+      "changed": 76,
+      "meanReleaseAngle": 0.002409137731423146,
+      "maxReleaseAngle": 0.004471007154124396
+    },
+    {
+      "duration": 900,
+      "n": 192,
+      "changed": 184,
+      "meanReleaseAngle": 2.190811443243556,
+      "maxReleaseAngle": 3.1341314021494795
+    }
+  ],
+  "groups": [
+    {
+      "noTarget": false,
+      "duration": 50,
+      "mode": 0,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.0002155661705460623,
+        0.05996060492789659
+      ]
+    },
+    {
+      "noTarget": false,
+      "duration": 50,
+      "mode": 1,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.27210226479583566,
+        0.07134735458838873
+      ]
+    },
+    {
+      "noTarget": false,
+      "duration": 900,
+      "mode": 0,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.9999999558966524,
+        0.9999999999999125
+      ]
+    },
+    {
+      "noTarget": false,
+      "duration": 900,
+      "mode": 1,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.9999999978065905,
+        0.9999999999996175
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 50,
+      "mode": 0,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.03218026555482009,
+        0.4205839963859449
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 50,
+      "mode": 1,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.4473523640774426,
+        0.2475418765631292
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 900,
+      "mode": 0,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.0012979029429608128,
+        0.048564669595597756
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 900,
+      "mode": 1,
+      "n": 96,
+      "adequate": [
+        false,
+        false
+      ],
+      "p": [
+        0.6458718599487654,
+        0.5775633692712863
+      ]
+    }
+  ],
+  "maxDownJump": 4.2146848510894035e-8,
+  "maxLaunchMismatch": 5.960464477539063e-8,
+  "originalEvidenceUnchanged": true
+}

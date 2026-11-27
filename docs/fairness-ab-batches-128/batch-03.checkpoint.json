@@ -1,0 +1,1066 @@
+{
+  "purpose": "focused diagnostic only, no certification",
+  "count": 128,
+  "full": true,
+  "independent": true,
+  "schemaVersion": 3,
+  "trace": "/Users/honey/Desktop/apps/freedice/freedice/docs/fairness-ab-batches-128/batch-03.partial.jsonl",
+  "start": 7372,
+  "end": 11059,
+  "attempted": 3687,
+  "completed": 3687,
+  "errors": 0,
+  "maxJump": 4.2146848510894035e-8,
+  "maxLaunchMismatch": 6.664001874625056e-8,
+  "groups": [
+    {
+      "noTarget": false,
+      "duration": 50,
+      "mode": 0,
+      "n": 0,
+      "conditionalCounts": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        },
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        }
+      ]
+    },
+    {
+      "noTarget": false,
+      "duration": 50,
+      "mode": 1,
+      "n": 1844,
+      "conditionalCounts": [
+        [
+          [
+            59,
+            52,
+            51,
+            44,
+            43,
+            57
+          ],
+          [
+            36,
+            59,
+            53,
+            42,
+            51,
+            65
+          ],
+          [
+            28,
+            63,
+            59,
+            54,
+            47,
+            55
+          ],
+          [
+            49,
+            66,
+            57,
+            58,
+            34,
+            42
+          ],
+          [
+            56,
+            46,
+            51,
+            54,
+            46,
+            55
+          ],
+          [
+            54,
+            67,
+            42,
+            49,
+            47,
+            53
+          ]
+        ],
+        [
+          [
+            62,
+            47,
+            41,
+            46,
+            48,
+            63
+          ],
+          [
+            68,
+            59,
+            36,
+            45,
+            62,
+            37
+          ],
+          [
+            48,
+            47,
+            58,
+            65,
+            45,
+            44
+          ],
+          [
+            36,
+            37,
+            61,
+            61,
+            62,
+            50
+          ],
+          [
+            47,
+            49,
+            49,
+            52,
+            49,
+            62
+          ],
+          [
+            58,
+            54,
+            40,
+            39,
+            57,
+            60
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": 38.18108351266975,
+          "df": 25,
+          "p": 0.04441246464935055,
+          "adequate": true,
+          "effectW": 0.14389432491321094,
+          "cramersV": 0.06435149841647624
+        },
+        {
+          "statistic": 55.43351539080576,
+          "df": 25,
+          "p": 0.0004316221459055611,
+          "adequate": true,
+          "effectW": 0.17338269614515395,
+          "cramersV": 0.07753909894055099
+        }
+      ]
+    },
+    {
+      "noTarget": false,
+      "duration": 900,
+      "mode": 0,
+      "n": 1843,
+      "conditionalCounts": [
+        [
+          [
+            40,
+            67,
+            48,
+            51,
+            66,
+            40
+          ],
+          [
+            51,
+            55,
+            64,
+            41,
+            53,
+            43
+          ],
+          [
+            44,
+            61,
+            44,
+            43,
+            57,
+            57
+          ],
+          [
+            54,
+            52,
+            47,
+            57,
+            50,
+            46
+          ],
+          [
+            52,
+            49,
+            47,
+            61,
+            46,
+            51
+          ],
+          [
+            43,
+            52,
+            53,
+            51,
+            60,
+            47
+          ]
+        ],
+        [
+          [
+            50,
+            46,
+            44,
+            59,
+            63,
+            46
+          ],
+          [
+            66,
+            50,
+            39,
+            53,
+            56,
+            43
+          ],
+          [
+            43,
+            59,
+            55,
+            54,
+            45,
+            51
+          ],
+          [
+            48,
+            63,
+            55,
+            49,
+            41,
+            51
+          ],
+          [
+            64,
+            57,
+            37,
+            45,
+            56,
+            48
+          ],
+          [
+            53,
+            61,
+            49,
+            42,
+            51,
+            51
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": 26.98850467565197,
+          "df": 25,
+          "p": 0.3564590634001428,
+          "adequate": true,
+          "effectW": 0.12101152771653055,
+          "cramersV": 0.05411800040705244
+        },
+        {
+          "statistic": 29.445895053079685,
+          "df": 25,
+          "p": 0.2457076782310793,
+          "adequate": true,
+          "effectW": 0.12640076789870525,
+          "cramersV": 0.056528141885935634
+        }
+      ]
+    },
+    {
+      "noTarget": false,
+      "duration": 900,
+      "mode": 1,
+      "n": 0,
+      "conditionalCounts": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        },
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        }
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 50,
+      "mode": 0,
+      "n": 0,
+      "conditionalCounts": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        },
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        }
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 50,
+      "mode": 1,
+      "n": 0,
+      "conditionalCounts": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        },
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        }
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 900,
+      "mode": 0,
+      "n": 0,
+      "conditionalCounts": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        },
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        }
+      ]
+    },
+    {
+      "noTarget": true,
+      "duration": 900,
+      "mode": 1,
+      "n": 0,
+      "conditionalCounts": [
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "tests": [
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        },
+        {
+          "statistic": null,
+          "df": 25,
+          "p": 1,
+          "adequate": false,
+          "effectW": null,
+          "cramersV": null
+        }
+      ]
+    }
+  ],
+  "originalHashesBefore": {
+    "docs/fairness-prototype-comparison.json": "7dbe83c7c3f7f49131b014a63088c2a35047f16fafab095c5cde8068b82eca3f",
+    "docs/fairness-prototype-continuity-60-120.json": "a3d2376fb9ec7b576a33e6db13952f6b07b6427b4a8cc814d59b4d3ab32f1621",
+    "docs/fairness-prototype-continuity.json": "937e40bac324e0757f1769b53719088fa9898babfc953e4f9e0451708530aab9",
+    "docs/fairness-prototype-impulse-parity.json": "6d69791565f044f7f466c1e437a148c4b068b1a6c1e51fefda3a35e88bff3a2e",
+    "docs/fairness-prototype-impulse-tolerance.json": "69125aab42d6797fccca8720395c3dfd457cd7192d094413682c550913f827fa",
+    "docs/fairness-prototype-plan.md": "9b0649ef8a32dcebf7b6738ea85e11c3876ccf8d947526565084dc8a800f5b76",
+    "docs/fairness-prototype-remembered-faces.json": "880fc797bdb413c7d3df4c3bdfa56a348317ccc40af3945ab318cf6fc84c0d71",
+    "docs/fairness-prototype-report.md": "6572ceba7a358a14bd86f38faa80af95db918a4a32c84e38276513d4efc014ef",
+    "docs/fairness-prototype-results.json": "1e41a32ff3d44c2d46e73e8d66828efbef454fc666aed1c8dfaae8155dfe3ba2",
+    "docs/fairness-prototype-review.md": "89fca57ab987b3835b467f12cb4f43e77a25f6e3d78637bb8a4ae1e98d841039",
+    "docs/fairness-prototype-rolls.jsonl": "f233e650cb44f794709aacb3b821fdc04edb69064384edbf46a8d21365de25a6",
+    "docs/fairness-prototype-wire-continuity.json": "624e0f8d98cc0cc922dbc28b2ee09366fc966f393789ae5f99e625206ce903c4",
+    "tests/extended/fairness/correctionPrototypes.ts": "c3a9b142a46db727d8e09a913faeaea672f6ee325f01dfc75265941b417c65bd",
+    "tests/extended/fairness/prototypeStudySetup.ts": "efd12275bdee96e09f28f26ab356ee2397a3dbef7825ffd9243160d2ad32f70a",
+    "tests/extended/fairness/prototypeSetup.ts": "c0120f4ac37ff83dd58230a6801868eebf698c2f8ab82b85ca60cce4c7085ddf",
+    "tests/extended/fairness/prototypeGesture.ts": "ff13c81eeaf406492a3f215c65939c7600099a6db930be20b9e9596ba4b8430b",
+    "tests/extended/fairness/prototypeCohorts.test.ts": "153cfd2b26d7ebab3f38e369bf5805d500917e9ed801797b294649c60d22d3f4",
+    "tests/extended/fairness/prototypeAudit.test.ts": "4dff28ed018104cf6d3cec99a3f25a0936d2a610340859c7fa4e3e836da284f8"
+  },
+  "originalHashesAfter": {
+    "docs/fairness-prototype-comparison.json": "7dbe83c7c3f7f49131b014a63088c2a35047f16fafab095c5cde8068b82eca3f",
+    "docs/fairness-prototype-continuity-60-120.json": "a3d2376fb9ec7b576a33e6db13952f6b07b6427b4a8cc814d59b4d3ab32f1621",
+    "docs/fairness-prototype-continuity.json": "937e40bac324e0757f1769b53719088fa9898babfc953e4f9e0451708530aab9",
+    "docs/fairness-prototype-impulse-parity.json": "6d69791565f044f7f466c1e437a148c4b068b1a6c1e51fefda3a35e88bff3a2e",
+    "docs/fairness-prototype-impulse-tolerance.json": "69125aab42d6797fccca8720395c3dfd457cd7192d094413682c550913f827fa",
+    "docs/fairness-prototype-plan.md": "9b0649ef8a32dcebf7b6738ea85e11c3876ccf8d947526565084dc8a800f5b76",
+    "docs/fairness-prototype-remembered-faces.json": "880fc797bdb413c7d3df4c3bdfa56a348317ccc40af3945ab318cf6fc84c0d71",
+    "docs/fairness-prototype-report.md": "6572ceba7a358a14bd86f38faa80af95db918a4a32c84e38276513d4efc014ef",
+    "docs/fairness-prototype-results.json": "1e41a32ff3d44c2d46e73e8d66828efbef454fc666aed1c8dfaae8155dfe3ba2",
+    "docs/fairness-prototype-review.md": "89fca57ab987b3835b467f12cb4f43e77a25f6e3d78637bb8a4ae1e98d841039",
+    "docs/fairness-prototype-rolls.jsonl": "f233e650cb44f794709aacb3b821fdc04edb69064384edbf46a8d21365de25a6",
+    "docs/fairness-prototype-wire-continuity.json": "624e0f8d98cc0cc922dbc28b2ee09366fc966f393789ae5f99e625206ce903c4",
+    "tests/extended/fairness/correctionPrototypes.ts": "c3a9b142a46db727d8e09a913faeaea672f6ee325f01dfc75265941b417c65bd",
+    "tests/extended/fairness/prototypeStudySetup.ts": "efd12275bdee96e09f28f26ab356ee2397a3dbef7825ffd9243160d2ad32f70a",
+    "tests/extended/fairness/prototypeSetup.ts": "c0120f4ac37ff83dd58230a6801868eebf698c2f8ab82b85ca60cce4c7085ddf",
+    "tests/extended/fairness/prototypeGesture.ts": "ff13c81eeaf406492a3f215c65939c7600099a6db930be20b9e9596ba4b8430b",
+    "tests/extended/fairness/prototypeCohorts.test.ts": "153cfd2b26d7ebab3f38e369bf5805d500917e9ed801797b294649c60d22d3f4",
+    "tests/extended/fairness/prototypeAudit.test.ts": "4dff28ed018104cf6d3cec99a3f25a0936d2a610340859c7fa4e3e836da284f8"
+  },
+  "traceHash": "64bce9a5b7b255edfbec6d95836976e0ec697b64c969d994088ed85dd5c9d465"
+}

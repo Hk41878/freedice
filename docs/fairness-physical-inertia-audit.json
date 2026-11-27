@@ -1,0 +1,110 @@
+{
+  "purpose": "static mass/inertia audit; no rolling and no production change; uniform-solid reference assumption",
+  "observations": [
+    {
+      "radius": 0,
+      "externalSize": 0.016,
+      "mass": 0.004999999888241291,
+      "engineVolume": 0.0000040960007936519105,
+      "engineInertia": {
+        "x": 2.1333333677375776e-7,
+        "y": 2.1333333677375776e-7,
+        "z": 2.1333333677375776e-7
+      },
+      "localCOM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coreCubeInertia": 2.1333333333333334e-7,
+      "uniformSolidAnalyticVolume": 0.000004096,
+      "numericalUniformSolid": [
+        {
+          "resolution": 128,
+          "volume": 0.000004096,
+          "principalInertia": 2.1333007812505153e-7
+        },
+        {
+          "resolution": 256,
+          "volume": 0.000004096,
+          "principalInertia": 2.133325195311554e-7
+        }
+      ],
+      "angularResponse": {
+        "x": 4.6875,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "radius": 0.0015,
+      "externalSize": 0.016,
+      "mass": 0.004999999888241291,
+      "engineVolume": 0.0000021970001853333088,
+      "engineInertia": {
+        "x": 1.4083333610415139e-7,
+        "y": 1.4083333610415139e-7,
+        "z": 1.4083333610415139e-7
+      },
+      "localCOM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coreCubeInertia": 1.4083333333333337e-7,
+      "uniformSolidAnalyticVolume": 0.00000400781192229366,
+      "numericalUniformSolid": [
+        {
+          "resolution": 128,
+          "volume": 0.000004006953125,
+          "principalInertia": 2.0793224431961737e-7
+        },
+        {
+          "resolution": 256,
+          "volume": 0.000004007579345703125,
+          "principalInertia": 2.079703257618698e-7
+        }
+      ],
+      "angularResponse": {
+        "x": 7.100591659545898,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "radius": 0.0025,
+      "externalSize": 0.016,
+      "mass": 0.004999999888241291,
+      "engineVolume": 0.0000013309999076227541,
+      "engineInertia": {
+        "x": 1.0083332568910919e-7,
+        "y": 1.0083332568910919e-7,
+        "z": 1.0083332568910919e-7
+      },
+      "localCOM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coreCubeInertia": 1.0083333333333332e-7,
+      "uniformSolidAnalyticVolume": 0.000003859403331752681,
+      "numericalUniformSolid": [
+        {
+          "resolution": 128,
+          "volume": 0.000003859078125,
+          "principalInertia": 2.000125197826964e-7
+        },
+        {
+          "resolution": 256,
+          "volume": 0.00000385945458984375,
+          "principalInertia": 2.0003269657753553e-7
+        }
+      ],
+      "angularResponse": {
+        "x": 9.91735553741455,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ]
+}

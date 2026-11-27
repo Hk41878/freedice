@@ -1,0 +1,79 @@
+{
+  "purpose": "fixed descriptive screening only, not certification",
+  "decisions": [
+    {
+      "condition": "control",
+      "flags": [
+        "duration-50",
+        "duration-200",
+        "duration-900"
+      ],
+      "eligibleForFurtherReview": false
+    },
+    {
+      "condition": "A",
+      "flags": [
+        "global-tests:totals",
+        "global-effects",
+        "duration-50",
+        "duration-200",
+        "duration-900",
+        "gesture-1-mode",
+        "gesture-1-strength"
+      ],
+      "eligibleForFurtherReview": false
+    },
+    {
+      "condition": "B",
+      "flags": [
+        "duration-50",
+        "duration-900"
+      ],
+      "eligibleForFurtherReview": false
+    },
+    {
+      "condition": "C",
+      "flags": [
+        "duration-50",
+        "duration-200",
+        "duration-900"
+      ],
+      "eligibleForFurtherReview": false
+    },
+    {
+      "condition": "AB",
+      "flags": [
+        "duration-200",
+        "duration-900"
+      ],
+      "eligibleForFurtherReview": false
+    },
+    {
+      "condition": "AC",
+      "flags": [
+        "global-tests:die1,die2,totals",
+        "global-effects",
+        "duration-50",
+        "duration-200",
+        "duration-900"
+      ],
+      "eligibleForFurtherReview": false
+    },
+    {
+      "condition": "BC",
+      "flags": [
+        "duration-50",
+        "duration-200",
+        "duration-900"
+      ],
+      "eligibleForFurtherReview": false
+    },
+    {
+      "condition": "ABC",
+      "flags": [
+        "duration-200"
+      ],
+      "eligibleForFurtherReview": false
+    }
+  ]
+}

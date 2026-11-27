@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "purpose": "A+B focused diagnostic only; no certification",
+  "seeds": 128,
+  "full": true,
+  "independent": true,
+  "total": 36864,
+  "batches": 10,
+  "ranges": [
+    {
+      "batch": 1,
+      "start": 0,
+      "end": 3686,
+      "count": 3686
+    },
+    {
+      "batch": 2,
+      "start": 3686,
+      "end": 7372,
+      "count": 3686
+    },
+    {
+      "batch": 3,
+      "start": 7372,
+      "end": 11059,
+      "count": 3687
+    },
+    {
+      "batch": 4,
+      "start": 11059,
+      "end": 14745,
+      "count": 3686
+    },
+    {
+      "batch": 5,
+      "start": 14745,
+      "end": 18432,
+      "count": 3687
+    },
+    {
+      "batch": 6,
+      "start": 18432,
+      "end": 22118,
+      "count": 3686
+    },
+    {
+      "batch": 7,
+      "start": 22118,
+      "end": 25804,
+      "count": 3686
+    },
+    {
+      "batch": 8,
+      "start": 25804,
+      "end": 29491,
+      "count": 3687
+    },
+    {
+      "batch": 9,
+      "start": 29491,
+      "end": 33177,
+      "count": 3686
+    },
+    {
+      "batch": 10,
+      "start": 33177,
+      "end": 36864,
+      "count": 3687
+    }
+  ]
+}

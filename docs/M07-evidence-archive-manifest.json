@@ -1,0 +1,122 @@
+{
+  "archive": "M07-raw-evidence.tar.gz",
+  "files": [
+    {
+      "path": "docs/fairness-M07-diagnostic.json",
+      "bytes": 4256961,
+      "sha256": "78794a297116576c7d0459e4efe8db7d50c321f275708b9f491e044f1ea6ec3f"
+    },
+    {
+      "path": "docs/fairness-M07-rolls.jsonl",
+      "bytes": 145397,
+      "sha256": "3e073e2e4e337fc08955d1e78629a9ce5c8415600a3225515024777344d90236"
+    },
+    {
+      "path": "docs/fairness-M07-v2-rolls.jsonl",
+      "bytes": 254280097,
+      "sha256": "1bcaca05bd56ee6f816881b154b2fb742e1925de85f56ceca489539b5045b7e4"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-01.partial.jsonl",
+      "bytes": 3740462,
+      "sha256": "8d2a40ec0e763ba5ae43cf83d8e2dc426d3cd1b08d39f9771b85e933a22d92f8"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-02.partial.jsonl",
+      "bytes": 3745368,
+      "sha256": "c67a217973c88f7800d85829e4e497d300301a39d03153396ed9955265cd707c"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-03.partial.jsonl",
+      "bytes": 3749278,
+      "sha256": "64bce9a5b7b255edfbec6d95836976e0ec697b64c969d994088ed85dd5c9d465"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-04.partial.jsonl",
+      "bytes": 3747789,
+      "sha256": "c85311cb0a7f6e79e615486ce46d51efbcd4bb3de967a3647e88bb93522be60b"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-05.partial.jsonl",
+      "bytes": 3737541,
+      "sha256": "1b897c569ccd62ea30039ea94962a3dc8bf32574183a1c57b9f16d9b72322260"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-06.partial.jsonl",
+      "bytes": 3744919,
+      "sha256": "835a9ee15d86b887978e94951564cb1ea0740dd7589db2fc852f895dfdcb4cec"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-07.partial.jsonl",
+      "bytes": 3749004,
+      "sha256": "67a9fad73b3909c2873209394ffbffa289fe50dbb1465679af14e0fb33b8fda7"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-08.partial.jsonl",
+      "bytes": 3755250,
+      "sha256": "507e54146c6e94aeb595f58ca4e6e665c4ef8c22a63ef581e30f6b003832cbec"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-09.partial.jsonl",
+      "bytes": 3753023,
+      "sha256": "15c38f1efc7438d4e64daaa3cef29432869382ce8b18a63807a2f06ab5ba7b12"
+    },
+    {
+      "path": "docs/fairness-ab-batches-128/batch-10.partial.jsonl",
+      "bytes": 3742407,
+      "sha256": "fc13a0654a1ddb1370f35d8451b6b0d03bd40812d01fdddc201f1dae29148394"
+    },
+    {
+      "path": "docs/fairness-ab-focus-equal-16.json",
+      "bytes": 1463318,
+      "sha256": "ab8ea8c52111095ee2a567c98b6412de6badfa368a9ace4ad5851e50107e3e0b"
+    },
+    {
+      "path": "docs/fairness-ab-focus-full-independent-1.jsonl",
+      "bytes": 270678,
+      "sha256": "87bfa35e5418dbb086268dc0dcf222efb3e9e7c8bbb66abbfe96bb5acbdecb0b"
+    },
+    {
+      "path": "docs/fairness-ab-focus-full-independent-128.jsonl",
+      "bytes": 15600041,
+      "sha256": "ae1dbf77705fe205cda3ed79578bcfc611d608bccdcec8d117a8dfb243050af4"
+    },
+    {
+      "path": "docs/fairness-physical-experiments.jsonl",
+      "bytes": 5468409,
+      "sha256": "9bd081de0234d9cf59e65ef0cfdceded13db59d765d3b6bc5932e570a2a5a25e"
+    },
+    {
+      "path": "docs/fairness-physical-inputs.json",
+      "bytes": 5504586,
+      "sha256": "d35449c609c228c6c6eb9a650ce84e2b25842ff44a83d6b608e18fd920b35d31"
+    },
+    {
+      "path": "docs/fairness-postrelease-control.jsonl",
+      "bytes": 912747,
+      "sha256": "41af1c97dbddb96898e1943d0088598aacff1b712e99d6b7e3dc769856df8004"
+    },
+    {
+      "path": "docs/fairness-postrelease-eccentric-loft.jsonl",
+      "bytes": 924956,
+      "sha256": "4b45d3b9ee833d1f3f53ef980469dd3d41e99b1b35af802f82832020254eab01"
+    },
+    {
+      "path": "docs/fairness-postrelease-eccentric.jsonl",
+      "bytes": 914239,
+      "sha256": "1a56ee4ac4dd14e607a9422c1b2bef857e0ea084eb264dbcc5f642457f5f3504"
+    },
+    {
+      "path": "docs/fairness-prototype-results.json",
+      "bytes": 7348146,
+      "sha256": "1e41a32ff3d44c2d46e73e8d66828efbef454fc666aed1c8dfaae8155dfe3ba2"
+    },
+    {
+      "path": "docs/fairness-prototype-rolls.jsonl",
+      "bytes": 40035381,
+      "sha256": "f233e650cb44f794709aacb3b821fdc04edb69064384edbf46a8d21365de25a6"
+    }
+  ],
+  "archiveBytes": 83122885,
+  "archiveSha256": "19317cb708056f1ce54af29d3536cfab1a115ce331c3e57acf2ed7ef446cae08"
+}

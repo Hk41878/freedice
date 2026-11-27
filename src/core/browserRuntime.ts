@@ -27,6 +27,7 @@ import { createView } from '../rendering/createView';
 import { pointerOnPlane } from '../rendering/pointerPlane';
 import { createSwipeGesture, SWIPE } from '../input/swipeGesture';
 import { bindPointerSwipe } from '../input/bindPointerSwipe';
+import { bindKeyboardSwipe } from '../input/bindKeyboardSwipe';
 import { createThrowImpulses, createSlingshotImpulses } from '../input/throwImpulses';
 import { createRollSession } from '../results/rollSession';
 import { createResultTransition } from '../camera/resultTransition';
@@ -61,7 +62,7 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
   let recentImpacts: PlaybackFrame['impacts'] = [];
   let remoteFrame: PlaybackFrame | undefined;
   const dom = own(createRuntimeDOM(options));
-  const { container, zone, line, glass, resultPanel } = dom;
+  const { container, zone, line, glass, resultPanel, rollButton } = dom;
   const status = { set textContent(value: string) { notify({ type: 'status', value }); } };
   const quality = createAdaptiveQuality(globalThis.navigator?.hardwareConcurrency);
   let unlockScroll = () => {};
@@ -153,8 +154,11 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
   let debugBusy = false;
   const idle = () => !!physics && !disposed && !closed && !debugBusy && !simulating && !returning && session.phase === 'idle' && gesture.state === 'ready';
   const controls = () => {
+    zone.setAttribute('aria-label',mode === 'spectator' || !authorized ? 'Observing dice; rolling controls unavailable' : 'Dice: arrow keys to throw or charge a slingshot');
     zone.style.pointerEvents = authorized && mode !== 'spectator' && !disposed && !closed && physics && !debugBusy && session.phase === 'idle' && !simulating && inspection.value === '0'
       && (gesture.state === 'ready' || gesture.state === 'dragging' || gesture.state === 'charging') ? 'auto' : 'none';
+    rollButton.hidden = mode === 'spectator' || !authorized;
+    rollButton.disabled = !authorized || !idle();
     notify({type: 'controls'});
   };
   const beginSimulation = (velocity: { x: number; z: number }, poses?: readonly [ReleasePose, ReleasePose], sling?: {pull:{x:number;z:number};charge:number}) => {
@@ -214,11 +218,25 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
     map: (x, y) => { updateZone(); return pointerOnPlane(x, y, container.getBoundingClientRect(), view.camera, stage, FLOATING.centerHeight); },
     enabled: () => !contextLost && authorized && mode !== 'spectator' && !!physics && !debugBusy && !closed && !disposed && session.phase === 'idle' && !simulating && inspection.value === '0',
   }));
+  const keyboard = own(bindKeyboardSwipe(glass,gesture,{
+    bounds:()=>container.getBoundingClientRect(),
+    map:(x,y)=>pointerOnPlane(x,y,container.getBoundingClientRect(),view.camera,stage,FLOATING.centerHeight),
+    enabled:()=>!contextLost&&authorized&&mode!=='spectator'&&!!physics&&!debugBusy&&!closed&&!disposed&&session.phase==='idle'&&!simulating&&inspection.value==='0',
+    close:()=>{if(session.phase==='idle'&&gesture.state==='ready'||session.phase==='result')close();},
+  }));
+  const rollClick=()=>keyboard.roll();rollButton.addEventListener('click',rollClick);
+  const tabKey=(event:KeyboardEvent)=>{if(event.key!=='Tab')return;
+    const focusable=[zone,rollButton,resultPanel.querySelector<HTMLButtonElement>('button')!].filter(el=>!el.hidden&&(!('disabled' in el)||!el.disabled)&&(!resultPanel.hidden||el!==resultPanel.querySelector('button')));
+    if(!focusable.length)return;const current=dom.host.shadowRoot?.activeElement,index=focusable.indexOf(current as HTMLElement);
+    if(event.shiftKey&&index<=0){event.preventDefault();focusable[focusable.length-1]!.focus();}
+    else if(!event.shiftKey&&index===focusable.length-1){event.preventDefault();focusable[0]!.focus();}
+  };glass.addEventListener('keydown',tabKey);
+  let previousFocus:HTMLElement|undefined;
   const resetAll = () => {
     if (disposed || debugBusy) return;
     audio.silence();haptics.cancel();
     session.reset(); transition.reset(); presentation.reset();
-    binding.cancel(); gesture.reset(); returning = undefined; simulating = false;
+    binding.cancel();keyboard.cancel();gesture.reset(); returning = undefined; simulating = false;
     physics?.reset(); physicalResult = undefined; recovering=false; floating.reset(); if (physics) syncDice(dice, physics.snapshot());
     dice.forEach((die, index) => die.quaternion.copy(faceRotation(index)));
     inspection.value = '0'; line.hidden = true; controls(); view.start(); status.textContent = 'Ready — swipe upward from the dice';
@@ -341,25 +359,27 @@ async function initializeRuntime(options: RuntimeOptions, notify: RuntimeNotify,
     if(mode==='controller'&&authorized)notify({type:'frame',seconds,frame:snapshot()}); recentImpacts = [];
   });
   const start = () => { view.start(); status.textContent = 'Rendering'; };
-  const stop = () => { audio.silence();haptics.cancel();binding.cancel(); view.stop(); status.textContent = 'Stopped'; };
+  const stop = () => { audio.silence();haptics.cancel();binding.cancel();keyboard.cancel(); view.stop(); status.textContent = 'Stopped'; };
   const open = () => {
     if (!closed || disposed) return;
-    closed = false; glass.hidden = false; unlockScroll = lockPageScroll(glass, dom.scrollable); resetAll(); view.start();
+    previousFocus=container.ownerDocument.activeElement as HTMLElement|undefined;
+    closed = false; glass.hidden = false; unlockScroll = lockPageScroll(glass, dom.scrollable); resetAll(); view.start(); zone.focus();
   };
   const close = () => {
     if (disposed || closed) return;
-    resetAll(); closed = true; glass.hidden = true; unlockScroll(); audio.silence(); haptics.cancel(); view.stop();
+    resetAll(); closed = true; glass.hidden = true; unlockScroll(); audio.silence(); haptics.cancel(); view.stop();previousFocus?.focus?.();previousFocus=undefined;
   };
   const cleanup = () => {
     if (disposed) return;
     disposed = true; activeDrag = undefined; returning = undefined;
     const releases = [() => gestureMotion?.dispose(), () => audio.dispose(), () => haptics.dispose(),
-      () => floating.dispose(), unlockScroll, () => binding.dispose(), () => session.dispose(),
+      () => floating.dispose(), unlockScroll, () => {rollButton.removeEventListener('click',rollClick);glass.removeEventListener('keydown',tabKey);}, () => keyboard.dispose(), () => binding.dispose(), () => session.dispose(),
       () => transition.dispose(), () => presentation.dispose(), () => view.dispose(), () => physics?.dispose(),
       () => shadows.dispose(), () => stage.clear(), () => resources.dispose(), () => floorGeometry.dispose(),
       () => floorMaterial.dispose(), () => edgeGeometry.dispose(), () => edgeMaterial.dispose(), () => dom.dispose()];
     let failure: unknown;
     for (const release of releases) { try { release(); } catch (cause) { failure ??= cause; } }
+    previousFocus?.focus?.();previousFocus=undefined;
     if (failure) throw failure;
   };
   const applyVisual = (next: FreeDiceSettings) => {

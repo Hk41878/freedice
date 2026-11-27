@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "fingerprint": "a3328bccd0e7592b74cd591258af3f23a649828bed6472d3e534f7317043dc80",
+  "tests": "all54 launch strata + six independent-instance seed replay pairs",
+  "command": "npx vitest run tests/routine/fairnessParity.test.ts",
+  "checks": "lint/typecheck and10 focused tests in5 files passed before certification",
+  "limitations": "DOM/layout and renderer doubles; no browser GPU or CSS execution"
+}
