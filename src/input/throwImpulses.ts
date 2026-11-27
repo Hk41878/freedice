@@ -36,3 +36,17 @@ export function createThrowImpulses(velocity: Point, limits: { linear: number; a
   };
   return [one(), one()];
 }
+
+/** Distance-charged pull-back throw. Release speed has no role in this mode. */
+export function createSlingshotImpulses(pull: Point, charge: number, limits: {linear:number;angular:number}, random:()=>number=Math.random): [ThrowImpulse,ThrowImpulse] {
+  const amount=Number.isFinite(charge)?Math.max(0,Math.min(1,charge)):0;
+  const direction=Math.atan2(-pull.x,Math.max(0.000001,pull.z));
+  const signed=()=>Math.max(-1,Math.min(1,random()*2-1));
+  const one=():ThrowImpulse=>{
+    const angle=direction+signed()*THROW.angle;
+    const force=(THROW.min+(THROW.max-THROW.min)*amount)*(1+signed()*THROW.variation);
+    return {linear:clampVector({x:Math.sin(angle)*force,y:.0005+.0008*amount,z:-Math.cos(angle)*force},limits.linear),
+      angular:clampVector({x:signed()*.0000022,y:signed()*.0000022,z:signed()*.0000022},limits.angular)};
+  };
+  return [one(),one()];
+}

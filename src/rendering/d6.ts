@@ -1,16 +1,16 @@
-import { CircleGeometry, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three';
+import { CircleGeometry, Group, Mesh, MeshStandardMaterial, MeshPhysicalMaterial, Vector3 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-import { D6_SIZE, D6_RADIUS } from '../types/diceDimensions';
+import { D6_SIZE, D6_VISUAL_RADIUS } from '../types/diceDimensions';
 export { D6_SIZE, D6_RADIUS } from '../types/diceDimensions';
 import { D6_FACES } from '../types/d6Faces';
 export { D6_FACES } from '../types/d6Faces';
 
 /** Owns shared GPU resources. Remove all instances before disposing this owner. */
 export function createD6Resources() {
-  const bodyGeometry = new RoundedBoxGeometry(D6_SIZE, D6_SIZE, D6_SIZE, 4, D6_RADIUS);
+  const bodyGeometry = new RoundedBoxGeometry(D6_SIZE, D6_SIZE, D6_SIZE, 4, D6_VISUAL_RADIUS);
   const pipGeometry = new CircleGeometry(0.0012, 24);
-  const bodyMaterial = new MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+  const bodyMaterial = new MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.32, clearcoat: 0.12, clearcoatRoughness: 0.45 });
   const pipMaterial = new MeshStandardMaterial({ color: 0x000000, roughness: 0.7 });
   let disposed = false;
   return {

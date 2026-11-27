@@ -1,11 +1,15 @@
-import { AmbientLight, Color, DirectionalLight, Scene, WebGLRenderer } from 'three';
+import { ACESFilmicToneMapping, HemisphereLight, DirectionalLight, Scene, WebGLRenderer } from 'three';
 import { createCamera, resizeCamera } from '../camera/createCamera';
 
 // Internal foundation interface, not a finalized library API.
 type Renderer = Pick<WebGLRenderer, 'domElement' | 'setSize' | 'setPixelRatio' | 'render' | 'setAnimationLoop' | 'dispose'>;
 export type ViewResult = { ok: true; view: ReturnType<typeof initialize> } | { ok: false; error: Error };
 
-export function createView(container: HTMLElement, makeRenderer: () => Renderer = () => new WebGLRenderer({ antialias: true })): ViewResult {
+export function createView(container: HTMLElement, makeRenderer: () => Renderer = () => {
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+  renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+  return renderer;
+}): ViewResult {
   try {
     return { ok: true, view: initialize(container, makeRenderer()) };
   } catch (cause) {
@@ -15,12 +19,14 @@ export function createView(container: HTMLElement, makeRenderer: () => Renderer 
 
 function initialize(container: HTMLElement, renderer: Renderer) {
   const scene = new Scene();
-  scene.background = new Color(0xe5e7eb);
+  scene.background = null;
   const camera = createCamera();
-  scene.add(new AmbientLight(0xffffff, 2));
-  const light = new DirectionalLight(0xffffff, 3);
+  scene.add(new HemisphereLight(0xf4f7ff, 0x8c939a, .55));
+  const light = new DirectionalLight(0xfff6ea, 2.4);
   light.position.set(3, 8, 4);
   scene.add(light);
+  const fill = new DirectionalLight(0xe8f0ff, .25); fill.position.set(-5, 3, -2); scene.add(fill);
+  const rim = new DirectionalLight(0xffffff, .35); rim.position.set(1, 4, -6); scene.add(rim);
   let disposed = false;
   let running = false;
   let observer: ResizeObserver | undefined;

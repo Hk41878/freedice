@@ -372,3 +372,248 @@ Current status: impulse fix, rollback path, automated verification and the 13 re
 ### Final M02 acceptance verification
 
 User confirmed the approved provisional budget set and all 13 final manual regression tests PASS. The eight-item Master Plan M02 Definition of Done review is complete. Worker-run `npm run verify` on the current working tree: PASS — ESLint with zero warnings; strict TypeScript check; Vite production build and declaration build; Vitest 11 files / 47 tests; smoke check confirmed Three.js r187, Rapier 0.21.0 WASM initialization and built ESM import. Vite continues to report its existing large-chunk warning; this is retained as an open optimization item, not a failed build. Browser performance budgets remain unmeasured. Node 24, broader browser compatibility, CDN/offline, extended fairness and final reusable-package bundle checks remain pending and are not represented as M02 manual test failures.
+
+
+## M03-B01 — Glass and responsive area verification
+
+Baseline checkpoint `851d8e6` on main confirmed with clean starting tree. `npm run verify` PASS: ESLint zero warnings, strict TypeScript, library/declaration build, 12 files /49 Vitest tests and existing Three.js/Rapier/ESM smoke. Added tests project all floor/flight envelope corners through portrait/landscape aspects at 45/67.5/90-degree elevations, plus sustained blur degradation/stall rejection/no oscillation. Existing 47 physics/input/result/lifecycle regressions pass. Separate production demo build to OS temp directory PASS: JS 4,894.90 kB /Vite gzip 1,811.59 kB, CSS 1.67 kB and HTML 1.50 kB; existing >500kB chunk warning remains. Routine library marker is still not the complete runtime. Browser rendering, transparency and perceived area size are unverified.
+
+Manual checklist (all pending; user reports required):
+
+1. Run `npm run dev:lan`; open `http://172.20.10.5:3010/demo/` if that Mac LAN address remains current, or `http://127.0.0.1:3010/demo/`. Port 3010 strict enforcement preserved. Confirm exact external background loads behind transparent glass; dice/pips remain sharp and edges subtle.
+2. iPhone portrait/landscape: full usable dynamic viewport, notch/home-indicator safe areas, browser chrome changes and rotation at drag/return/roll/transition/result stages. Confirm larger effective area without clipping dice, result or controls. No horizontal/page overflow.
+3. Desktop narrow/wide: centered area capped at 600 CSS px. Override `--fd-max-width` on `.fd-glass` and confirm resize/projection/input track the new width. Review floor outline/collision alignment through ordinary swipes; invisible walls should match the visible projected floor edges.
+4. Swipe slow/fast/diagonal, cancel early, hold after automatic release; verify starting position, floor clearance, no duplicate/suspended dice, collisions/settling/actual results, fixed rolling camera and 700ms top-down transition.
+5. Continue/Open, Reset, Stop/Start, Dispose/reload and rejected-launch recovery remain functional. Debug controls stay visibly separate and collapsible. Open/close overlay reveals host background appropriately.
+6. Check reduced-transparency preference and backdrop-filter disabled/unsupported: readable tint/border fallback, sharp dice. On real weaker devices inspect reduced/off blur without stutter or oscillation; do not treat cadence unit tests as device performance benchmarks.
+
+No browser automation/server launched by Worker. External image availability and responsive design require user confirmation. Node 24, broad browser/CDN/offline, quantitative browser benchmarks, fairness and later optimization remain pending. Approved provisional performance budgets remain targets; no new performance pass is inferred. M03-B01 implemented pending Helper/manual review.
+
+
+## M03-B01 design correction regression record
+
+User reported 9/9 functional checks PASS on the previous implementation, while withholding visual approval. This is recorded as historical user evidence, not Worker browser testing or acceptance of the corrected design.
+
+Corrected `npm run verify`: PASS, lint zero warnings, strict TS, production/declaration build, 13 files /52 tests and existing Three/Rapier/ESM smoke. Added projected full-floor/stand-anchor tests across portrait and landscape, actual Rapier landing and result acceptance beyond the stand, and scroll lock style/position restoration and idempotent cleanup. Existing gesture, impulse bounds, settling, selective recovery, results, transition and lifecycle tests preserved and passing. Separate demo production build PASS: JS 4,897.47kB (Vite gzip 1,812.55kB); CSS 1.82kB, HTML 1.50kB. Existing 500kB chunk warning remains; these are bundle sizes, not browser FPS/loading measurements.
+
+Corrected manual visual/function checks — ALL PENDING:
+
+1. Run `npm run dev:lan` (strict port 3010). Confirm a small bottom-center starting stand and a clearly much larger transparent rolling area filling the usable glass viewport; supplied background remains visible/blurred and dice sharp. Confirm 600px desktop cap and mobile safe areas.
+2. Swipe from the stand: dice follow and release once, fall, collide and roll beyond the stand across the full area. Verify outer walls correspond to glass viewport edges rather than stand edges, actual results outside the stand, natural settling and preserved valid dice during selective recovery if encountered.
+3. Slow/fast/diagonal release, cancellation, rejected launch/Reset, Continue/Open, Stop/Start and Dispose/reload. Confirm no suspended dice or fabricated result, actual face values, 700ms top-down transition and full-area framing.
+4. Rotate/resize during dragging, rolling near walls, settling, transition and result. Inspect floor-wall contacts after sharp aspect changes, no escaped/trapped dice, correct screen mapping, preserved accepted dice and framing. Test particularly while touching boundaries.
+5. Touch drag, blank-overlay swipe, repeated edge pulls and pinch/wheel: neither page nor overlay should scroll or rubber-band while open. Debug controls remain accessible inside their fixed bounded panel; scrolling that panel must not move the page. Continue/dispose restores original host scrolling; Open locks it again. Check real iPhone browser chrome and home/notch safe areas.
+
+No manual corrected-layout test has been run by Worker. Design approval requires user confirmation. Node24, broader browser/CDN/offline, performance and fairness checks remain pending. No commit/publication/next batch.
+
+
+## M03-B01 elevated spatial correction
+
+User rejected previous visual implementations. Earlier 9/9 functional results are historical, not approval of this geometry. Read current dimensions and sample camera coordinates in DECISIONS.md.
+
+`npm run verify` PASS: lint zero warnings, strict types, production/declaration build, 14 files /54 tests and Three.js/Rapier/compiled ESM smoke. New tests verify 0.258m ready centers on the physical pad, elevated falling without trapping, floor clearance and containment under independent bounded diagonal impulses, reset back onto the pad, actual camera descent through 700ms and 90-degree endpoint, constant FOV, both dice corners inside the final frame and unchanged die positions. Prior floor/gesture/impulse/recovery/lifecycle regressions remain passing. Demo production bundle PASS with existing >500kB chunk warning (approximately 4,898.29kB JS /1,812.80kB Vite gzip). Geometry example measurements are terminal calculations, not browser performance metrics.
+
+Pending user manual checks for this revision:
+
+1. At phone portrait/landscape and desktop, confirm full glass viewport is transparent floor, not a small table; only the small bottom-center pad is elevated. Inspect apparent 25cm drop with real 16mm dice; approve or reject perceived scale explicitly.
+2. Both dice initially rest on pad; slow/fast/diagonal drag and early cancellation retain pad clearance. Release causes natural falling to Y=0, bounce and roll across full floor. Pad must not catch or trap released/recovering dice.
+3. Camera remains stationary through drag/roll/settling (except responsive resize). After real valid results it rotates AND descends over 700ms, visibly enlarges the dice, retains both in frame and preserves physical positions/orientations. Test widely separated dice and narrow aspect ratios specifically.
+4. Test boundary containment after elevated diagonal swipes and during rotation/resize near walls, correct actual results, selective recovery only if encountered, Continue/Open, Reset, Stop/Start and Dispose/reload. Check no duplicate/suspended dice or fabricated results.
+5. Confirm safe areas, 600px desktop cap, exact background image, sharp dice over blur, no page/overlay scrolling or rubber-banding, and accessible bounded debug panel.
+
+No corrected visual test marked PASS. Browser FPS/cold-start, Node24, broader browser/CDN/offline/fairness remain pending. No commit/publication/M03-B02 work.
+
+
+## M03-B01 revised glass table and floating dice
+
+All preceding visual implementations were rejected; their functional reports do not approve this revision. User visual review remains pending.
+
+Final `npm run verify` PASS: zero-warning lint, strict TypeScript, production/declaration build, 14 files /56 tests and existing Three/Rapier/compiled ESM smoke. One interim run caught a one-ULP FOV equality issue, resolved by keeping the exact 45-degree FOV when widening is unnecessary. Tests cover exact projected table proportions and 80% floating anchor, actual Rapier fall/containment in the current close-camera footprint, reset to floating height, independent idle bob/rotation, pause during other ownership states, cancellation-phase reset, resume and disposal. Existing swipe cancellation/release, clamping, result/recovery and lifecycle coverage remains passing. Camera tests cover real descent/90-degree endpoint, unchanged dice and final framing, including close-camera/widely-separated cases. The prior elevated-pad test was migrated to floatingDice.test.ts because that feature was explicitly removed.
+
+Separate demo production build PASS: JS 4,899.31kB /Vite gzip 1,813.13kB; CSS 1.82kB and HTML 1.50kB. Existing >500kB chunk warning remains. This is not browser timing/FPS evidence. Geometry numbers in DECISIONS.md are terminal calculations. No browser automation or server launched.
+
+Manual visual review checklist — ALL PENDING:
+
+1. `npm run dev:lan` (strict 3010), open authorized LAN demo or localhost /demo/. Portrait: near edge spans bottom width, centered far edge is ~55% wide at 30–32% down. Table looks like hard transparent 3D glass with subtle edges; background remains visible/blurred, no pad/red outline. Check mobile safe areas and 600px desktop cap.
+2. Two clearly visible 16mm dice float near 80% down, with subtle independent smooth bob/rotation. Confirm perceived size/hover height and top debug/status panel do not interfere with gestures.
+3. Grab floating dice, swipe slow/fast/diagonal, hold after boundary. Idle animation stops during interaction, actual release falls onto the table, independent collisions and actual settling/results remain correct. Check perimeter containment and no unsupported-release error.
+4. Cancel incomplete gestures: smooth return then resumed floating without a roll or snap. Reset, rejected-launch recovery, Stop/Start, Continue/Open, inspection, Dispose/reload must preserve ownership and cleanup.
+5. Camera stays fixed through roll/settle, then physically descends and rotates over 700ms with both dice visible; review secondary FOV widening for widely separated dice. Dice themselves must not move/scale during camera motion.
+6. Resize/rotate in every lifecycle stage, especially near wall contact; verify table/body containment, framing and safe areas. No page/overlay scroll/rubber-band; top debug panel stays bounded and accessible.
+
+No visual design marked approved. Node24, broader browser/CDN/offline, browser performance, extended fairness and final optimization remain pending. No commit/publication/next batch.
+
+
+## M03-B01 swipe/slingshot refinement verification
+
+Final `npm run verify` PASS: ESLint zero warnings, strict TypeScript, production/declaration build, 15 files /63 tests and existing Three/Rapier/compiled ESM smoke. Updated obsolete deliberate early-release cancellation expectation to retain tiny-gesture cancellation instead. Added short upward launch before boundary, automatic release, taps/jitter/too-short movement, locked backward charge/reversal handling, speed-independent distance strength, opposite diagonal direction, charge/force clamps, exactly-once release, cancellation/reset/disposal, increasing independent bounded shake, accepted constrained charging poses at the current mobile anchor and real Rapier handoff. Existing multitouch/lost capture/layout/blur, precision bounds, launch rollback, selective recovery, results, camera and lifecycle tests pass. An interim strict-type error and numerical-equality velocity assertion were corrected; final suite passed.
+
+Demo production build PASS to OS temp output: JS 4,901.53kB /Vite gzip 1,813.82kB, CSS 1.82kB and HTML 1.50kB. Existing >500kB chunk warning remains. No browser/device test or measured FPS is inferred. No dependency install/new framework/server started.
+
+Manual checks pending (user can run `npm run dev:lan`, strict port 3010, then open authorized LAN /demo/ or localhost):
+
+1. One-handed phone portrait/landscape: 82% floating anchor and lower line feel reachable, clear safe areas and leave enough backward room. Top debug panel/glass/table retain current design. Approve/revise thresholds after use.
+2. Deliberate short upward release below line launches once; crossing the line while held auto-launches once. Check slow/fast/diagonal swipes and delayed release. Simple taps, small jitter and accidental quick movements should cancel.
+3. Pull down/back diagonally: mode locks, dice follow within visible bounds, independent smooth shaking grows with charge and continues while held. Release launches opposite the pull; equally distant slow/fast pulls should have similar strength. Excess pulling should saturate force without bounds errors, sudden jumps or clipped dice.
+4. Retract/reverse charge, release near origin, pointercancel/lost capture, multi-touch, resize/rotation, Reset and Dispose during charging. No unintended/duplicate roll; valid cancellation returns smoothly and resumes floating.
+5. Real floor collisions/containment, natural settling, selective recovery when observed, actual individual values/total, unchanged camera lifecycle, Continue/Open, Stop/Start, rejected-launch rollback and Dispose/reload. No page scrolling/rubber-banding.
+
+This user-approved change intentionally departs from original early-release cancellation; Master Plan is unchanged. The direction is accepted by user but current feel/calibration is not yet manually verified. Broader browser/Node24/CDN/offline, quantitative performance and extended fairness checks remain pending. No commit/publication/next batch.
+
+
+## M03-B01 accepted completion
+
+User confirmed 13/13 final manual checks PASS. Prior accepted automated evidence: 15 files /63 tests, lint/types/build/smoke PASS. Mark B01 verified/completed for its final accepted glass/floating/swipe/slingshot revision; preceding rejected designs remain historical. This is user-reported manual evidence, not Worker browser observation or numerical mobile FPS. Do not infer every conditional recovery/exhaustion scenario occurred. User authorized the Phase 04 Master Plan amendment; reviewed diff is limited to approved interaction mechanics.
+
+## M03-B02 verification — implemented, visual review pending
+
+`npm run verify` PASS: zero-warning ESLint, strict TypeScript, library/declaration production build, 16 files /67 tests and Three.js/Rapier/compiled ESM smoke. Added appearance tests for shadow height response and bounded radius, independent shadow uniforms/table clipping planes, shared resource disposal, preserved white material and restrained idle orientation, and sampled camera continuity/descent/framing through 700ms. Tests exercise portrait and landscape and near/far dice separation at 5ms intervals. The intermediate clipping case failed before adding intermediate-bound checks and now passes; existing 63 gesture/physics/geometry/result/lifecycle tests remain passing.
+
+Separate demo build PASS: JS 4,908.67kB /Vite gzip 1,815.81kB; CSS 1.82kB /HTML 1.50kB. Existing 500kB chunk warning remains. This is terminal bundling, not actual browser shader compilation, GPU timing or mobile FPS. Shadow shader and visual blending require browser review; no expensive browser automation or server started. `git diff --check` PASS.
+
+Manual visual checklist (all new B02 checks PENDING):
+
+1. Run `npm run dev:lan` (strict port 3010), open /demo/ on existing authorized LAN or localhost. Phone/desktop: white rounded dice and black pips remain crisp, readable and not overexposed/glossy. Review highlights against the exact existing background.
+2. Idle, dragging, charging, falling and bouncing: each shadow follows the die, grows softer/lighter with elevation and tightens/darkens near contact. Check no hard quad, flicker, shadow outside table edges or opaque glass patch. Approximate soft shape should feel plausible in both rolling/top-down views.
+3. Glass edges show subtle reflections/highlights without red outlines or obscuring background. Table near/far proportions, height/position, 600px cap, safe areas and top debug panel must remain approved.
+4. Idle bob/rotation feel restrained and smooth; starting positions unchanged. Short upward release, auto-release, diagonal distance-charge, held slingshot shaking, cancellation, pointer interruption, reset and rollback still behave as accepted.
+5. Camera stays fixed at 45 degrees through dragging/rolling/settling; 700ms result move physically descends/rotates without endpoint jerks or clipping either die, including widely separated pairs. Review any FOV adjustment. Check resize/rotation during transition/result and Continue/Open, Stop/Start, Dispose/reload. Dice physical poses must remain unchanged by camera movement.
+6. On a real mobile device compare perceived smoothness, shader rendering and thermal/performance behavior through ordinary repeated rolls; record model/OS/browser if issues occur. This is qualitative review until future instrumented performance measurements.
+
+New B02 visuals not marked PASS. Retain pending Node24, broad browser/CDN/offline, quantitative performance, fairness and optimization work. No physics coefficient, approved geometry/start/boundary/threshold/launch changes, dependencies, publication, commit or M03-B03 work.
+
+
+### M03-B02 visual correction verification
+
+B02 remains visually unapproved. Final npm run verify PASS: zero-warning lint, strict types, production/declaration build, 16 files /69 tests, existing smoke. New tests check external contact penumbra (>10% at the die side and >5% 1mm outside), height-dependent softness/fade, 16mm bounds, every visual rounded vertex contained by the unchanged physical collider, unchanged 1.5mm collider radius and pip-to-flat-face clearance. Existing geometry/face mapping, shadows/disposal, camera, gestures/slingshot, actual physics/results and lifecycle regressions pass. CPU alpha tests verify the intended profile, not actual GPU pixels.
+
+Demo build PASS: JS 4,909.14kB /Vite gzip 1,815.99kB; CSS 1.82kB, HTML 1.50kB. Existing >500kB warning remains. Same two shadow draws, unchanged dice topology; Gaussian exponential replaced by rounded-distance/smoothstep work. No extra passes/lights/assets/dependencies or measured FPS claim. git diff --check PASS.
+
+GPU audit limitation: Vite refused another server due to existing project server on 3010; headless Chrome exited 134 without a screenshot. Existing server preserved. No browser visual check passed.
+
+Manual checks PENDING: reload existing LAN demo; confirm clear face shading/highlights and soft shadow visibility/height response during idle, drag, charge, fall, contact and top-down. Check rounder but still cubic corners and intact pips; no opaque patch, square quad, clipping or flicker over light/dark background regions. Inspect possible tiny corner/edge collider gap at contact. Confirm approved table/start/gestures/camera and mobile smoothness are preserved. Broader browser/Node24/CDN/offline/performance/fairness checks remain pending. No commit/publication/M03-B03.
+
+
+### M03-B02 temporary radius control verification
+
+Final npm run verify PASS: lint zero warnings, strict types, production/declaration build, 17 files /72 tests and existing smoke. Three controller tests cover immediate shared geometry replacement across selectable extrema, 16mm bounds, preserved pip groups/transforms and physical radius, busy-state/synthetic-input/reset guards, event propagation stop, reset to cached default, superseded-geometry disposal, final listener cleanup and idempotent owner disposal. Prior 69 appearance, gesture, physics, camera and lifecycle tests remain passing. After the passing suite, only a debug-only mismatch note was added to HTML; the final demo build included it.
+
+Demo build PASS: JS 4,910.40kB /Vite gzip 1,816.44kB; CSS 2.00kB and HTML 1.92kB. Existing >500kB chunk warning remains. No new runtime work occurs unless the debug slider is edited, and no extra dice draw calls or dependencies were added. A custom geometry is allocated per changed input value and shared by both bodies; one cached default and at most one custom body geometry remain live. No GPU/browser or mobile FPS claim. git diff --check PASS.
+
+Manual PENDING: reload existing LAN demo, expand top debug controls, drag the horizontal slider/keyboard arrows and check live one-decimal mm output and both dice changing together; test endpoints/reset 2.0mm and repeated scrubbing without stale geometry. Slider/reset must disable through drag, charge, return, rolling/settling and camera transition, then re-enable when idle; touching the panel must not start a dice gesture. Inspect pips above 3mm and contact mismatch below/above 1.5mm as documented in DECISIONS.md. Check Continue/Open, Reset, Stop/Start and Dispose/reload. B02 remains pending visual approval. No commit/publication/next batch.
+
+
+### M03-B02 approved 2.5mm visual/physical default verification
+
+Final npm run verify PASS: zero-warning lint, strict TypeScript, production/declaration build, 17 files /72 tests and Three.js/Rapier/compiled ESM smoke. Updated assertions require physical/visual radius=.0025m, geometry vertices on the matching rounded-cuboid surface, 16mm bounds and pip flat-face clearance. Slider default/reset tests now require 2.5mm while preserving busy guards, experimental geometry replacement/disposal and fixed collider radius. Existing actual Rapier mass/equal-properties, floor/containment, gesture/slingshot, settling/selective recovery, results, camera and lifecycle tests pass. No new tests/dependencies or physics coefficient changes. git diff --check PASS.
+
+User approved radius selection; subsequent device physics behavior has not been manually reverified by Worker. New collider shape can affect edge contacts, mass distribution/inertia, tumbling and outcome distribution. Manual ordinary/diagonal/slingshot rolls, dice-to-dice/edge contacts, natural settling/recovery and reset remain appropriate; extended fairness remains pending in its authorized later scope. Experimental slider values differ from fixed 2.5mm physics except at default.
+
+Known visual issue: table shadows remain insufficiently visible, explicitly accepted by user as DEFERRED for now. This is not a passed shadow-visibility check. Other browser/Node24/CDN/offline/performance/fairness limitations remain recorded. No commit/publication. Stop for Helper review.
+
+
+## M03-B03 - Interaction regression record
+
+Implemented pending manual/Helper review. New pose follower test verifies exact initial quaternion, continuous bounded convergence, matching results at different frame subdivisions, no mutation of initial poses and no writes after disposal. Existing short swipe, auto boundary, charge/diagonal/distance/clamp, duplicate, cancellation, real physics launch and rollback tests remain passing. Visual clock is separated from velocity timestamps and cancellation retains 220ms with smoother endpoints. No browser feel/continuity test marked passed.
+
+## M03-B04 - Feedback regression record
+
+Implemented pending audible/device/Helper review. Six new tests cover lazy activation, strength gain, differentiated timbres, cooldown/voice cap, node stop/context cleanup, unsupported/suspended/muted audio, rejected activation retry, independent sound/vibration UI settings and listener removal, opt-in charge/impact haptic throttling and unsupported/throwing vibration. Actual Rapier test generates both dice-to-dice and table impacts, drains/reset clears feedback, and checks no resting chatter after settling. Tests use mocked Web Audio/vibration and real physics; they do not establish actual sound quality, latency, autoplay behavior or physical vibration.
+
+Browser references: [autoplay handling](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay), [navigator.vibrate](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate), [Safari/iOS compatibility data](https://github.com/mdn/browser-compat-data/blob/main/api/Navigator.json). Vibration requires supported hardware/API and user activation; Safari/iOS is currently marked unsupported. Lack of vibration there is an expected graceful limitation, not proof of failed physics.
+
+## M03-B05 - Result regression record
+
+Implemented pending visual/accessibility/Helper review. Existing actual values/count/Continue/disposal test preserved; added reduced-motion immediate completion, final announcement, focus, duplicate-show guard and single Continue consumption. Existing session tests cover all faces, invalid recovery/preservation/exhaustion, exactly-once ID delivery, no premature results and roll lockout. No new result authority or persistence. Actual screen reader, focus and responsive card layout remain manual checks.
+
+## Combined B03/B04/B05 verification
+
+Final npm run verify PASS: zero-warning lint, strict typecheck, library/declaration production build, 19 files /80 tests, Three.js/Rapier/compiled ESM smoke. Demo build PASS to OS temp directory: JS 4,915.89kB /Vite gzip 1,818.41kB; CSS 3.74kB, HTML 2.41kB. Existing >500kB chunk warning remains; marker-only dist is not the full runtime. git diff --check PASS. No dependencies installed, server started or expensive browser automation performed. B02 remains pending final manual physics review; shadow visibility remains DEFERRED with explicit user acceptance. No new browser/Node24/CDN/offline/fairness/performance guarantee.
+
+### Consolidated manual B02-B05 checklist (ALL PENDING)
+
+Run npm run dev:lan (strict port 3010), then /demo/ on the previously authorized Mac LAN address if current, or http://127.0.0.1:3010/demo/. Record device/OS/browser, steps and actual PASS/FAIL; do not mark conditional recovery paths observed unless they occur.
+
+1. B02 physics: default/reset radius is 2.5mm and dice remain classic 16mm. Test ordinary, fast, diagonal and slingshot rolls, edge/corner and dice-to-dice contacts, natural settling, containment and actual values. Confirm final collider-radius behavior; weak shadows remain an accepted deferred issue, not fixed.
+2. B03 smoothness: grab from arbitrary idle orientation, move/hold/charge/retract/release and cancel. No orientation snap at grab, no discontinuity or artificial repositioning at physics handoff, smooth return/resumed floating and independent bounded shake. Confirm approved 82% position/release line and thresholds.
+3. B03 lifecycle: taps/jitter cancel, deliberate short upward release launches, auto release while held launches once. Multi-touch, pointer cancellation/lost capture, resize/rotation, Reset, Stop/Start, Dispose/reload do not produce stray or duplicate rolls.
+4. B04 audio: first user gesture activates audio, collision sound distinguishes dice versus table/boundaries, stronger collisions sound louder, no excessive repeated/buzzing sounds at rest. Test sound OFF/ON and volume independently from vibration, silent volume zero, mute/Stop/Reset/Continue/Dispose cleanup. Listen on headphones initially at low volume. No external assets should load for sound.
+5. B04 device fallback: test audio activation/retry on iPhone Safari and a desktop browser; test opt-in charge/impact vibration on supporting Android/hardware. No vibration on unsupported iOS Safari is expected. Disabled/unsupported/blocked feedback must never interrupt rolling or fabricate a result. Preference controls must be usable without moving the page.
+6. B05 results: after both valid settled dice and unchanged 700ms camera transition, individual values and animated total match actual faces. Continue is obvious, keyboard focus is visible and repeated clicks close once. No new gesture/roll while result shown. Reopen resets current demo normally; M04 persistence is only a recorded future requirement.
+7. B05 accessibility/layout: reduced-motion final total is immediate; screen reader announces the completed total once. Portrait/landscape/small desktop card stays within safe usable viewport, Continue remains reachable and top debug/preferences do not block review. Resize during camera/result, Continue/Open and Dispose/reload.
+8. Qualitative performance: repeat ordinary rolls and charge/hold/release with audio/vibration ON/OFF; note stutter, latency, heat, glitches or console errors. No numeric FPS/cold-start or fairness acceptance inferred from qualitative passes.
+
+M04 future persistence requirements are recorded in MASTER_PLAN/DECISIONS only. No storage implementation, commit, publication or M04 work. Stop for Helper review.
+
+
+## Roll Duration target and isolated calibration
+
+Final npm run verify PASS: zero-warning lint, strict TypeScript, library/declaration build, 20 files /83 tests, existing Three/Rapier/ESM smoke. New controller tests cover 3-8s bounds, half-second values, 5s reset, next-roll snapshot, busy/synthetic-input guards, event isolation, early/late physical completion measurement, exactly-once finish, cancellation and disposal. They deliberately confirm a roll can settle before 3s or after 8s; no time enforcement exists. Existing 80 B02-B05 regressions remain passing.
+
+Demo build PASS: JS 4,917.76kB /Vite gzip 1,819.14kB; CSS 3.92kB, HTML 2.85kB. Existing >500kB chunk warning remains. Debug control adds no physics/render work beyond small time accumulation/reporting. Diagnostic scripts are outside routine verify and create isolated OS-temp builds, no server or dependency install. git diff --check PASS.
+
+Calibration evidence: docs/roll-duration-investigation.md and four raw JSON reports. Initial 12 cases, 60 screening cases, 288 primary detailed cases and 144 refinements total 504 diagnostic launches, not extended fairness testing. Detailed cases cover swipe/slingshot x three strengths x left/vertical/right x four seeds; timing is fixed simulation seconds through actual stable valid settlement, excluding camera/count, including legitimate recoveries. Production defaults unchanged. All detailed cases settled and none showed escaped centers (1mm perimeter allowance) or center Y<.003m. Baseline recovered in 3/72 cases, all candidate detailed profiles in 0/72. Full distributions, limitations, coefficients and face counts retained, not summarized as a universal success rate.
+
+Proposed candidates remain pending Helper activation review. Target-3 has 70/72 within +/-1s; refined-5 54/72; target-8 31/72. Tolerance is only an analysis aid, not an approved budget. Refined-8 worsened long tail near the 12s recovery watchdog. No intermediate target interpolation is validated. Coefficient changes substantially alter paired faces; no fairness acceptance claimed.
+
+Manual pending: check slider range/default/reset, disabled states through gestures/roll/settle/camera and next-roll snapshot; confirm displayed actual settlement excludes camera/result and reports simulated versus elapsed time distinctly during Stop/Start/stalls; cancelled/failed launches must not fabricate completed timing. Existing production rolls should retain their current duration because experimental profiles are NOT activated. Any future live profile needs separate manual realism/contact/containment/recovery/audio/camera review and later fairness testing. Broader B02-B05 manual checklist remains intact. No commit/publication/M04.
+
+
+## Experimental profile activation - routine verification and manual review
+
+Final npm run verify PASS: zero-warning lint, strict typecheck, production/declaration build, 21 files /88 tests, Three.js/Rapier/ESM smoke. New tests cover Production startup, strict 3s/refined5s allowlist (8s rejected), busy/disallowed edits, pending preparation/failure/disposal guards, actual per-world friction/restitution/damping/5g mass/CCD and unchanged production constants. Real physics regression runs verify both experiments retain containment and reach valid orientation-based settlement, with no timer-based completion. Profile-aware settlement reporting is tested. Existing 83 tests remain passing.
+
+Demo build PASS: JS 4,919.87kB /Vite gzip 1,819.95kB; CSS 3.98kB, HTML 3.23kB. Existing >500kB warning remains. Switching prepares one additional temporary world only while idle and frees the old one; no recurring profile-switch work or new rendering passes/dependencies. Actual browser timings/FPS not measured. git diff --check PASS.
+
+Manual PENDING: reload and confirm Physics=Production. Choose EXPERIMENTAL 3-second candidate, then EXPERIMENTAL refined 5-second candidate from the existing top debug panel; compare slow/fast/vertical/diagonal swipes and slingshot pulls. Check actual profile-labelled simulated/elapsed settlement report, natural early/late settlement, contacts/containment, valid faces, recovery if encountered and unchanged camera/Continue. Verify selectors lock during gesture, charging, preparation, rolling/settling/result transition; Reset, Stop/Start, Continue/Open and Dispose/reload remain safe. Return to Production explicitly and confirm baseline feel; reload defaults to Production. Confirm no 8s physics option and no hidden mapping from the advisory duration slider. These checks are not yet passed and the prior duration sample is not a timing guarantee.
+
+### Future comprehensive fairness plan - profile coverage (PLANNED ONLY)
+
+Include three separately labelled configurations: production, experimental-3, experimental refined-5. Do not pool cohorts or treat the calibration sample as fairness validation. Preserve the Master Plan's extended 100,000 two-dice-roll target; approve allocation/statistical power and acceptance criteria for every cohort before execution. No extended runs are authorized or performed in this task.
+
+For each profile, cover independent seeds/initial orientations, swipe/slingshot, strengths, vertical/diagonal directions, responsive table aspects and supported fixed/frame-time conditions. Report each die's face frequency, joint independence and total distribution against theoretical D6 probabilities; compare against baseline with appropriate multiple-comparison treatment. Record initial outcomes separately from accepted post-recovery outcomes, invalid/cocked/stacked/stuck rates, retries/exhaustion, escapes and timing distributions. Analyze profile-specific recovery/selection bias and preserve raw reproducible reports. Profile lifetimes must remain fixed across each roll/recovery; no forced deadline or corrective impulses. Repeat relevant real-device/contact reviews before any production promotion.
+
+B02 manual physics review and deferred weak shadows remain unchanged; B03-B05 manual status retained. No commit/publication/M04.
+
+
+## M03-B06 final integrated verification - 2026-11-27
+
+### User manual evidence
+
+User confirmed all 11 consolidated manual checks PASS. B02-B05 final manual review is therefore accepted within documented scope. Count is an aggregate user report, not Worker browser observation; device/browser versions and a per-item test record were not supplied. Do not invent a breakdown or infer every conditional invalid-die/recovery-exhaustion situation was encountered. The 11 count is distinct from earlier 13-check reports and 88 automated tests. Historical pending entries are superseded for the reviewed final revision only. Weak table shadows remain DEFERRED with explicit user acceptance. Unsupported vibration and broader device/browser coverage remain limitations, not failed manual physics checks.
+
+### Commands and results
+
+- npm run verify: PASS, exit 0; ESLint zero warnings, strict TypeScript, Vite library build/declarations, Vitest 21 files /88 tests, existing Three.js r187/Rapier 0.21.0 WASM/compiled ESM smoke.
+- Separate Vite production demo build to /private/tmp/freedice-M03-B06-demo: PASS; JS 4,919.87kB /Vite gzip 1,819.95kB; CSS 3.98kB /gzip 1.42kB; HTML 3.23kB /gzip 1.27kB. Existing >500kB chunk warning retained. Public marker dist remains distinct from the actual runtime/demo bundle.
+- git diff --check: PASS. Git main@851d8e6; empty index, implementation/documentation changes unstaged/untracked; no remotes. Ignore checks confirm node_modules, dist, .env and .DS_Store excluded. Targeted private-key/token signature scan in intended paths returned no matches; not an exhaustive security audit.
+
+No fresh npm installation, dependency audit, extended fairness run, calibration sweep, real-browser automation or server launch performed in B06. No source changes made. Existing source/dependency/license records retained.
+
+### Focused integration audit
+
+| Area | Review/evidence | Result within scope |
+|---|---|---|
+| Lifecycle and ownership | Idle/drag/charge follower, cancellation return, transactional launch/rollback, Reset/Stop/Continue/Open and late disposed world guards; existing routine tests | PASS |
+| Physics and containment | Production defaults, radius/mass, CCD/fixed step, floor/walls, actual collisions, independent bodies; default and allowed experimental world tests | PASS |
+| Gesture transitions | Short upward/auto release, locked pull-back/diagonal/charge bounds, multitouch, interruption and cleanup guards | PASS |
+| Sound/vibration | Fresh contact classification/no resting chatter, activation retry, supported/unsupported/mute paths, independent controls, bounded voices and stop/close cleanup | PASS (mocked platform + actual physics); audible/device evidence is user-reported |
+| Results/camera | Physical upward face, no premature result, selective recovery/preservation/exhaustion, unique IDs, exactly-once delivery, Continue guards, 700ms framing/pose preservation, reduced motion | PASS |
+| Disposal/resources | Shared/replaced geometries, shadow/material cleanup, event listeners/observer/capture/page-lock restoration, audio nodes/context, event queue/world, pending async selection | PASS by source review/current tests; no browser memory/GPU-leak proof |
+
+No additional confirmed critical defect identified; no new tests were added because existing relevant regressions cover the reviewed paths. Future M04 full multi-instance lifecycle/API verification remains separate.
+
+### Master Plan M03 Definition of Done
+
+| Criterion | Final evidence/status |
+|---|---|
+| Production-quality dice appearance | Approved 16mm classic white/black-pip dice and 2.5mm matched rounding; geometry tests and accepted manual report. Shadow visibility is a user-accepted deferred exception. |
+| Glass overlay | Approved physical glass table/transparent overlay/responsive safe-area layout; accepted manual evidence and projection tests. |
+| Complete swipe behavior | Authorized early upward release/slingshot refinement, guarded physical handoff and manual/routine PASS. |
+| Stable physics and recovery | Real Rapier collisions/containment/settling/accepted-die preservation/error paths tested; manual review accepted. No fairness claim. |
+| Camera transition | Fixed rolling 45 degrees, 700ms physical 90-degree result move, tested framing and manual PASS. |
+| Result display and Continue | Actual values/total, count, focus, duplicate protections, Continue/roll lockout tested and manually accepted. |
+| Sound and supported vibration | Procedural impacts/control/fallback/cleanup tested; consolidated manual report accepted only within supported-device scope. |
+| Manual visual and interaction verification | 11/11 user-reported final consolidated checks PASS, with stated evidence limits. |
+
+M03 acceptance: PASS within reviewed scope/accepted exceptions, ready for Helper checkpoint review. M04 is not started. Experimental 3s/refined5s remain non-production pending comprehensive per-profile fairness. Preserve weak shadows, chunk warning, Node24 execution, broader browser/device/CDN/offline, instrumented performance/cold-start/memory and optimization work as outstanding. No commit/publication.

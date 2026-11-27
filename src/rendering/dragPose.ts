@@ -1,3 +1,5 @@
+import { insideArea } from '../types/playingArea';
+import type { PlayingArea } from '../types/playingArea';
 import { Euler, Quaternion } from 'three';
 import { D6_SIZE, D6_RADIUS } from '../types/diceDimensions';
 import type { Drag } from '../input/swipeGesture';
@@ -11,15 +13,31 @@ export function minimumDiceHeight(q: Pick<Quaternion, 'x' | 'y' | 'z' | 'w'>): n
     + Math.abs(2 * (q.y * q.z - q.w * q.x))) + D6_RADIUS;
 }
 /** Temporary pre-release pose generation, independent of the physics world. */
-export function dragPose(start: Position, value: Drag, index: number) {
+export function dragPose(start: Position, value: Drag, index: number, area?: PlayingArea) {
+  const charge = value.mode === 'slingshot' ? value.charge ?? 0 : 0;
+  const strength = 1 + charge * 2;
+  const maxPull = .008;
+  const pullLength = Math.hypot(value.offset.x, value.offset.z);
+  const pullScale = value.mode === 'slingshot' && pullLength > maxPull ? maxPull / pullLength : 1;
   const rotation = new Quaternion().setFromEuler(new Euler(
-    Math.sin(value.time / 130 + index * 1.7) * 0.12,
-    Math.sin(value.time / 170 + index * 2.1) * 0.08,
-    Math.sin(value.time / 150 + index * 2.5) * 0.12,
+    Math.sin(value.time / 130 + index * 1.7) * 0.12 * strength,
+    Math.sin(value.time / 170 + index * 2.1) * 0.08 * strength,
+    Math.sin(value.time / 150 + index * 2.5) * 0.12 * strength,
   ));
-  return { position: {
-    x: start.x + Math.max(-0.02, Math.min(0.02, value.offset.x)),
-    y: Math.max(start.y + value.progress * 0.03, minimumDiceHeight(rotation)),
-    z: start.z + Math.max(-0.05, Math.min(0.01, value.offset.z)),
+  const pose = { position: {
+    x: start.x + Math.max(-0.02, Math.min(0.02, value.offset.x * pullScale)),
+    y: Math.max(start.y + value.progress * 0.03 + Math.sin(value.time / 95 + index * 2) * charge * .0006, minimumDiceHeight(rotation) + Math.max(0, start.y - D6_SIZE / 2)),
+    z: start.z + Math.max(-0.05, Math.min(maxPull, value.offset.z * pullScale)),
   }, rotation };
+  if (area && !insideArea(pose.position, area, Math.sqrt(3)*D6_SIZE/2)) {
+    let low=0, high=1;
+    for(let i=0;i<32;i++) {
+      const t=(low+high)/2;
+      const p={x:start.x+(pose.position.x-start.x)*t,z:start.z+(pose.position.z-start.z)*t};
+      if(insideArea(p,area,Math.sqrt(3)*D6_SIZE/2)) low=t; else high=t;
+    }
+    pose.position.x=start.x+(pose.position.x-start.x)*low;
+    pose.position.z=start.z+(pose.position.z-start.z)*low;
+  }
+  return pose;
 }

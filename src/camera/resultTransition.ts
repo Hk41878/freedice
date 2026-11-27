@@ -14,7 +14,7 @@ export function createResultTransition(camera: PerspectiveCamera) {
     advance(milliseconds: number) {
       if (phase !== 'running' || !Number.isFinite(milliseconds) || milliseconds < 0) return undefined;
       elapsed = Math.min(CAMERA_TRANSITION_MS, elapsed + milliseconds);
-      const t = elapsed / CAMERA_TRANSITION_MS, eased = t * t * (3 - 2 * t);
+      const t = elapsed / CAMERA_TRANSITION_MS, eased = t * t * t * (t * (t * 6 - 15) + 10);
       setCameraElevation(camera, Math.PI / 4 + eased * Math.PI / 4);
       if (elapsed < CAMERA_TRANSITION_MS) return undefined;
       phase = 'done'; return id;

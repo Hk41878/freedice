@@ -40,6 +40,10 @@ export function bindPointerSwipe(element: HTMLElement, gesture: SwipeGesture, op
   };
   const up = (event: PointerEvent) => {
     if (event.pointerId !== active) return;
+    if (rectKey !== signature()) { cancel(); return; }
+    const point = sample(event);
+    if (!point) { cancel(); return; }
+    gesture.move(event.pointerId, point);
     gesture.end(event.pointerId); releaseCapture();
   };
   const interrupted = (event: PointerEvent) => { if (event.pointerId === active) cancel(); };

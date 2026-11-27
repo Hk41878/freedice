@@ -1,4 +1,6 @@
-import { D6_SIZE, PLAY_AREA_SIZE } from '../types/diceDimensions';
+import { DEFAULT_AREA, insideArea } from '../types/playingArea';
+import type { PlayingArea } from '../types/playingArea';
+import { D6_SIZE } from '../types/diceDimensions';
 import { createSettlingTracker, samePose, slow, SETTLING } from './settling';
 import type { DieState } from './settling';
 import { upwardFace } from './upwardFace';
@@ -10,7 +12,7 @@ const prefix = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)
 
 /** Internal lifecycle coordinator; adapter keeps it independent of Rapier and UI. */
 export function createRollSession(adapter: {
-  snapshot(): readonly DieState[]; preserve(index: number): void; recover(index: number): void;
+  area?(): PlayingArea; snapshot(): readonly DieState[]; preserve(index: number): void; recover(index: number): void;
 }, events: { settled(result: RollResult): void; result(result: RollResult): void; error(error: Error): void }) {
   let phase: Phase = 'idle';
   let id = '';
@@ -53,8 +55,7 @@ export function createRollSession(adapter: {
           const state = states[i]!;
           const value = stable[i] ? upwardFace(state.rotation) : undefined;
           const onFloor = Math.abs(state.position.y - D6_SIZE / 2) <= SETTLING.floorTolerance
-            && Math.abs(state.position.x) <= PLAY_AREA_SIZE / 2 - D6_SIZE / 2 + SETTLING.floorTolerance
-            && Math.abs(state.position.z) <= PLAY_AREA_SIZE / 2 - D6_SIZE / 2 + SETTLING.floorTolerance;
+            && insideArea(state.position, adapter.area?.() ?? DEFAULT_AREA, D6_SIZE / 2 - SETTLING.floorTolerance);
           if (value !== undefined && onFloor) {
             adapter.preserve(i);
             accepted[i] = { value, state: { ...state, position: { ...state.position }, rotation: { ...state.rotation } } };

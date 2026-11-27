@@ -1,0 +1,124 @@
+{
+  "node": "v25.2.1",
+  "method": "12 seeded representative throws; fixed simulation time from launch through validated stable settlement; excludes camera/result; no coefficient changes",
+  "viewport": [
+    390,
+    844
+  ],
+  "samples": [
+    {
+      "mode": "swipe",
+      "strength": 0.2,
+      "seed": 123,
+      "settled": true,
+      "simulationSeconds": 0.75,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "swipe",
+      "strength": 0.2,
+      "seed": 987,
+      "settled": true,
+      "simulationSeconds": 0.8667,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "swipe",
+      "strength": 0.5,
+      "seed": 123,
+      "settled": true,
+      "simulationSeconds": 0.725,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "swipe",
+      "strength": 0.5,
+      "seed": 987,
+      "settled": true,
+      "simulationSeconds": 1.0667,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "swipe",
+      "strength": 1,
+      "seed": 123,
+      "settled": true,
+      "simulationSeconds": 0.8917,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "swipe",
+      "strength": 1,
+      "seed": 987,
+      "settled": true,
+      "simulationSeconds": 1.0333,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "slingshot",
+      "strength": 0.2,
+      "seed": 123,
+      "settled": true,
+      "simulationSeconds": 0.725,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "slingshot",
+      "strength": 0.2,
+      "seed": 987,
+      "settled": true,
+      "simulationSeconds": 0.7,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "slingshot",
+      "strength": 0.5,
+      "seed": 123,
+      "settled": true,
+      "simulationSeconds": 0.7083,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "slingshot",
+      "strength": 0.5,
+      "seed": 987,
+      "settled": true,
+      "simulationSeconds": 0.6583,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "slingshot",
+      "strength": 1,
+      "seed": 123,
+      "settled": true,
+      "simulationSeconds": 0.7083,
+      "recoveries": 0,
+      "error": ""
+    },
+    {
+      "mode": "slingshot",
+      "strength": 1,
+      "seed": 987,
+      "settled": true,
+      "simulationSeconds": 0.825,
+      "recoveries": 0,
+      "error": ""
+    }
+  ],
+  "summary": {
+    "completed": 12,
+    "total": 12,
+    "min": 0.6583,
+    "max": 1.0667
+  }
+}

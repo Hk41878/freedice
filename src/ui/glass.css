@@ -1,0 +1,17 @@
+/* Opt-in scoped internal styles; max width is configurable on the instance. */
+.fd-glass {
+  position:fixed; inset:0; margin-inline:auto;
+  width:100%; max-width:var(--fd-max-width, 600px);
+  height:100vh; height:100dvh; box-sizing:border-box;
+  padding:env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 0 24px rgba(0,0,0,.08); isolation:isolate;
+  --fd-blur:4px;
+  -webkit-backdrop-filter:blur(var(--fd-blur)); backdrop-filter:blur(var(--fd-blur));
+}
+.fd-glass[data-blur="reduced"] { --fd-blur:2px; }
+.fd-glass[data-blur="off"] { --fd-blur:0px; }
+.fd-glass[hidden] { display:none; }
+@media (prefers-reduced-transparency:reduce) { .fd-glass, .fd-glass[data-blur] { --fd-blur:0px; } }
+/* Translucent tint and border remain when backdrop filtering is unsupported. */
+.fd-glass { overflow:hidden; overscroll-behavior:none; touch-action:none; }

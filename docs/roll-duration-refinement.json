@@ -1,0 +1,2546 @@
+{
+  "node": "v25.2.1",
+  "method": "Isolated Vite transform of four coefficients only. Same seeded gestures per profile; real fixed-step physics/settling/recovery. Simulation seconds, no duration enforcement. Small calibration sample, not fairness proof.",
+  "report": [
+    {
+      "profile": {
+        "name": "refined-5",
+        "target": 5,
+        "friction": 0.005,
+        "restitution": 0.905,
+        "linearDamping": 0.01,
+        "angularDamping": 0.015
+      },
+      "summary": {
+        "completed": 72,
+        "total": 72,
+        "min": 3.3333,
+        "p10": 3.85,
+        "median": 4.8917,
+        "p90": 6.075,
+        "max": 6.55,
+        "recoveryRolls": 0,
+        "recoveries": 0,
+        "escapedRolls": 0,
+        "belowFloorRolls": 0,
+        "faces": {
+          "1": 27,
+          "2": 21,
+          "3": 22,
+          "4": 26,
+          "5": 24,
+          "6": 24
+        },
+        "withinOneSecond": 54,
+        "modes": {
+          "swipe": {
+            "min": 3.3333,
+            "median": 4.825,
+            "max": 6.5417
+          },
+          "slingshot": {
+            "min": 3.525,
+            "median": 5.0667,
+            "max": 6.55
+          }
+        }
+      },
+      "samples": [
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 3.3333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.0417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 4.4333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 3.4083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 3.5917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.1,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 4.0917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 3.7583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.075,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.0583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 4.875,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 3.85,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.7167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.5083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 3.6083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 6.175,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.4667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.5,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 4.3333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.025,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 4.7667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.7333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 4.5333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.825,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.1,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.0167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0679
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.45,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.5417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.275,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.1917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0679
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.4083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.7167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.4667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.275,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0679
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.5417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.975,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.2417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.675,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 3.525,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.2833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 4.7833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.8917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 4.4417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.075,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 4.3083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 3.9167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.4833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.1333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 4.525,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.15,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.2833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.3667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.5417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.2,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 3.7583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.0333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 4.2917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 4.375,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.3583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.575,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.8167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.8083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0379
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.0333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.5917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.1083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.925,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0379
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.0667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.9417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.15,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.5667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0379
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.55,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.9833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "refined-8",
+        "target": 8,
+        "friction": 0.003,
+        "restitution": 0.95,
+        "linearDamping": 0.005,
+        "angularDamping": 0.01
+      },
+      "summary": {
+        "completed": 72,
+        "total": 72,
+        "min": 4.9667,
+        "p10": 5.6167,
+        "median": 7.1833,
+        "p90": 9.3167,
+        "max": 11.3917,
+        "recoveryRolls": 0,
+        "recoveries": 0,
+        "escapedRolls": 0,
+        "belowFloorRolls": 0,
+        "faces": {
+          "1": 34,
+          "2": 19,
+          "3": 29,
+          "4": 22,
+          "5": 23,
+          "6": 17
+        },
+        "withinOneSecond": 28,
+        "modes": {
+          "swipe": {
+            "min": 4.9667,
+            "median": 6.7917,
+            "max": 10.2
+          },
+          "slingshot": {
+            "min": 5.4583,
+            "median": 7.2667,
+            "max": 11.3917
+          }
+        }
+      },
+      "samples": [
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.7333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 8.1917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.525,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.6,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.8167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.7583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.1083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.425,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0657
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 8.2333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 6.9333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 5.6167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 4.9667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0658
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 7.5417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 9.1333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.5917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 7.3583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 7.5667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 9.275,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 7.7167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.2,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0665
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.325,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 6.6,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.6833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 10.1417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0667
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.6333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 9.4083,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0679
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 8.4583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 9.375,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 8.5167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 8.1667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0679
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 10.2,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 6.5417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.475,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 6.7917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0679
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.625,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "swipe",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 7.65,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0682
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 7.4167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 6.2333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 7.2667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.9583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.2167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 7.2167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 7.8333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.7417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.6667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 8.3333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.95,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.2,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 6.3667,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0357
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 5.9917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 7.5583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 6.625,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 7.525,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 6.4917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 7.0333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 8.0333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 6.6333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 10.3,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 9.3167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 8.6417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 0.5,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 5.4583,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0365
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 7.25,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            3,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0401
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 7.6417,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0379
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 8.575,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": -0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 9.2167,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 123,
+          "settled": true,
+          "seconds": 8.425,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 987,
+          "settled": true,
+          "seconds": 7.1833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            6,
+            2
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0379
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 11.3917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 9.5833,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            3
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 123,
+          "settled": true,
+          "seconds": 7.475,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            5,
+            5
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 987,
+          "settled": true,
+          "seconds": 5.7,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            4,
+            4
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0379
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 314159,
+          "settled": true,
+          "seconds": 7.0917,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            2,
+            6
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        },
+        {
+          "mode": "slingshot",
+          "strength": 1,
+          "direction": 0.6,
+          "seed": 271828,
+          "settled": true,
+          "seconds": 8.4333,
+          "recoveries": 0,
+          "error": "",
+          "faces": [
+            1,
+            1
+          ],
+          "escaped": false,
+          "belowFloor": false,
+          "maxHeight": 0.0382
+        }
+      ]
+    }
+  ]
+}

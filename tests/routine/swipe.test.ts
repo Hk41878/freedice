@@ -19,22 +19,23 @@ test('crossing boundary releases automatically while pointer remains pressed, ex
   const { gesture, callbacks } = fixture();
   expect(gesture.begin(1, sample(300, 0), 500)).toBe(true);
   expect(gesture.state).toBe('dragging');
-  gesture.move(1, sample(211, 50));
+  gesture.move(1, sample(226, 50));
   expect(callbacks.release).not.toHaveBeenCalled();
-  gesture.move(1, sample(210, 80, 20)); // 18% of 500px
+  gesture.move(1, sample(225, 80, 20)); // 15% of 500px
   expect(gesture.state).toBe('released');
   expect(callbacks.release).toHaveBeenCalledTimes(1);
-  expect(callbacks.release.mock.calls[0]![0].velocity).toEqual({ x: 0.25, z: -1.125 });
+  expect(callbacks.release.mock.calls[0]![0].velocity.x).toBeCloseTo(0.25);
+  expect(callbacks.release.mock.calls[0]![0].velocity.z).toBeCloseTo(-0.9375);
   gesture.move(1, sample(100, 100)); gesture.end(1);
   expect(callbacks.release).toHaveBeenCalledTimes(1);
   expect(callbacks.cancel).not.toHaveBeenCalled();
   expect(gesture.begin(1, sample(300, 120), 500)).toBe(false);
 });
 
-test('early release/cancel returns without a roll and blocks overlapping gestures', () => {
+test('tiny release/cancel returns without a roll and blocks overlapping gestures', () => {
   const { gesture, callbacks } = fixture();
   gesture.begin(4, sample(200, 0), 200);
-  gesture.move(4, sample(170, 30)); // below 40px minimum
+  gesture.move(4, sample(194, 30)); // accidental movement below 18px
   gesture.end(4);
   expect(gesture.state).toBe('returning');
   expect(callbacks.cancel).toHaveBeenCalledTimes(1);
@@ -46,7 +47,7 @@ test('early release/cancel returns without a roll and blocks overlapping gesture
   expect(callbacks.cancel).toHaveBeenCalledTimes(2);
 });
 
-test('horizontal/downward motion cannot release and non-owner pointers cannot interfere', () => {
+test('horizontal/retracted pull cannot release and non-owner pointers cannot interfere', () => {
   const { gesture, callbacks } = fixture();
   gesture.begin(1, sample(200, 0), 200);
   expect(gesture.begin(2, sample(200, 0), 200)).toBe(false);
