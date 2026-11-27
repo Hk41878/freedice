@@ -3,29 +3,33 @@ import { createCollisionAudio } from '../../src/audio/collisionAudio';
 import { createVibrationFeedback } from '../../src/input/vibrationFeedback';
 import { createPhysics,PHYSICS } from '../../src/physics/createPhysics';
 function audioFixture() {
-  const param=()=>({value:0,setValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn()});
+  const param=()=>({value:0,setValueAtTime:vi.fn(),linearRampToValueAtTime:vi.fn(),exponentialRampToValueAtTime:vi.fn()});
   const gains:{gain:ReturnType<typeof param>}[]=[];
   const oscillators:{frequency:ReturnType<typeof param>;onended:(()=>void)|null;stop:ReturnType<typeof vi.fn>}[]=[];
+  const filters:{frequency:ReturnType<typeof param>;type:string}[]=[];
   const connect=()=>({connect:vi.fn(),disconnect:vi.fn()});
   const context={state:'suspended',currentTime:0,sampleRate:8000,destination:{},
     createGain(){const node={...connect(),gain:param()};gains.push(node);return node;},
     createBuffer:()=>({getChannelData:()=>new Float32Array(640)}),
     createOscillator(){const node={...connect(),frequency:param(),onended:null,type:'sine',start:vi.fn(),stop:vi.fn()};oscillators.push(node);return node;},
     createBufferSource:()=>({...connect(),buffer:null,start:vi.fn(),stop:vi.fn()}),
-    createBiquadFilter:()=>({...connect(),frequency:param(),Q:param(),type:''}),
+    createBiquadFilter(){const node={...connect(),frequency:param(),Q:param(),type:''};filters.push(node);return node;},
     resume:vi.fn(()=>{context.state='running';return Promise.resolve();}),close:vi.fn(()=>Promise.resolve()),
   };
   const factory=vi.fn(()=>context as unknown as AudioContext);
-  return {context,gains,oscillators,factory,audio:createCollisionAudio(factory)};
+  return {context,gains,oscillators,filters,factory,audio:createCollisionAudio(factory)};
 }
 const impact={kind:'table' as const,impulse:.002,pair:'floor'};
 
 test('procedural audio is lazy, impact-scaled, differentiated and bounded',()=>{
   const f=audioFixture();f.audio.impact(impact);expect(f.factory).not.toHaveBeenCalled();
   f.audio.activate();f.audio.impact({...impact,impulse:.0002});
-  expect(f.oscillators).toHaveLength(1);const quiet=f.gains[1]!.gain.setValueAtTime.mock.calls[0]![0];
+  expect(f.oscillators).toHaveLength(1);const quiet=f.gains[1]!.gain.linearRampToValueAtTime.mock.calls[0]![0];
   f.context.currentTime=.04;f.audio.impact({...impact,kind:'dice'});
-  const loud=f.gains[2]!.gain.setValueAtTime.mock.calls[0]![0];expect(loud).toBeGreaterThan(quiet);
+  const loud=f.gains[2]!.gain.linearRampToValueAtTime.mock.calls[0]![0];expect(loud).toBeGreaterThan(quiet);
+  expect(f.gains[2]!.gain.setValueAtTime).toHaveBeenCalledWith(0,.04);
+  expect(loud).toBeLessThan(.1);
+  expect(f.filters.map(filter=>[filter.type,filter.frequency.value])).toEqual([['lowpass',1150],['lowpass',1550]]);
   expect(f.oscillators[1]!.frequency.setValueAtTime.mock.calls[0]![0]).toBeGreaterThan(f.oscillators[0]!.frequency.setValueAtTime.mock.calls[0]![0]);
   f.audio.impact(impact);expect(f.oscillators).toHaveLength(2);
   for(let i=2;i<7;i++){f.context.currentTime=i*.04;f.audio.impact(impact);}
@@ -71,9 +75,7 @@ test('blocked audio activation can retry on a later user gesture',async()=>{
 
 test('sound and vibration controls are independent and remove all callbacks',async()=>{
   const {bindFeedbackControls}=await import('../../demo/feedbackControls');
-  class Input extends EventTarget {checked=false;disabled=false;valueAsNumber=.45;}
-  const sound=new Input(),vibration=new Input(),volume=new Input();sound.checked=true;
-  const panel=Object.assign(new EventTarget(),{querySelector:(s:string)=>s==='[data-sound]'?sound:s==='[data-vibration]'?vibration:volume});
+  const {panel,sound,vibration,volume,dice,glass}=feedbackPanel();
   const f=audioFixture(),vibrate=vi.fn((ms:number)=>ms>=0),h=createVibrationFeedback(vibrate);
   const hapticSetting=vi.spyOn(h,'setEnabled');
   const binding=bindFeedbackControls(panel as unknown as HTMLElement,f.audio,h);
@@ -81,5 +83,106 @@ test('sound and vibration controls are independent and remove all callbacks',asy
   sound.checked=false;sound.dispatchEvent(new Event('change'));expect(hapticSetting).toHaveBeenCalledTimes(1);
   vibration.checked=true;vibration.dispatchEvent(new Event('change'));expect(hapticSetting).toHaveBeenLastCalledWith(true);
   binding.dispose();vibration.checked=false;vibration.dispatchEvent(new Event('change'));expect(hapticSetting).toHaveBeenCalledTimes(2);
-  expect(sound.disabled).toBe(true);f.audio.dispose();h.dispose();
+  expect(sound.disabled).toBe(true);expect(dice.disabled).toBe(true);expect(glass.disabled).toBe(true);
+  volume.valueAsNumber=1;volume.dispatchEvent(new Event('input'));
+  expect(dice.disabled).toBe(true);f.audio.dispose();h.dispose();
+});
+
+
+function feedbackPanel() {
+  class Control extends EventTarget { checked=false; disabled=false; hidden=true; valueAsNumber=.45; }
+  const sound=new Control(),vibration=new Control(),volume=new Control();
+  const limitation=new Control(),dice=new Control(),glass=new Control();
+  sound.checked=true;
+  const controls = new Map([
+    ['[data-sound]',sound],['[data-vibration]',vibration],['[data-volume]',volume],
+    ['[data-vibration-limitation]',limitation],['[data-preview-dice]',dice],['[data-preview-glass]',glass],
+  ]);
+  const panel=Object.assign(new EventTarget(),{querySelector:(selector:string)=>controls.get(selector)}) as unknown as HTMLElement;
+  return {panel,sound,vibration,volume,limitation,dice,glass};
+}
+
+test('demo preview buttons select the matching voice and respect sound, volume and disposal', async () => {
+  const {bindFeedbackControls}=await import('../../demo/feedbackControls');
+  const {panel,sound,volume,dice,glass}=feedbackPanel();
+  const f=audioFixture(), h=createVibrationFeedback(()=>true);
+  const preview=vi.spyOn(f.audio,'preview');
+  const binding=bindFeedbackControls(panel,f.audio,h);
+  try {
+    expect(dice.disabled).toBe(false);
+    dice.dispatchEvent(new Event('click'));
+    expect(f.context.resume).toHaveBeenCalledOnce();
+    await Promise.resolve();
+    await Promise.resolve();
+    glass.dispatchEvent(new Event('click'));
+    expect(preview.mock.calls).toEqual([['dice'],['table']]);
+    volume.valueAsNumber=0;
+    volume.dispatchEvent(new Event('input'));
+    expect(dice.disabled).toBe(true);
+    expect(glass.disabled).toBe(true);
+    volume.valueAsNumber=.45;
+    volume.dispatchEvent(new Event('input'));
+    sound.checked=false;
+    sound.dispatchEvent(new Event('change'));
+    expect(dice.disabled).toBe(true);
+    binding.dispose();
+    glass.dispatchEvent(new Event('click'));
+    expect(preview).toHaveBeenCalledTimes(2);
+  } finally { binding.dispose(); f.audio.dispose(); h.dispose(); }
+});
+
+test('preview uses the impact synth after resume and cannot play after a pending request is cancelled', async () => {
+  const f=audioFixture();
+  let finish!: () => void;
+  f.context.resume.mockImplementationOnce(()=>new Promise<void>(resolve=>{
+    finish=()=>{f.context.state='running';resolve();};
+  }));
+  const pending=f.audio.preview('dice');
+  expect(f.context.resume).toHaveBeenCalledOnce();
+  f.audio.silence();
+  finish();
+  await pending;
+  expect(f.oscillators).toHaveLength(0);
+  await f.audio.preview('table');
+  expect(f.oscillators).toHaveLength(1);
+  expect(f.filters[0]!.frequency.value).toBe(1150);
+  f.audio.dispose();
+});
+
+test('missing vibration API disables the demo control and leaves sound usable', async () => {
+  const {bindFeedbackControls}=await import('../../demo/feedbackControls');
+  vi.stubGlobal('navigator',{});
+  try {
+    const h=createVibrationFeedback();
+    const {panel,vibration,limitation,dice}=feedbackPanel();
+    const f=audioFixture();
+    vibration.checked=true;
+    const binding=bindFeedbackControls(panel,f.audio,h);
+    try {
+      expect(h.supported).toBe(false);
+      expect(vibration.disabled).toBe(true);
+      expect(vibration.checked).toBe(false);
+      expect(limitation.hidden).toBe(false);
+      expect(dice.disabled).toBe(false);
+      vibration.checked=true;
+      vibration.dispatchEvent(new Event('change'));
+      expect(vibration.checked).toBe(false);
+      expect(()=>{h.charge(1);h.impact(.003);h.cancel();}).not.toThrow();
+    } finally { binding.dispose(); f.audio.dispose(); h.dispose(); }
+  } finally {vi.unstubAllGlobals();}
+});
+
+test('native vibration capability detection keeps the browser receiver', () => {
+  const vibrate=vi.fn(function (this: object, ms: number) {return this===platform && ms>0;});
+  const platform={vibrate};
+  vi.stubGlobal('navigator',platform);
+  try {
+    const h=createVibrationFeedback();
+    expect(h.supported).toBe(true);
+    expect(vibrate).not.toHaveBeenCalled();
+    h.setEnabled(true); h.impact(.003);
+    expect(vibrate).toHaveBeenCalledExactlyOnceWith(20);
+    expect(vibrate.mock.contexts[0]).toBe(platform);
+    h.dispose();
+  } finally {vi.unstubAllGlobals();}
 });

@@ -455,3 +455,23 @@ Production remains friction .5/restitution .3/linear damping .1/angular damping 
 Focused audit reviewed input capture/interruptions and ownership transfer, fixed-step containment/reset/recovery, async world replacement/disposal, Web Audio voice/node/context cleanup and failure isolation, result-ID/Continue/duplicate guards, resource sharing/replacement disposal, renderer/listener/page-lock cleanup. Current targeted tests cover these paths and pass. No new confirmed defect found in this audit; this is not a browser heap/GPU leak proof or full multi-instance API verification.
 
 Current verification: 21 files /88 tests plus lint/typecheck/build/smoke PASS; demo build PASS with existing large-chunk warning. No dependency/source/physics changes made for B06. Checkpoint intended to capture current M03 implementation, requirements amendments, tests and diagnostics from main@851d8e6. docs/M03-checkpoint.md contains manual staging/review commands and suggested message; nothing staged/committed. M04 is ready for later authorized handoff, not started. Prior notes describing unverified batch status are historical and superseded only by this accepted final revision.
+
+
+## M03 audio refinement
+
+The previous synth combined a bright 1,500 Hz triangle tone on dice impacts, noise centered at 3,200 Hz for dice and 1,800 Hz for glass, and an envelope that jumped to its peak at onset. The revised synth uses a sine tone with attenuated procedural noise. Dice use a shorter 52 ms tick that sweeps from 760 to 530 Hz with noise low-pass filtered at 1,550 Hz. Glass and boundary impacts use a 78 ms tap that sweeps from 440 to 330 Hz with a 1,150 Hz noise cutoff. The attack ramps from silence over 3 ms for dice and 5 ms for glass. Pitch variation is ±4%.
+
+Peak envelope gain grows with the square root of impact strength and caps at 0.09 per voice, down from 0.215. Sound retains its independent volume control, 35 ms spacing and four-voice cap. The temporary dice and glass preview buttons play the same synth at a fixed representative impulse of 0.0015 N·s and respect mute and volume. Audio randomness has its own sequence so preview use and synthesis do not consume the random stream used by throws or recovery.
+
+The vibration checkbox uses native `navigator.vibrate` availability. On browsers without the method, the checkbox is disabled and an availability note is shown. A callable API can still decline a pulse or produce no tactile output. Support detection never sends a probe pulse. The browser implementation is the only haptic path. [WebKit removal record](https://bugs.webkit.org/show_bug.cgi?id=171766) and [Safari 26 support request](https://bugs.webkit.org/show_bug.cgi?id=288846).
+
+
+## M03 final audio acceptance and closure
+
+The user manually confirmed smoother collision sound and approved proceeding. Record this qualitative listening acceptance exactly at that scope. Preserve individual preview, volume, cleanup, browser/device and physical vibration checks at their existing evidence status unless explicitly confirmed.
+
+iOS Safari's lack of standard vibration support is accepted as a browser limitation. The capability guard and disabled-control behavior have automated evidence. Physical vibration on supported devices remains outstanding. The current implementation uses the standard API and graceful failure handling.
+
+M03 is closed with the existing accepted exceptions. Weak table shadows remain deferred, the bundle warning remains recorded, and the experimental 3-second and refined 5-second profiles require comprehensive fairness verification before any production promotion. Production defaults remain in place. Node 24 execution, broader browser/device/CDN/offline coverage, numerical performance and browser memory testing retain their prior pending statuses.
+
+Final verification passed 92 tests across 21 files with lint, strict type checking, production/declaration build and smoke. The existing main checkpoint is 9ab7f93. The final audio changes and closure records are ready for the manually executed checkpoint documented in docs/M03-checkpoint.md. M04 is ready for its separately authorized implementation batch.

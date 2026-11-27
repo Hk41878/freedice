@@ -617,3 +617,27 @@ No additional confirmed critical defect identified; no new tests were added beca
 | Manual visual and interaction verification | 11/11 user-reported final consolidated checks PASS, with stated evidence limits. |
 
 M03 acceptance: PASS within reviewed scope/accepted exceptions, ready for Helper checkpoint review. M04 is not started. Experimental 3s/refined5s remain non-production pending comprehensive per-profile fairness. Preserve weak shadows, chunk warning, Node24 execution, broader browser/device/CDN/offline, instrumented performance/cold-start/memory and optimization work as outstanding. No commit/publication.
+
+
+## M03 audio refinement verification
+
+`npm run verify` passed with zero-warning lint, strict TypeScript, production and declaration builds, 92 tests across 21 files, and the Three.js, Rapier and compiled ESM smoke checks. Feedback regressions cover lower noise cutoffs, gain ramps and impact scaling, preview dispatch and cancellation, mute and volume, cleanup, missing native vibration and correct Navigator binding when supported. The separate demo build passed at 4,920.83 kB JS and 1,820.35 kB Vite gzip, with the existing size warning. `git diff --check` passed.
+
+Pending manual review in the demo:
+
+1. At normal listening volume, compare **Preview dice** and **Preview glass**. Dice should sound shorter and slightly higher, with glass lower and more rounded. Check for sharp clicks and uncomfortable peaks.
+2. Roll using weak and strong swipes. Check that impacts remain distinguishable and strong hits are louder, with restrained sound during repeated bounces. Confirm mute, volume and disposal also affect preview playback.
+3. On iOS Safari, check that Vibration is disabled and the availability note is shown. On a device exposing the standard API, check that the setting is usable and charge/impact feedback remains optional. Browser capability and graph settings were reviewed with automated tests. Perceived sound and physical vibration still require hands-on confirmation.
+
+
+## M03 final closure evidence
+
+The user reports that refined collision sound is smoother and approves proceeding. Mark the qualitative audio listening review accepted. This statement does not supply individual manual results for each preview button, impact-intensity comparison, mute, volume, cleanup, browser or device check. Preserve those records without adding inferred passes.
+
+iOS Safari vibration is an accepted browser limitation. Automated capability/disabled-control coverage remains passed. Physical charge and impact vibration testing on supported devices remains PENDING. The earlier broad consolidated manual reports retain their stated scope and conditional-case caveats.
+
+Final npm run verify PASS with exit 0. ESLint reports zero warnings, strict TypeScript and production/declaration builds pass, Vitest passes 21 files /92 tests, and smoke confirms Three.js r187, Rapier 0.21.0 WASM initialization and built ESM import. The previous audio-refinement demo build remains the latest demo-build evidence with its existing large-chunk warning. This closure changed documentation only.
+
+M03 is closed within its accepted scope. Outstanding work includes deferred weak shadows, the bundle warning, separately analyzed production/experimental fairness cohorts, supported-device physical vibration, Node 24 execution, wider browser/device/CDN/offline coverage and instrumented performance/memory verification. Production remains the default, with 3-second and refined 5-second profiles marked experimental.
+
+Checkpoint preparation covers the audio refinement plus closure documents on main@9ab7f93. The index is empty, and manual staging/review commands are supplied in docs/M03-checkpoint.md. M04 implementation awaits its authorized batch.

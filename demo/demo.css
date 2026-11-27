@@ -16,6 +16,8 @@ button { padding:8px 12px; margin:4px; }
 #corner-value { font-variant-numeric:tabular-nums; }
 
 .demo-feedback { position:fixed; z-index:11; top:max(8px,env(safe-area-inset-top)); right:max(8px,env(safe-area-inset-right)); display:grid; gap:4px; width:140px; max-width:40vw; box-sizing:border-box; padding:8px; border-radius:10px; background:rgba(255,255,255,.88); font-size:12px; }
+.demo-feedback { max-height:60dvh; overflow:auto; overscroll-behavior:contain; }
+.demo-feedback button { margin:0; padding:6px; min-height:32px; font:inherit; }
 .demo-feedback label { display:flex; align-items:center; gap:4px; min-height:28px; }
 .demo-feedback input[type=range] { width:80px; max-width:70%; }
 .demo-debug { max-width:min(320px,calc(100vw - 172px)); }

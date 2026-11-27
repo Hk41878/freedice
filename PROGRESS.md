@@ -8,7 +8,7 @@ Only ✅ Verified work counts toward completion. Status definitions follow MASTE
 |---|---|---|
 | M01 | Foundation | ✅ Verified |
 | M02 | Proof of Concept | ✅ Verified |
-| M03 | Core experience | ✅ Verified (accepted exceptions; Helper checkpoint review pending) |
+| M03 | Core experience | ✅ Verified / closed with accepted exceptions |
 | M04 | Library architecture | ⬜ Pending |
 | M05 | Optimization | ⬜ Pending |
 | M06 | Playground | ⬜ Pending |
@@ -22,9 +22,9 @@ Only ✅ Verified work counts toward completion. Status definitions follow MASTE
 | M03-B01 | Glass table, floating dice, swipe/slingshot | ✅ Verified / completed | User confirmed all 13 final manual checks PASS; accepted prior automated suite: 15 files /63 tests. Earlier rejected layouts remain historical only. |
 | M03-B02 | Appearance, lighting and camera refinement | ✅ Verified with exception | User reports consolidated 11/11 manual PASS; 2.5mm visual/collider radius accepted. Insufficiently visible shadows remain user-accepted DEFERRED. |
 | M03-B03 | Interaction continuity refinement | ✅ Verified | User-reported consolidated manual PASS and current integrated gesture/ownership regressions PASS. |
-| M03-B04 | Procedural audio and optional vibration | ✅ Verified within supported-device scope | User-reported consolidated manual PASS; platform fallback/control/cleanup tests PASS. Does not establish unsupported-device vibration or complete browser coverage. |
+| M03-B04 | Procedural audio and optional vibration | ✅ Verified with accepted platform limits | User accepted the smoother collision sound and approved proceeding. Automated feedback checks pass. Physical vibration testing on supported devices remains pending. |
 | M03-B05 | Result presentation | ✅ Verified | User-reported consolidated manual PASS; actual-result, duplicate delivery, presentation/accessibility and lifecycle regressions PASS. |
-| M03-B06 | Final integrated verification | ✅ Verified within M03 scope | Current 88-test routine suite, demo build and focused lifecycle/resource review PASS. Checkpoint prepared; Helper final review pending. |
+| M03-B06 | Final integrated verification | ✅ Verified within M03 scope | Integrated baseline and final 92-test suite PASS. Core checkpoint 9ab7f93 exists. Final audio checkpoint commands prepared. |
 
 ## Foundation batches
 
@@ -156,3 +156,17 @@ Milestone 03's eight Definition of Done criteria were reviewed against implement
 Current npm run verify PASS: lint zero warnings, strict types, production/declaration build, 21 files /88 tests, Three.js/Rapier/ESM smoke. Demo build PASS; JS 4,919.87kB /Vite gzip 1,819.95kB, CSS 3.98kB, HTML 3.23kB, existing >500kB warning preserved. Focused lifecycle/containment/input/audio/results/disposal audit found no additional confirmed blocker. No source/physics/dependency changes in B06; no repeated installation, calibration/fairness campaign, browser automation or server launch.
 
 Git: main, last checkpoint 851d8e6, index empty, M03 changes unstaged/untracked, no remotes. Dependencies/builds/local environment/macOS metadata ignored; targeted private-key/token signature scan found no matches in intended paths (not an exhaustive security audit). Manual staging/review commands and checkpoint message are prepared in docs/M03-checkpoint.md. No staging, commit, publication or M04 work performed. Stop for Helper review.
+
+
+## M03 audio refinement
+
+The user reported collision sounds were too sharp. Retuned the procedural dice and glass voices, added temporary preview buttons, and disabled the vibration checkbox when the browser lacks its standard API. The approved M03 checkpoint remains recorded. The revised audio awaits a listening check and the vibration UI awaits a real-device check. `npm run verify` passed 92 tests across 21 files, and the demo bundle built with the existing chunk warning.
+
+
+## M03 final closure
+
+The user manually confirmed that the refined collision sound is smoother and approved proceeding. This acceptance closes the requested listening review. The report supplies no new per-check confirmations for previews, volume, cleanup, browser/device coverage or physical vibration. Their recorded individual evidence remains intact.
+
+iOS Safari vibration is an accepted browser limitation. Physical vibration on devices exposing the standard API remains pending. Weak table shadows remain user-accepted DEFERRED, and the existing demo bundle warning remains open. Production defaults remain approved. The 3-second and refined 5-second profiles remain experimental demo options pending comprehensive fairness verification. The 8-second candidate remains excluded.
+
+Final npm run verify PASS with 92 tests across 21 files, lint, strict types, production/declaration build and smoke. M03 is closed within accepted scope and ready for the authorized M04 batch. Public API, scoped last-face persistence and other M04 requirements remain recorded for that milestone. The current branch is main at core checkpoint 9ab7f93. Final audio checkpoint commands are in docs/M03-checkpoint.md.
