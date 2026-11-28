@@ -1,6 +1,6 @@
 # FreeDice
 
-FreeDice is a framework-independent TypeScript library for two interactive, procedurally modeled D6 dice. It uses Three.js, Rapier and Web Audio, with no mandatory server, external assets, paid services or subscription. This repository is preparing v1.0; the approved `freedice@1.0.0` package is **private in this repository and unpublished**.
+FreeDice is a framework-independent TypeScript library for two interactive, procedurally modeled D6 dice. It uses Three.js, Rapier and Web Audio, with no mandatory server, external assets, paid services or subscription. Version `freedice@1.0.0` is published on npm; the source and website are public.
 
 > **Physical fairness warning.** The production physical roll **failed** its 100,000-roll statistical certification: individual faces and combined totals showed significant distribution bias. The project owner accepted this known failure as a limited release exception and deferred physical redesign and recertification. FreeDice is **not certified fair and is not suitable for fairness-critical applications**. Experimental A+B orientation/inertia prototypes separately showed remembered-face dependence on short gestures; that prototype is not the production runtime. The 2D fallback uses cryptographic rejection sampling and passed separate statistical cohorts, which do **not** establish fairness of physical rolls. See [GUIDE.md](GUIDE.md#fairness-and-release-limitations) and the M07 reports for evidence.
 
@@ -13,7 +13,7 @@ FreeDice is a framework-independent TypeScript library for two interactive, proc
 
 ## Installation and quick start
 
-The package has **not been published**. Source: [GitHub repository](https://github.com/Hk41878/freedice); documentation: [freedice.aclub.it/docs/](https://freedice.aclub.it/docs/); issues: [GitHub Issues](https://github.com/Hk41878/freedice/issues). After publication, install `freedice@1.0.0` with npm and import `FreeDice` from `freedice`. After npm publication, the intended version-pinned CDN entry is `https://cdn.jsdelivr.net/npm/freedice@1.0.0/dist/freedice.js`. This URL is **unverified and unavailable until publication**. Keep all relative lazy chunks beside it; do not copy only the entry file. For local development:
+Install the published package with `npm install freedice@1.0.0`. Source: [GitHub repository](https://github.com/Hk41878/freedice); documentation: [freedice.aclub.it/docs/](https://freedice.aclub.it/docs/); issues: [GitHub Issues](https://github.com/Hk41878/freedice/issues). The version-pinned [jsDelivr ESM entry](https://cdn.jsdelivr.net/npm/freedice@1.0.0/dist/freedice.js) was verified in a Chrome browser with its lazy chunks, a physical roll, result delivery and cleanup. Keep all package chunks together when self-hosting. For local development:
 
 ```sh
 npm ci
@@ -26,13 +26,25 @@ npm run dev
 Open the local demo at `http://127.0.0.1:5173/demo/` (Vite's displayed port is authoritative). For LAN testing use `npm run dev:lan` and port 3010; it binds to the local network, so use it only on a trusted LAN. A production application needs the complete built package, including lazy chunks; a standalone copy of `freedice.js` is insufficient.
 
 ```ts
-// Use after publication, or replace with a local package import.
+// npm install freedice@1.0.0
 import { FreeDice } from 'freedice';
 const dice = new FreeDice({ container: document.body, sound: true, vibration: false });
 dice.on('result', ({ id, values, total }) => console.log(id, values, total));
 dice.on('error', error => console.error(error));
 await dice.open();
 // Later: dice.close(); then dice.destroy() when the host removes this experience.
+```
+
+For a browser without a bundler, load the pinned CDN entry:
+
+```html
+<script type="module">
+  import { FreeDice } from 'https://cdn.jsdelivr.net/npm/freedice@1.0.0/dist/freedice.js';
+  const dice = new FreeDice();
+  dice.on('result', result => console.log(result.values, result.total));
+  await dice.open();
+  window.addEventListener('pagehide', () => dice.destroy(), { once: true });
+</script>
 ```
 
 The overlay supplies its own Roll and Continue controls. A successful result includes a unique ID, individual values and total. Call `activateAudio()` from a user gesture if browser audio activation is needed.

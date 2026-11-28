@@ -1,6 +1,6 @@
 # FreeDice integration guide
 
-This guide describes the implemented public API for human developers and AI coding assistants. The package is approved as `freedice@1.0.0` but still private and unpublished; examples using package imports require publication or a local package import. Source declarations in `src/index.ts`, `src/core/runtimeTypes.ts`, `src/core/configuration.ts` and `src/multiplayer/protocol.ts` are authoritative.
+This guide describes the implemented public API for human developers and AI coding assistants. `freedice@1.0.0` is published on npm. The version-pinned jsDelivr ESM entry and lazy chunks completed a Chrome physical-roll integration check. Source declarations in `src/index.ts`, `src/core/runtimeTypes.ts`, `src/core/configuration.ts` and `src/multiplayer/protocol.ts` are authoritative.
 
 ## Fairness and release limitations
 
@@ -10,12 +10,14 @@ M07 limited-verification exceptions remain untested: actual WebGL context loss/r
 
 ## Installation and local use
 
-`npm ci`, `npm run verify`, `npm run build`, `npm run build:demo`, and `npm run dev` operate locally. The package is not on npm/CDN yet. Source: https://github.com/Hk41878/freedice; website documentation: https://freedice.aclub.it/docs/; issues: https://github.com/Hk41878/freedice/issues. Once published, consumers install `freedice@1.0.0`; CDN consumers must load the versioned ESM entry and all associated lazy chunks from one distribution. Offline hosts must bundle every chunk and WASM-bearing asset. The intended version-pinned CDN entry after npm publication is `https://cdn.jsdelivr.net/npm/freedice@1.0.0/dist/freedice.js`; it is unverified until publication. The relative lazy chunks must remain reachable at the same package version.
+Install consumers with `npm install freedice@1.0.0`. Import `FreeDice` from `freedice`. Browser ESM without a bundler can import `https://cdn.jsdelivr.net/npm/freedice@1.0.0/dist/freedice.js`; the pinned entry and its lazy chunks were verified in Chrome. Offline hosts must serve the complete package's JS chunks and WASM-bearing assets from one origin. For source development run `npm ci`, `npm run verify`, `npm run build`, `npm run build:site` and `npm run dev`. Source: https://github.com/Hk41878/freedice; website documentation: https://freedice.aclub.it/docs/; issues: https://github.com/Hk41878/freedice/issues.
+
+The published v1.0.0 npm tarball is immutable and includes the original prerelease-status wording in its README and GUIDE. This repository and the website correct that wording; the runtime files are unchanged. Future package releases must include the corrected documentation.
 
 ## Simple standalone integration
 
 ```ts
-import { FreeDice } from '../src/index'; // local source; use approved package name after release
+import { FreeDice } from 'freedice';
 const dice = new FreeDice({ maxWidth: 600, sound: true });
 const off = dice.on('result', result => console.log(result.id, result.values, result.total));
 await dice.open(); // initializes once; no networking/server required
@@ -163,7 +165,7 @@ Trust: integrators must authenticate packets and authorize players, turns, autho
 
 States: closed, initializing, ready, dragging, rolling, recovery, settling, result, error, destroyed. Charging and smooth cancellation return map to dragging for spectators; local input has these substates internally. Settling includes physical validity through the 700 ms default camera transition. Result blocks new local rolls. on returns idempotent unsubscribe; off accepts the same listener reference.
 
-## Local commands and pending manual review
+## Local commands and verification scope
 
 ```sh
 npm run verify
@@ -174,7 +176,7 @@ npm run dev:lan
 
 On this Mac: http://localhost:3010/demo/ and http://localhost:3010/demo/multiplayer/. Other LAN devices use the Mac's current LAN IP, port3010; no public tunnel. The four-cell harness is an in-page diagnostic with demo-only contained viewport styling. It supplies bounded in-memory latency/jitter/loss/duplication, interruption, fresh-keyframe, late-join and controller-handoff controls. It is not four-device network verification and does not limit the library's player count. Open all / recover explicitly resets rejected-launch error states before reopening, without generating a roll. Short viewport framing reserves the existing physical release clearance and full 8mm backward pull; 45° camera angle, projected table/82% anchor and physics limits stay unchanged.
 
-Measured terminal JSON payloads and methodology are in multiplayer-bandwidth-M04.json and TESTING.md. Local package exports, declaration resolution, pack allowlisting and a temporary independent consumer were verified; the package remains private and unpublished. Existing weak shadows, the large-chunk warning, iOS vibration limitation, supported-device physical vibration, Node24 execution, wider browser/CDN/offline coverage, controlled cold-start/GPU presentation and memory verification remain accepted limits or future checks. Production physical fairness certification failed; experimental/custom-physics fairness is not established. See TESTING.md for the consolidated B02 manual checklist. The package name and version are approved; public npm/CDN URLs remain release work. README, MIT license and third-party notices were prepared in M08-B01, pending final review.
+Measured terminal JSON payloads and methodology are in multiplayer-bandwidth-M04.json and TESTING.md. Published npm metadata/tarball integrity, independent npm installation and a Chrome browser CDN physical roll were verified for v1.0.0. Existing weak shadows, the large-chunk warning, iOS vibration limitation, supported-device physical vibration, Node 24 execution, broader browser coverage, controlled cold-start/GPU presentation and memory verification remain accepted limits or future checks. Production physical fairness certification failed; experimental/custom-physics fairness is not established. See TESTING.md and docs/M08-v1.0.0-release-review.md for evidence. README, MIT license and third-party notices are included in the published package, with the README/GUIDE wording caveat above.
 
 ## M05-B02 runtime diagnostics and fallback
 
