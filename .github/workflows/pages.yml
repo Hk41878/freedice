@@ -1,0 +1,38 @@
+name: Build FreeDice website
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://freedice.aclub.it
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:site
+      - name: Preserve owner-maintained 404 page
+        shell: bash
+        run: |
+          if [ -f 404.html ]; then
+            cp 404.html build/site/404.html
+          else
+            curl --fail --location --retry 3 --silent --show-error https://freedice.aclub.it/404.html -o build/site/404.html
+          fi
+          test -s build/site/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+      - uses: actions/deploy-pages@v4
